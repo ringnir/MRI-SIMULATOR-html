@@ -6,6 +6,36 @@
 
 ## 日本語
 
+### v1.2.0（2026-12-08）
+
+画面（UI）の改善です。計算と教材の内容は変えていません。
+
+#### ちらつき・画面の揺れ
+- スライダーを動かしても、画像・グラフ・見積もりが動いたり点滅したりしない（画面を作り直さず数値だけ更新、ドラッグ中は描き直しを間引く）。
+- シーケンス・課題の切り替え、メニューの開閉、警告の出入りで、画像の位置と大きさが変わらない。読み込み中のレイアウトのずれ（CLS）は PC・ノートPC・スマホで 0。
+- 計算に 1 秒以上かかるときだけ画像を少し薄くする（ドラッグ中は薄くしない、戻るときも滑らかに）。
+
+#### PC の作業画面
+- 幅 2000px 未満では最初はメニューを隠し、パラメータ・画像・グラフを 1 画面に大きく表示（1920×1080 で画像 約 700px）。☰ または「メニューを出す」でいつでも出せる。
+- 作業画面のいちばん上に帯を置き、シーケンス・部位・静磁場をその場で切り替え。課題中は帯を課題のバナーにして、課題名を太字・囲みで表示（課題文は 2 行まで全文）。
+- 課題の条件とヒントは画像の下の欄に表示。欄の中でスクロールさせず、入りきらないときは「＋n ▾」、押すと全文を重ねて表示。
+- 勉強用で余白があるときは、パラメータ欄の下に「学習のポイント」を表示。
+- 見積もりカードのラベルを短くし（正式名はマウスを乗せると表示）、注意がないときは「注意事項なし」。「課題クリア！」の通知は右上に表示。
+
+#### グラフ
+- 画像の計算と並行して準備し、画像とほぼ同時（約 0.03 秒後）に表示。届くまでは「グラフを計算中…」。
+- 線の右端に組織名（ずらしたときは引き出し線、背景色の縁取り）。広い画面では文字 13px。狭い列では設定を折りたたみ、描画部分を広く。
+
+#### スマホ
+- 画像と見積もりの固定欄の高さを一定に（警告やシーケンスで伸び縮みしない）。
+- 注意の欄は押すと全文を重ねて表示（欄の外・スクロール・タブ切替で閉じる、キーボード・読み上げにも対応）。
+
+#### アクセシビリティ
+- 初回の案内画面のフォーカス管理、パラメータの「?」はクリックで説明、注意の欄の読み上げ（本文すべて）、注意がないときはフォーカスを止めない。
+
+#### リポジトリ
+- README のスクリーンショット（日・英・中）を新しい画面に更新。
+
 ### v1.1.0（2026-11-27）
 
 最初の公開（v1.0.0）からの主な変更です。
@@ -51,6 +81,36 @@
 ---
 
 ## English
+
+### v1.2.0 (2026-12-08)
+
+User-interface improvements. The calculations and teaching content are unchanged.
+
+#### Flicker and layout stability
+- Dragging a slider no longer makes the image, chart or estimates jump or flash (values are updated in place, and redraws are throttled while dragging).
+- Switching sequences or tasks, opening or closing the menu, and warnings appearing or disappearing no longer change the image position or size. Layout shift while loading (CLS) is 0 on desktop, laptop and phone.
+- The image is dimmed slightly only when a calculation takes more than 1 s (never while dragging, and it fades back smoothly).
+
+#### Desktop workspace
+- Below 2000 px wide, the menu starts hidden so parameters, image and chart fit on one screen at a larger size (image about 700 px at 1920×1080). Show it any time with ☰ or *Show menu*.
+- A bar at the top of the workspace switches sequence, anatomy and field strength in place. During a task the bar becomes a task banner with the task name in bold inside a frame (the task text wraps to two lines and is shown in full).
+- Task criteria and hints are shown below the image without an inner scrollbar; if they do not fit, a “+n ▾” button opens the full list as an overlay.
+- In Learning mode, the learning points are shown under the parameters when there is room.
+- Shorter labels on the estimate cards (full names on hover); “No warnings” when there are none; the “Task solved!” message appears at the top right.
+
+#### Chart
+- Prepared in parallel with the image and shown almost at the same time (about 0.03 s later); “Computing graph…” until then.
+- Tissue names at the right end of each curve, with leader lines when moved and a background-coloured halo; 13 px text on wide screens; settings fold away in narrow columns to enlarge the plot.
+
+#### Phones
+- The fixed panel with the image and estimates keeps a constant height (no growing or shrinking with warnings or sequences).
+- Tapping the warnings shows the full text as an overlay (closes on tapping outside, scrolling or switching tabs; works with keyboard and screen readers).
+
+#### Accessibility
+- Focus handling in the first-visit chooser, click-to-show help for the “?” icons, full warning text for screen readers, and no focus stop on the warnings when there are none.
+
+#### Repository
+- README screenshots (Japanese, English, Chinese) updated to the new interface.
 
 ### v1.1.0 (2026-11-27)
 

@@ -51,7 +51,26 @@
 .thumbs button[aria-pressed=true]{border-color:var(--rt-accent)}
 .thumbs button span{position:absolute;left:0;right:0;bottom:0;background:rgba(8,18,27,.72);color:#fff;font-size:10.5px;line-height:1.3;padding:2px 4px;text-align:left}
 .hover{font-size:12.5px;color:var(--rt-ink-2);min-height:22px;margin-top:8px;line-height:1.6}
-.busy{font-size:12px;color:var(--rt-accent-dark);font-weight:700}
+#hover{height:3.2em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#chartnote{min-height:3.2em}
+.busy{font-size:12px;color:var(--rt-accent-dark);font-weight:700;white-space:nowrap;flex:none;visibility:hidden}
+.busy.on{visibility:visible}
+.qtip{position:fixed;z-index:400;background:var(--rt-ink,#1b2430);color:#fff;font-size:12.5px;line-height:1.6;padding:8px 11px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-weight:400}
+.sim-control .q{position:relative;cursor:pointer}
+.sim-control .q::after{content:"";position:absolute;inset:-9px}
+.cvph{display:flex;align-items:center;justify-content:center;background:#08121b;color:#8aa;border-radius:4px;font-size:13px;max-width:100%}
+.sim-image h3{position:relative}
+body.mob .sim-image h3 .busy{position:absolute;right:0;top:0;background:var(--rt-surface);padding:0 4px}
+.stage{align-items:center}
+/* パラメータ：名前は左、数値は右上にそろえ、スライダーは必ず下の行 */
+label.sim-control[data-k]:not([data-k=bvals]){display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;row-gap:2px;align-items:end;align-content:end}
+label.sim-control[data-k] .nm{grid-column:1;min-width:0;line-height:1.3}
+label.sim-control[data-k] .val{grid-column:2;float:none!important;margin:0!important;align-self:end}
+label.sim-control[data-k] input[type=range]{grid-column:1 / -1;width:100%}
+/* スクロールバーの出入りで画像が横に動かないように、溝を常に確保 */
+.pro-out,.pro-chart,.pro-side,.pro-params>.sim-card{scrollbar-gutter:stable}
+html{scrollbar-gutter:stable}
+#imgttl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
 .metric{background:var(--rt-surface);border:1px solid var(--rt-line);border-radius:var(--rt-radius-sm);padding:5px 9px;line-height:1.35}
 .metric b{display:block;font-size:15.5px;color:var(--rt-accent-dark);font-variant-numeric:tabular-nums}
@@ -93,12 +112,13 @@ ul.warns li.info{background:var(--rt-accent-soft);border-color:var(--rt-accent-l
 .les{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 2px}
 .vend{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin:4px 0 0}
 .vend b{color:var(--rt-navy)}
+.vend .vp{display:contents}
 .chapter-header .vend b{color:#8fe3df} .chapter-header .vend span{color:#fff}
 .chapter-header .cf.o{background:#1c6b45;color:#e8f5ee;border-color:#2f8f61} .chapter-header .cf.c{background:#7a4f08;color:#fff6e5;border-color:#a06a10} .chapter-header .cf.x{background:#9f2f3b;color:#fdecee;border-color:#c04a57}
 #v-sim .chapter-header{padding:20px 28px 18px;margin-bottom:18px} #v-sim .chapter-header h1{font-size:26px;margin-bottom:4px} #v-sim .chapter-header p{font-size:14.5px;line-height:1.75;margin-bottom:6px} #v-sim .chapter-header p.sim-beginner{margin:8px 0 8px;padding:8px 14px}
 .vend{grid-template-columns:auto 1fr auto 1fr auto 1fr;font-size:13.5px} @media(max-width:1100px){ .vend{grid-template-columns:auto 1fr} }
 .sidebar .nav-btn small{max-width:calc(var(--sbw,300px) - 150px)}
-:root{--sbw:300px}
+:root{--sbw:300px} @media(max-width:1499px){ :root{--sbw:236px} }
 @media(min-width:761px){ .layout{grid-template-columns:var(--sbw) minmax(0,1fr)} }
 #sbgrip{position:fixed;top:var(--rt-bar-h,0px);bottom:0;left:calc(var(--sbw) - 4px);width:8px;cursor:col-resize;z-index:20;touch-action:none;background:transparent}
 #sbgrip::after{content:"";position:absolute;left:3px;top:0;bottom:0;width:2px;background:transparent;transition:background .15s}
@@ -240,7 +260,7 @@ body.mob .sidebar,body .sidebar.open{z-index:130} body.mob #shade,#shade.visible
 #vmore{display:none}
 .mquit{border-color:var(--rt-line-strong)!important;color:var(--rt-muted)!important}
 body.mob.simview #v-sim>.pro-out{padding:5px 8px 5px}
-body.mob.simview #v-sim>.pro-out .sim-output{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;row-gap:3px;align-items:start;padding:6px}
+body.mob.simview #v-sim>.pro-out .sim-output{display:grid;grid-template-columns:min(200px,50vw) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto auto;column-gap:8px;row-gap:3px;align-items:start;padding:6px}
 body.mob.simview #v-sim>.pro-out .sim-image{display:contents}
 body.mob.simview #v-sim>.pro-out .sim-image h3{grid-column:1 / -1;grid-row:1;margin:0}
 body.mob.simview #v-sim>.pro-out .stage{grid-column:1;grid-row:2 / span 3;flex-direction:column;align-items:center;gap:3px}
@@ -251,13 +271,18 @@ body.mob.simview #v-sim>.pro-out .thumbs{grid-column:1;grid-row:5;max-width:200p
 body.mob.simview #v-sim>.pro-out .mstat{grid-column:2;grid-row:2;margin:0;padding:3px 7px;font-size:11.5px}
 body.mob.simview #v-sim>.pro-out .metrics{grid-column:2;grid-row:3;display:flex;flex-direction:column;gap:3px;overflow:visible;margin:0;padding:0}
 body.mob.simview #v-sim>.pro-out .metric{max-width:none;padding:2px 7px;display:flex;flex-direction:column}
-body.mob.simview #v-sim>.pro-out .metric:nth-child(n+5){display:none}
+body.mob.simview #v-sim>.pro-out .metric{display:none}
+body.mob.simview #v-sim>.pro-out .metric.k-cnr,body.mob.simview #v-sim>.pro-out .metric.k-t,body.mob.simview #v-sim>.pro-out .metric.k-snr,body.mob.simview #v-sim>.pro-out .metric.k-sar{display:flex}
+body.mob.simview #v-sim>.pro-out .metric.k-t{order:1} body.mob.simview #v-sim>.pro-out .metric.k-snr{order:2} body.mob.simview #v-sim>.pro-out .metric.k-sar{order:3} body.mob.simview #v-sim>.pro-out .metric.k-cnr{order:4}
+body.mob.simview #v-sim>.pro-out .metric b,body.mob.simview #v-sim>.pro-out .metric span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+body.mob.simview #v-sim>.pro-out .metric b small{display:none}
 body.mob.simview #v-sim>.pro-out .metric b{font-size:13px;line-height:1.25}
 body.mob.simview #v-sim>.pro-out .metric span{font-size:10px;line-height:1.25}
-body.mob.simview #v-sim>.pro-out .warns{grid-column:2;grid-row:4;margin:0;max-height:none;font-size:10.5px;line-height:1.35;padding:0;cursor:pointer}
-body.mob.simview #v-sim>.pro-out .warns li{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:2px 6px;margin:0 0 2px}
+body.mob.simview #v-sim>.pro-out .warns{grid-column:2;grid-row:4;margin:0;max-height:none;font-size:10.5px;line-height:1.35;padding:0;cursor:pointer;min-height:calc(2.7em + 6px)}
+body.mob.simview #v-sim>.pro-out .warns.open{height:auto}
+body.mob.simview #v-sim>.pro-out .warns li{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:2px 6px;margin:0;max-height:calc(2.7em + 6px);box-sizing:border-box}
 body.mob.simview #v-sim>.pro-out .warns li:nth-child(n+2){display:none}
-body.mob.simview #v-sim>.pro-out .warns.open li{display:block;-webkit-line-clamp:unset}
+body.mob.simview #v-sim>.pro-out .warns.open li{display:block;-webkit-line-clamp:unset;max-height:none;margin-bottom:2px}
 body.mob.simview #v-sim>.pro-out .warns:not(.open) li:first-child:not(:only-child)::after{content:" ＋";font-weight:700}
 body.mob.simview #v-sim>.pro-out .vtools{grid-column:1 / -1;grid-row:6;flex-wrap:wrap;gap:4px;margin:3px 0 0}
 body.mob.simview #v-sim>.pro-out .vtools label{display:none}
@@ -284,7 +309,7 @@ body.mob .pro-params .sim-control[data-k] input[type=range]{flex:1 0 100%;height
 body.mob .pro-params .sim-control .q{font-size:9.5px;width:14px;height:14px;line-height:14px}
 body.mob .pro-params .sim-control select{font-size:12.5px;min-height:30px;padding:2px 6px}
 body.mob .pro-params .pgrp .grp{padding:6px 0;font-size:13.5px}
-body.mob .optbtns{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px} body.mob .optbtns::-webkit-scrollbar{display:none}
+body.mob .optbtns{flex-wrap:wrap;gap:5px}
 body.mob .optbtns button{flex:none}
 body.mob .gtools span{display:none} body.mob .gtools button{min-height:26px;padding:2px 10px;font-size:12px}
 body.mob .pro-params .sim-card>h2{font-size:16px;margin:0 0 6px}
@@ -337,7 +362,7 @@ body.mob .mlvsel button{font-size:11.5px;padding:3px 8px}
   body:not(.mob) .pro-params>.sim-card{flex:1 1 auto;min-height:0;overflow:auto;margin:0}
   body:not(.mob) .pro-out,body:not(.mob) .pro-chart{position:relative;top:auto;height:100%;max-height:none;min-height:0;overflow:auto}
   body:not(.mob) .pro-params>.sim-card,body:not(.mob) .pro-out,body:not(.mob) .pro-chart{scrollbar-width:thin;scrollbar-color:var(--rt-line-strong) transparent}
-  body:not(.mob) .pro-out>.sim-output{min-height:100%;box-sizing:border-box}
+  body:not(.mob) .pro-out>.sim-output{box-sizing:border-box}
   body:not(.mob) .pro-params>.sim-card{padding:16px 16px 14px}
   body:not(.mob) .pro-params>.sim-card>h2{position:sticky;top:-16px;z-index:3;background:var(--rt-surface);margin:-16px -16px 8px;padding:14px 16px 8px;border-bottom:1px solid var(--rt-line)}
   body:not(.mob) .pro-out .sim-output{padding:12px 14px}
@@ -362,12 +387,12 @@ body.mob .mlvsel button{font-size:11.5px;padding:3px 8px}
 /* ===== PC の課題バー（作業画面のすぐ上、横長） ===== */
 .mcol1,.mcol2,.mcol3{min-width:0}
 #mbar{scroll-margin-top:12px;margin:0 0 10px}
-body.mbar:not(.mob) #mstat{display:none!important}
-#mbar #learncard{display:flex;gap:18px;align-items:stretch;margin:0;padding:10px 16px;border:1px solid var(--rt-accent);box-shadow:0 1px 0 rgba(0,0,0,.02);height:196px;box-sizing:border-box;overflow:hidden}
+
+#mbar #learncard{display:flex;gap:18px;align-items:stretch;margin:0;padding:10px 16px;border:1px solid var(--rt-accent);box-shadow:0 1px 0 rgba(0,0,0,.02);height:142px;box-sizing:border-box;overflow:hidden}
 #mbar .mcol1,#mbar .mcol2{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--rt-line-strong) transparent;padding-right:4px}
 #mbar .mcol3{overflow:visible}
-#mbar .mcol1{flex:0 0 330px} #mbar .mcol2{flex:1 1 auto} #mbar .mcol3{flex:0 0 auto}
-#mbar .mlvsel{margin:0 0 6px;gap:3px} #mbar .mlvsel button{padding:2px 8px;font-size:11.5px}
+#mbar .mcol1{flex:0 0 410px} #mbar .mcol2{flex:1 1 auto} #mbar .mcol3{flex:0 0 auto}
+#mbar .mlvsel{margin:0 0 6px;gap:3px;flex-wrap:nowrap} #mbar .mlvsel button{padding:2px 7px;font-size:11px;white-space:nowrap}
 #mbar h2{font-size:16px;margin:0 0 2px;line-height:1.35} #mbar .mlv{margin:0 0 4px;font-size:11.5px} #mbar .mgoal{font-size:12.5px;line-height:1.55;margin:0}
 #mbar .mquiz{margin:0 0 6px;padding:5px 9px} #mbar .mquiz .mq{font-size:12.5px;margin:1px 0 4px} #mbar .mqopts button{padding:2px 9px;font-size:12px} #mbar .mqfb{margin:3px 0 0;font-size:12px}
 #mbar .mquiz .mq:last-child{display:none}
@@ -434,18 +459,447 @@ body.mob .sim-control input[type=number]{font-size:16px}
 body.mob select{font-size:15px}
 @media print{ #mtabs{display:none!important} }
 
+
+/* ===== 2026-12 UI 改善（ちらつき・レイアウト） ===== */
+/* スマホ：押しやすさ（指で押す所は 36px 以上） */
+body.mob.simview #v-sim>.pro-out .vtools button{min-height:36px;padding:4px 12px}
+body.mob .optbtns button{min-height:36px}
+body.mob .pro-params .sim-control[data-k] .val input{height:32px}
+body.mob .gtools button{min-height:36px}
+body.mob .pgrp>button.grp{min-height:40px}
+body.mob input[type=checkbox]{width:18px;height:18px}
+
+/* ===== PC（幅 1200px 以上）：見出しを薄くして、作業画面を最初の画面に入れる ===== */
+.phsel{display:none}
+@media(min-width:1200px){
+  body:not(.mob) #v-sim{display:block!important}
+  body:not(.mob) #v-sim>.chapter-header{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,auto);column-gap:22px;row-gap:0;align-items:start;padding:10px 18px 8px!important;margin:0 0 8px!important}
+  body:not(.mob) #v-sim>.chapter-header>*{grid-column:1}
+  body:not(.mob) #v-sim>.chapter-header .chapter-no{margin:0;font-size:11px}
+  body:not(.mob) #v-sim>.chapter-header h1{font-size:20px!important;margin:0 0 2px!important;line-height:1.3}
+  body:not(.mob) #v-sim>.chapter-header #sqdesc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px!important;line-height:1.55!important;margin:0!important;cursor:pointer}
+  body:not(.mob) #v-sim>.chapter-header #sqdesc.open{-webkit-line-clamp:unset}
+  body:not(.mob) #v-sim>.chapter-header p.sim-beginner{font-size:12px!important;margin:4px 0!important;padding:4px 9px!important}
+  body:not(.mob) #v-sim>.chapter-header .vend{grid-column:2;grid-row:1 / span 4;display:grid!important;grid-template-columns:auto auto auto auto!important;gap:1px 10px!important;font-size:12px!important;margin:0!important;align-content:start;white-space:nowrap}
+  body:not(.mob) #v-sim>.chapter-header .vend .cf{font-size:0;width:8px;height:8px;padding:0;margin-left:4px;vertical-align:1px}
+  body:not(.mob) #v-sim>.chapter-header .notice.inhero{grid-column:1 / -1;margin:6px 0 0;padding:5px 0 0}
+  body:not(.mob) #v-sim>.chapter-header .notice.inhero p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px!important;cursor:pointer}
+  body:not(.mob) #v-sim>.chapter-header .notice.inhero.open p{white-space:normal}
+  body:not(.mob) #protop{margin:0 0 8px!important;display:block!important}
+  body:not(.mob) #protop.one #sim-setup,body:not(.mob) #sim-setup{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:8px 14px!important;height:auto!important}
+  body:not(.mob) #sim-setup>h2{display:none}
+  body:not(.mob) #sim-setup .phchips{margin:0!important;display:block!important}
+  body:not(.mob) #sim-setup .phrow{display:none!important}
+  body:not(.mob) .phsel{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+  body:not(.mob) .phsel select{font-size:13.5px;padding:5px 8px;min-width:260px;border:1px solid var(--rt-line-strong);border-radius:var(--rt-radius-sm);background:var(--rt-surface);color:var(--rt-ink)}
+  body:not(.mob) #sim-setup .les{display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:0!important;font-size:12.5px;flex:1 1 380px}
+  body:not(.mob) #sim-setup .les>.sim-control{width:auto!important;margin:0 4px 0 0!important;font-weight:700}
+  body:not(.mob) #sim-setup .les label{display:inline-flex!important;margin:0!important}
+  body:not(.mob) #sim-setup #popts:empty{display:none}
+  body:not(.mob) #sim-setup #popts,body:not(.mob) #sim-setup #sys{display:flex!important;gap:10px;margin:0!important;grid-template-columns:none!important}
+  body:not(.mob) #sim-setup #sys .sim-control,body:not(.mob) #sim-setup #popts .sim-control{display:inline-flex;align-items:center;gap:8px;margin:0!important;font-size:13px;font-weight:700}
+  body:not(.mob) #sim-setup #sys select,body:not(.mob) #sim-setup #popts select{width:auto;min-width:96px;margin:0;padding:5px 8px}
+  body:not(.mob) #learncard{padding:10px 14px!important;margin:0 0 8px}
+  body:not(.mob) #protop:not(.one){display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+}
+/* 1200〜1499px（ノートPC）：3列のまま、パラメータは1列（名前が折り返さないように）。画像とグラフを同時に見る */
+@media(min-width:1200px) and (max-width:1499px){
+  body:not(.mob) .pro-grid{grid-template-columns:minmax(250px,0.78fr) minmax(0,1.2fr) minmax(0,1fr)!important;gap:10px!important}
+  body:not(.mob) .pro-params .sim-controls{grid-template-columns:1fr!important;gap:6px!important}
+  body:not(.mob) .pro-params>.sim-card{padding:12px 12px 10px!important}
+  body:not(.mob) .pro-params>.sim-card>h2{margin:-12px -12px 6px!important;padding:12px 12px 6px!important;top:-12px!important}
+  body:not(.mob) .pgrp>button.grp{font-size:14px}
+}
+
+/* PC：見積もりは画像のすぐ下に、小さく4列で（撮像時間・SNR・SARが常に見えるように） */
+@media(min-width:761px){
+  body:not(.mob) .pro-out .metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px;align-content:start}
+  body:not(.mob) .pro-out .metric{padding:3px 8px;min-width:0}
+  body:not(.mob) .pro-out .metric b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body:not(.mob) .pro-out .metric span{display:block;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body:not(.mob) .pro-out .metric.k-cnr{display:flex;align-items:baseline;gap:8px;grid-column:1 / -1}
+  body:not(.mob) .pro-out .metric.k-cnr b{flex:none}
+  body:not(.mob) .pro-out .metric.k-t,body:not(.mob) .pro-out .metric.k-snr,body:not(.mob) .pro-out .metric.k-sar{border-color:var(--rt-accent-line,var(--rt-line))}
+  body:not(.mob) .pro-out .warns{margin-top:6px}
+  body:not(.mob) .pro-out .warns li{padding:4px 9px;margin:3px 0;font-size:12px;line-height:1.5}
+}
+@media(min-width:1200px) and (min-height:680px){
+  body:not(.mob) .pro-grid{height:var(--gridH,calc(100vh - 24px))!important}
+}
+
+@media(min-width:1200px){
+  body:not(.mob) .content{padding-top:12px!important}
+  body:not(.mob) .topbar{padding-top:9px!important;padding-bottom:9px!important}
+  label.sim-control[data-k] .val input{width:58px!important}
+  label.sim-control[data-k] .val small{font-size:10.5px}
+}
+@media(min-width:1200px) and (max-width:1499px){
+  body:not(.mob) #v-sim>.chapter-header .vend{grid-column:1 / -1!important;grid-row:auto!important;display:flex!important;flex-wrap:wrap;gap:1px 16px!important;margin-top:4px!important}
+  body:not(.mob) #v-sim>.chapter-header .vend .vp{display:inline-flex;gap:6px;align-items:baseline}
+  body:not(.mob) #v-sim>.chapter-header #sqdesc{-webkit-line-clamp:1}
+  body:not(.mob) .phsel select{min-width:200px}
+}
+
+body.boot .layout{visibility:hidden}
+
+/* スマホ：画像の上の注記を減らし（見出しと重複）、解剖に重ならないように */
+body.mob .cv .lab{display:none}
+body.mob.simview #v-sim>.pro-out .stage .cv .lab2{font-size:8.5px;right:3px;bottom:2px;opacity:.9}
+body.mob.simview #v-sim>.pro-out .stage .cv .lab2 .vx{display:none}
+
+/* 課題の達成状況（画像のすぐ下）：条件を1行ずつ、高さが変わらないように */
+.mstat{cursor:default}
+.mstat .mshd{all:unset;cursor:pointer;display:block;font-weight:700}
+.mstat .msl{list-style:none;margin:3px 0 0;padding:0;font-size:12px;font-weight:400}
+.mstat .msl li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.55}
+.mstat .msl li.ng{color:var(--rt-danger,#b42318)} .mstat .msl li.ok{color:var(--rt-ok,#17804a)}
+.mstat .msnext{margin-top:5px;border:1px solid var(--rt-ok,#17804a);background:var(--rt-ok,#17804a);color:#fff;border-radius:999px;padding:4px 14px;font-weight:700;cursor:pointer;min-height:32px}
+body.mob .mstat .msl{display:none} body.mob .mstat.open .msl{display:block}
+
+.wlc{position:fixed;inset:0;z-index:500;background:rgba(20,16,12,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.wlcbox{background:var(--rt-surface,#fff);color:var(--rt-ink);border-radius:14px;max-width:460px;width:100%;padding:20px 20px 14px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.wlcbox h2{margin:0 0 12px;font-size:19px}
+.wlcopt{display:block;width:100%;text-align:left;border:1px solid var(--rt-line-strong);background:var(--rt-surface);border-radius:10px;padding:11px 14px;margin:0 0 8px;cursor:pointer;color:var(--rt-ink)}
+.wlcopt b{display:block;font-size:15px;color:var(--rt-accent-dark,var(--rt-accent))} .wlcopt span{display:block;font-size:12.5px;color:var(--rt-muted);margin-top:2px;line-height:1.5}
+.wlcopt.first{border-color:var(--rt-accent);background:var(--rt-accent-soft)}
+.wlcopt:hover,.wlcopt:focus-visible{border-color:var(--rt-accent)}
+.wlcnote{font-size:12px;color:var(--rt-muted);margin:6px 2px 0}
+
+/* スマホのグラフタブ：グラフを選択欄より上に */
+body.mob .pro-chart .chartbox{display:flex;flex-direction:column}
+body.mob .pro-chart .chartbox>h3{order:0} body.mob .pro-chart .chartbox>#chartcv{order:1} body.mob .pro-chart .chartbox>#chartnote{order:2} body.mob .pro-chart .chartbox>#chartctl{order:3;margin-top:8px}
+label.sim-control[data-k] .nm .uh{display:block;font-size:10.5px;font-weight:400;color:var(--rt-muted);line-height:1.3}
+
+.sbtog{display:none;margin-right:10px;font-size:12.5px}
+@media(min-width:761px){ body:not(.mob) .sbtog{display:inline-flex;align-items:center} }
+body.sbhide:not(.mob) .layout{grid-template-columns:minmax(0,1fr)!important}
+body.sbhide:not(.mob) .sidebar,body.sbhide:not(.mob) #sbgrip{display:none!important}
+@media(min-width:761px){ body:not(.mob) #chartctl:empty{min-height:325px} }
+
+/* PC の課題の帯：条件は画像の下（#mstat）に出すので帯からは外し、帯を低く */
+body:not(.mob) #mbar .mcrit{display:none}
+#mbar .mcol3 .sim-presets button{padding:3px 10px!important}
+#mbar .mcol1 .mlv{display:inline} #mbar .mcol1 h2{font-size:15px!important}
+
+/* スマホ：画像まわりのボタンは押しやすく（古い小さい指定より優先） */
+body.mob.simview #v-sim>.pro-out .sim-image .vtools button,body.mob.simview #v-sim>.pro-out .vtools>button{min-height:36px!important;padding:4px 12px!important;font-size:12.5px!important}
+body.mob .vtools label{min-height:36px;display:inline-flex;align-items:center;gap:6px}
+/* スマホ：WW/WL は左下に（下端中央の方向表示 P と離す） */
+body.mob.simview #v-sim>.pro-out .stage .cv .lab2{right:auto!important;left:4px!important;text-align:left}
+/* 各社名称の確認度：短い文字で */
+.vend .cf{font-size:9.5px!important;width:auto!important;height:auto!important;padding:0 5px!important;line-height:1.5}
+/* パラメータ名：日本語の語の途中で折り返さない */
+label.sim-control[data-k] .nm{word-break:keep-all;overflow-wrap:anywhere}
+/* 最適化：見出しを押すと開く（既定は閉じて1行） */
+.optbox .opth{cursor:pointer;display:flex;align-items:center;gap:6px}
+.optbox .opth::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+.optbox:not(.closed) .opth::before{transform:rotate(90deg)}
+.optbox.closed .optbtns,.optbox.closed .optres{display:none!important}
+.optbox.closed{padding-bottom:6px!important}
+.nm .nw{white-space:nowrap}
+
+/* スマホ：画像の下のボタンは1段に（自動WW/WL・共有は「表示…」の中へ） */
+body.mob.simview #v-sim>.pro-out .vtools:not(.more) #auto,body.mob.simview #v-sim>.pro-out .vtools:not(.more) #share{display:none}
+body.mob.simview #v-sim>.pro-out .vtools{flex-wrap:nowrap}
+body.mob.simview #v-sim>.pro-out .vtools.more{flex-wrap:wrap}
+/* スマホの課題：右列は「達成状況・撮像時間・SNR・SAR」（CNR は条件の一覧で見る） */
+body.mob[data-mode=mission].simview #v-sim>.pro-out .metric.k-cnr{display:none!important}
+.lpts{margin:8px 0 0} .lpts summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--rt-muted)} .lpts ul{margin-top:6px}
+
+/* スマホの比較：切り替えボタンと境目のつまみは画像に重ねる（上の固定欄の高さを変えない） */
+body.mob.simview #v-sim>.pro-out .stage{position:relative}
+body.mob.simview #v-sim>.pro-out .stage .cmpbar{position:absolute;top:2px;left:50%;transform:translateX(-50%);z-index:4;margin:0!important;background:rgba(8,18,27,.7);border-radius:999px;padding:2px}
+body.mob.simview #v-sim>.pro-out .stage .cmpbar button{min-height:26px!important;color:#fff;background:transparent;border-color:transparent}
+body.mob.simview #v-sim>.pro-out .stage .cmpbar button.on{background:var(--rt-accent);}
+body.mob.simview #v-sim>.pro-out .stage .cmprange{position:absolute;left:0;right:0;bottom:2px;z-index:4;margin:0!important;width:100%!important}
+body.mob.simview #v-sim>.pro-out .stage .cmpmsg{position:absolute;left:4px;right:4px;bottom:20px;z-index:4;font-size:10.5px;background:rgba(255,255,255,.9);padding:3px 6px;border-radius:6px;margin:0}
+
+label.sim-control[data-k] .nm.nw1{white-space:nowrap}
+.cv.small .lab{display:none}
+.cv.small .lab2{left:6px;right:auto;text-align:left;font-size:10.5px}
+.cv.small .lab2 .vx{display:none}
+body.mob #sim-tissue td{white-space:nowrap}
+@media(max-width:1499px){ .sidebar .brand-name{font-size:15px} .sidebar .modesw button{font-size:11.5px;padding:6px 2px} }
+
+/* PC：画像の道具は画像の上に1行、組織の情報は画像のすぐ下に1行（列の中でスクロールしなくても全部見える） */
+@media(min-width:761px){
+  body:not(.mob) .pro-out .vtools{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin:2px 0 6px;font-size:12px}
+  body:not(.mob) .pro-out .vtools button{min-height:0;padding:2px 9px;font-size:12px}
+  body:not(.mob) .pro-out .vtools label{font-size:12px;gap:3px}
+  body:not(.mob) #hover{height:22px;margin-top:4px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:22px}
+  body:not(.mob) .pro-out .metrics{min-height:0}
+}
+.pgrp>button.grp{word-break:keep-all} .pgrp>button.grp .gbadge{white-space:nowrap;flex:none}
+body.mob .mstat .msl li{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+/* ノートPCで作業画面に合わせたとき：部位・静磁場と、いまの課題・学習の要点を1行で（上へ戻らなくてよいように） */
+.wsbar{display:flex;align-items:center;gap:10px;height:36px;margin:0 0 8px;padding:0 12px;border:1px solid var(--rt-line);border-radius:var(--rt-radius-sm,8px);background:var(--rt-surface);font-size:12.5px;white-space:nowrap;overflow:hidden}
+.wsbar[hidden]{display:none}
+.wsbar select{font-size:12.5px;padding:2px 6px;max-width:230px;border:1px solid var(--rt-line-strong);border-radius:6px;background:var(--rt-surface);color:var(--rt-ink)}
+.wsbar .wst{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--rt-ink-2)} .wsbar .wst b{color:var(--rt-accent-dark,var(--rt-accent))}
+.wsbar button{border:1px solid var(--rt-line-strong);background:var(--rt-surface);border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer;flex:none}
+.pro-out .mstat{min-height:0!important}
+body.mob.simview #v-sim>.pro-out .metric{padding:4px 8px}
+body.mob.simview #v-sim>.pro-out .metric b{font-size:14.5px}
+body.mob.simview #v-sim>.pro-out .metric span{font-size:10.5px}
+body.mob.simview #v-sim>.pro-out .metrics{gap:5px}
+.pgrp>button.grp{white-space:nowrap}
+
+/* スマホの組織表：見出しの行を、上に固定した画像の欄の下に貼り付ける */
+body.mob #sim-tissue .data-table-wrap{overflow:visible}
+body.mob #sim-tissue table{font-size:11px;width:100%}
+body.mob #sim-tissue thead th{position:sticky;top:var(--mobTop,0px);z-index:2;background:var(--rt-surface-2,var(--rt-surface));font-size:10.5px}
+body.mob #sim-tissue td{white-space:normal} body.mob #sim-tissue td:nth-child(2){white-space:nowrap}
+ul.warns li.none{display:none}
+body.mob.simview #v-sim>.pro-out .warns li.none{display:block;border:0;background:transparent;color:var(--rt-muted);padding:2px 6px}
+body.mob #sim-tissue th:nth-child(n+4),body.mob #sim-tissue td:nth-child(n+4){display:none}
+body.mob #sim-tissue table{table-layout:fixed} body.mob #sim-tissue th,body.mob #sim-tissue td{padding:6px 5px!important} body.mob #sim-tissue th:nth-child(1){width:30%} body.mob #sim-tissue th:nth-child(2){width:38%} body.mob #sim-tissue .bar-cell i{max-width:60px}
+body.mob.simview #v-sim>.pro-out .metrics{min-height:180px}
+body.mob.simview #v-sim>.pro-out .warns{height:calc(2.7em + 6px);overflow:hidden} body.mob.simview #v-sim>.pro-out .warns.open{height:auto;overflow:visible}
+
+/* 比較：切替ボタンは1行を占め、2枚は横に並べる。スライダーのつまみは画像に重ねる */
+body:not(.mob) .stage .cmpbar{flex:0 0 100%;margin:0 0 4px}
+body:not(.mob) .stage{position:relative}
+body:not(.mob) .stage .cmprange{position:absolute;left:50%;transform:translateX(-50%);bottom:4px;z-index:4;margin:0!important}
+@media(min-width:1200px){ body:not(.mob) #v-sim>.chapter-header #sqdesc{min-height:3.1em} }
+@media(min-width:1200px) and (max-width:1499px){ body:not(.mob) #v-sim>.chapter-header #sqdesc{min-height:1.55em} }
+
+/* PC：道具は1行（PNG保存・共有は「表示…」の中）、注意は1件1行、課題中の見積もりは4つ、判定欄は1〜2行 */
+@media(min-width:761px){
+  body:not(.mob) .pro-out #vmore{display:inline-block}
+  body:not(.mob) .pro-out .vtools:not(.more) #save,body:not(.mob) .pro-out .vtools:not(.more) #share{display:none}
+  body:not(.mob) .pro-out .vtools button{min-height:28px}
+  body:not(.mob) .pro-out .warns li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body[data-mode=mission]:not(.mob) .pro-out .metric:not(.k-cnr):not(.k-t):not(.k-snr):not(.k-sar){display:none}
+  body[data-mode=mission]:not(.mob) .pro-out .metric.k-cnr{grid-column:auto!important;display:block}
+  body[data-mode=mission]:not(.mob) .pro-out .metric.k-cnr .cnrh{display:none}
+  body[data-mode=mission]:not(.mob) .pro-out .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+  body:not(.mob) .pro-out .mstat{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:5px 10px}
+  body:not(.mob) .pro-out .mstat .msl{display:flex;gap:10px;margin:0;min-width:0;flex:1 1 0;overflow:hidden}
+  body:not(.mob) .pro-out .mstat .msl li{flex:0 1 auto;min-width:0}
+  body:not(.mob) .pro-out .mstat .mslast{flex:0 0 100%;margin:0;font-size:12px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--rt-ink-2)}
+  body:not(.mob) .pro-out .mstat .msnext{margin:0}
+}
+.mstat .mshint{border:1px solid var(--rt-accent);background:var(--rt-surface);color:var(--rt-accent-dark,var(--rt-accent));border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer;flex:none}
+body.mob .mstat .mshint{min-height:30px;margin-top:4px}
+body.mob .mstat .mslast{font-size:11px;margin:3px 0 0;font-weight:400}
+.metric .cnrh{font-size:inherit}
+body.mob .metric .cnrh{display:none}
+@media(max-width:1499px){ .sidebar .brand-name{white-space:nowrap;font-size:14px} }
+/* スマホ：右列（見積もり＋注意）が画像の高さに収まるように小さく。注意の欄は場所を取らない */
+body.mob.simview #v-sim>.pro-out .metrics{min-height:0!important;gap:3px!important}
+body.mob.simview #v-sim>.pro-out .metric{padding:2px 7px!important}
+body.mob.simview #v-sim>.pro-out .metric b{font-size:13.5px!important;line-height:1.25}
+body.mob.simview #v-sim>.pro-out .metric span{font-size:10px!important;line-height:1.25}
+body.mob.simview #v-sim>.pro-out .warns{min-height:0!important;height:auto!important;max-height:calc(2.7em + 6px);overflow:hidden}
+body.mob.simview #v-sim>.pro-out .warns.open{max-height:none}
+body.mob.simview #v-sim>.pro-out .warns li{font-size:10.5px!important;line-height:1.35!important}
+body.mob.simview #v-sim>.pro-out .warns li.none{display:none!important}
+body.mob.simview #v-sim>.pro-out:has(.mstat.open) .warns{display:none}
+body.mob.simview #v-sim>.pro-out .sim-output{grid-template-rows:auto auto auto minmax(0,1fr) auto auto!important}
+
+/* PC：出力の切り替え（DWI の b 値・ADC など）は見出しの下の1行の札に。高さは常に確保（シーケンスを替えても画像の大きさが変わらない） */
+@media(min-width:761px){
+  body:not(.mob) .pro-out .thumbs{display:flex;flex-wrap:nowrap;gap:4px;height:26px;margin:2px 0 4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+  body:not(.mob) .pro-out .thumbs button{flex:none;background:var(--rt-surface);border:1px solid var(--rt-line-strong);border-radius:999px;padding:0 10px;height:24px;line-height:22px;overflow:visible}
+  body:not(.mob) .pro-out .thumbs button canvas{display:none}
+  body:not(.mob) .pro-out .thumbs button span{position:static;background:transparent;color:var(--rt-ink-2);font-size:12px;padding:0;line-height:22px}
+  body:not(.mob) .pro-out .thumbs button[aria-pressed=true]{background:var(--rt-accent);border-color:var(--rt-accent)} body:not(.mob) .pro-out .thumbs button[aria-pressed=true] span{color:#fff}
+  #pin{min-width:7.5em}
+  body[data-mode=learn]:not(.mob) .pro-out .metric.k-cnr{grid-column:auto!important;display:block}
+  body[data-mode=learn]:not(.mob) .pro-out .metric.k-cnr .cnrh{display:none}
+  body[data-mode=learn]:not(.mob) .pro-out .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+body[data-mode=learn]:not(.mob) .pro-out .metrics,body[data-mode=mission]:not(.mob) .pro-out .metrics{grid-template-columns:repeat(4,minmax(0,1fr))!important;min-height:0!important}
+@media(min-width:1200px) and (max-width:1799px){ body:not(.mob) .pro-out .vtools:not(.more) label{display:none} }
+body:not(.mob) .pro-out .warns{margin-top:6px}
+
+/* スマホ：出力の切り替え（DWI など）は見出しの行の右に札で（固定欄の高さを変えない） */
+body.mob.simview #v-sim>.pro-out .sim-image h3{grid-column:1!important;min-width:0}
+body.mob.simview #v-sim>.pro-out .thumbs{grid-column:2!important;grid-row:1!important;max-width:none!important;display:flex;flex-wrap:nowrap;gap:3px;overflow-x:auto;height:22px;margin:0!important;scrollbar-width:none;justify-content:flex-start}
+body.mob.simview #v-sim>.pro-out .thumbs::-webkit-scrollbar{display:none}
+body.mob.simview #v-sim>.pro-out .thumbs button{flex:none;background:var(--rt-surface);border:1px solid var(--rt-line-strong);border-radius:999px;padding:0 8px;height:22px;line-height:20px}
+body.mob.simview #v-sim>.pro-out .thumbs button canvas{display:none}
+body.mob.simview #v-sim>.pro-out .thumbs button span{position:static;background:transparent;color:var(--rt-ink-2);font-size:10.5px;padding:0;line-height:20px}
+body.mob.simview #v-sim>.pro-out .thumbs button[aria-pressed=true]{background:var(--rt-accent);border-color:var(--rt-accent)} body.mob.simview #v-sim>.pro-out .thumbs button[aria-pressed=true] span{color:#fff}
+body.mob.simview #v-sim>.pro-out .warns{align-self:start}
+body.mob #learncard .mcol3 .sim-presets{gap:6px} body.mob #learncard .mcol3 .sim-presets button{min-height:34px;font-size:12.5px;padding:3px 12px}
+
+/* 見出しの行：シーケンス名（左）と出力の切り替えの札（右）を1行に */
+.imghead{display:flex;align-items:center;gap:8px;min-width:0}
+.imghead h3{flex:1 1 0;min-width:0;margin:0!important}
+.imghead .thumbs{flex:0 1 auto;max-width:65%;justify-content:flex-start}
+body:not(.mob) .pro-out .imghead{height:26px;margin:0 0 4px}
+body:not(.mob) .pro-out .thumbs{margin:0!important;height:24px}
+body.mob.simview #v-sim>.pro-out .imghead{grid-column:1 / -1;grid-row:1}
+body.mob.simview #v-sim>.pro-out .imghead .thumbs{grid-column:auto!important;grid-row:auto!important}
+body.mob.simview #v-sim>.pro-out .sim-image h3{grid-column:auto!important}
+/* 判定欄：PC は高さ固定（条件は1件1行、多いときは中でスクロール）、スマホは開いたときだけ重ねて表示 */
+body:not(.mob) .pro-out .mstat{display:block!important;height:100px;box-sizing:border-box;padding:5px 10px!important;overflow:hidden}
+body:not(.mob) .pro-out .mstat .mshead{display:flex;align-items:center;gap:10px;height:24px}
+body:not(.mob) .pro-out .mstat .msact{margin-left:auto;display:flex;gap:6px}
+body:not(.mob) .pro-out .mstat .msdrop{height:78px;overflow-y:auto;scrollbar-width:thin}
+body:not(.mob) .pro-out .mstat .msl{display:block!important;margin:0!important}
+body:not(.mob) .pro-out .mstat .msl li{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.55}
+body:not(.mob) .pro-out .mstat .mslast{margin:2px 0 0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body:not(.mob) .pro-out .mstat .mshint{margin-top:3px}
+.mstat .msnext{min-height:26px!important;padding:2px 12px!important;margin:0!important}
+body.mob .mstat{position:relative}
+body.mob .mstat .mshead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+body.mob .mstat .msdrop{display:none}
+body.mob .mstat.open .msdrop{display:block;position:absolute;left:-1px;right:-1px;top:100%;z-index:6;background:var(--rt-surface);border:1px solid var(--rt-accent);border-radius:0 0 8px 8px;padding:6px 8px;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+body.mob .mstat.open .msl{display:block!important}
+body.mob.simview #v-sim>.pro-out:has(.mstat.open) .warns{display:revert}
+/* 見積もりの値とラベルは1行（全文はマウスを乗せると出る） */
+body:not(.mob) .pro-out .metric b,body:not(.mob) .pro-out .metric span{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block}
+body[data-mode=learn]:not(.mob) .pro-out .metric.k-cnr b small,body[data-mode=mission]:not(.mob) .pro-out .metric.k-cnr b small{display:none}
+/* スマホの注意欄：ちょうど2行で切る */
+body.mob.simview #v-sim>.pro-out .warns{max-height:calc(2.7em + 4px)!important}
+body.mob.simview #v-sim>.pro-out .warns li{max-height:calc(2.7em + 4px)!important}
+/* ノートPC：グラフの設定（チェックと凡例）はたためる欄に */
+.chopt>summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--rt-muted);margin:2px 0 4px}
+
+/* 比較の切替ボタンは画像に重ねる（固定の開始・解除で周りが動かない）。「比較用に固定」は幅を固定 */
+body:not(.mob) .stage .cmpbar{position:absolute!important;top:4px;left:50%;transform:translateX(-50%);z-index:4;margin:0!important;flex:none!important;background:rgba(8,18,27,.72);border-color:transparent!important}
+body:not(.mob) .stage .cmpbar button{background:transparent;color:#fff}
+body:not(.mob) .stage .cmpbar button.on{background:var(--rt-accent);color:#fff}
+#pin{width:8.2em;min-width:0!important;justify-content:center;text-align:center}
+body.mob #pin{width:7.6em}
+
+/* PC の見積もり：高さを固定（エキスパート2行・勉強用と課題1行）。注意は1行 */
+@media(min-width:761px){
+  body:not(.mob) .pro-out .metrics{grid-auto-rows:44px;height:93px;overflow:hidden;margin-top:6px!important}
+  body[data-mode=mission]:not(.mob) .pro-out .metrics{height:44px!important}
+  body:not(.mob) .pro-out .metric{height:44px;box-sizing:border-box}
+  body:not(.mob) .pro-out .metric.k-cnr{grid-column:auto!important;display:block!important}
+  body:not(.mob) .pro-out .metric.k-cnr .cnrp,body:not(.mob) .pro-out .metric.k-cnr .cnrh,body:not(.mob) .pro-out .metric.k-cnr b small{display:none}
+  body:not(.mob) .pro-out .warns{height:28px;margin-top:6px!important;overflow:hidden}
+  body:not(.mob) .pro-out .warns li{margin:0!important;padding:3px 9px!important;line-height:20px}
+  body:not(.mob) .pro-out .warns li:nth-child(n+2){display:none}
+  body:not(.mob) .pro-out .warns li:first-child:not(:only-child)::after{content:" ＋";font-weight:700}
+  body:not(.mob) .pro-out .mstat .msdrop{height:64px!important}
+}
+.wsbar .wsmenu{font-size:15px;line-height:1;padding:2px 9px}
+.wsbar .wsseq{max-width:260px}
+.wsbar button[disabled]{opacity:.4;cursor:default}
+@media(min-width:1200px){ body:not(.mob) #chartctl:empty{min-height:274px!important} }
+/* スマホの課題：クリア後も1行（次の課題へは右に）。カードの条件の一覧とヒントのボタンは、上の欄と重複するので出さない */
+body.mob .mstat .mshead{flex-wrap:nowrap} body.mob .mstat .mshd{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} body.mob .mstat .msnext{flex:none;min-height:24px!important;padding:1px 9px!important;font-size:11.5px}
+body.mob #learncard #mcrit,body.mob #learncard #mhintbtn{display:none}
+.mdone button{border:1px solid var(--rt-accent);background:var(--rt-surface);color:var(--rt-accent-dark,var(--rt-accent));border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer;margin-top:6px}
+#psdcv{min-height:230px}
+@media(min-width:761px){ body:not(.mob) #chartnote{min-height:120px} }
+body.mob.simview #v-sim>.pro-out .imghead{height:22px;overflow:hidden}
+body.mob.simview #v-sim>.pro-out .metric{padding:1px 7px!important}
+body.mob.simview #v-sim>.pro-out .metric b{line-height:1.2!important}
+body.mob .mstat .msnext{min-height:0!important;height:20px;line-height:18px!important;padding:0 8px!important;font-size:11px!important}
+body.mob .mstat .mshd{line-height:20px}
+.mstat .msnext{white-space:nowrap;flex:none}
+
+/* PC：画像の下の帯は、どのモードもほぼ同じ高さ（画像の大きさをモードでそろえる） */
+@media(min-width:761px){
+  body:not(.mob):not([data-mode=mission]) .pro-out .warns{height:52px!important}
+  body:not(.mob):not([data-mode=mission]) .pro-out .warns li:nth-child(2){display:block!important;margin-top:2px!important}
+  body:not(.mob):not([data-mode=mission]) .pro-out .warns li:nth-child(n+3){display:none}
+  body:not(.mob):not([data-mode=mission]) .pro-out .warns li:first-child:not(:only-child)::after{content:none}
+  body:not(.mob):not([data-mode=mission]) .pro-out .warns li:nth-child(2):not(:last-child)::after{content:" ＋";font-weight:700}
+  body:not(.mob) .pro-out .mstat{height:72px!important}
+  body:not(.mob) .pro-out .mstat .mshead{height:22px!important}
+  body:not(.mob) .pro-out .mstat .msdrop{height:40px!important}
+  body:not(.mob) .pro-out .mstat .msl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+  body:not(.mob) .pro-out .mstat .msact .mshint{margin:0}
+}
+.wsbar .wst{cursor:help}
+
+.cnrs{display:none} body:not(.mob) .pro-out .metric.k-cnr .cnrs{display:inline;font-size:inherit}
+body.mob .cnrs{display:none}
+#stage canvas,#chartcv{transition:none}
+body.computing:not(.dragging) #stage canvas{opacity:.8;transition:opacity .2s ease 1s}
+body:not(.dragging) #chartcv.stale{opacity:.6;transition:opacity .2s ease 1s}
+body.mob .mstat .mshd::after{content:" ▾";font-size:10px}
+body.mob .mstat.open .mshd::after{content:" ▴"}
+body.mob #mresult{display:none}
+.wsbar button{min-height:26px;min-width:28px}
+
+.pro-params.onecol .sim-controls{grid-template-columns:1fr!important}
+.wsbar select{min-height:26px}
+/* スマホの CNR のカードは「CNR」と値だけの1行（高さを変えない） */
+body.mob .metric.k-cnr b small,body.mob .metric.k-cnr .cnrp,body.mob .metric.k-cnr .cnrs,body.mob .metric.k-cnr .cnrh{display:none!important}
+body.mob.simview #v-sim>.pro-out .metric{height:36px;overflow:hidden;box-sizing:border-box}
+@media(min-width:761px){
+  body[data-mode=learn]:not(.mob) .pro-out .warns li:first-child{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-height:46px}
+  body[data-mode=learn]:not(.mob) .pro-out .warns li:nth-child(n+2){display:none!important}
+}
+/* 横に学習カードと並ぶときも、部位・病変の設定は上詰め（縦に間延びさせない） */
+.pro-top #sim-setup{align-content:flex-start;row-gap:10px}
+/* 薄表示から戻るときも滑らかに（急に明るく戻らない） */
+#stage canvas,#chartcv{transition:opacity .2s ease}
+@media(min-width:761px){ body:not(.mob) .pro-chart #chartctl:empty{min-height:var(--chctl,274px)!important} }
+/* PC：注意がないときも「注意事項なし」を1行（場所が空いて見えないように） */
+@media(min-width:761px){ body:not(.mob) .pro-out ul.warns li.none{display:block!important;border:0;background:transparent;color:var(--rt-muted);padding:4px 8px;font-size:12.5px} }
+/* PC：「課題クリア！」などの通知は右上へ（下の注意の行を隠さない） */
+@media(min-width:761px){ body:not(.mob) #toast{bottom:auto;top:72px;left:auto;right:24px;transform:translateY(-10px)} body:not(.mob) #toast.on{transform:translateY(0)} }
+/* 勉強用・PC：パラメータの下が空くときは学習のポイントを置く（上のカードは作業画面から外れているため） */
+.lside{margin-top:14px;padding:12px 14px;border:1px solid var(--rt-line);border-radius:10px;background:var(--rt-surface-2,rgba(0,0,0,.02))}
+.lside h3{font-size:14px;margin:0 0 6px}
+.lside p{font-size:13px;margin:0 0 6px;line-height:1.6}
+.lside ul{font-size:13px;margin:0;padding-left:1.2em;line-height:1.65}
+.lside li{margin:2px 0}
+body.mob .lside{display:none!important}
+/* スマホ：注意の欄は押すと全文が出ることを右下の「▸」で示す */
+body.mob.simview #v-sim>.pro-out .warns{position:relative}
+body.mob.simview #v-sim>.pro-out .warns:not(.open):has(li:not(.none))::after{content:"▸";content:"▸" / "";position:absolute;right:2px;bottom:1px;font-size:12px;line-height:1;padding:2px 4px;color:#fff;background:var(--rt-accent);border-radius:4px;font-weight:700}
+body.mob.simview #v-sim>.pro-out .warns:not(.open) li:first-child:not(:only-child)::after{content:""}
+/* スマホ：注意の欄を押したら全文を重ねて表示（固定欄の高さは変えない） */
+body.mob.simview #v-sim>.pro-out .warns.open{height:calc(2.7em + 6px)!important;max-height:calc(2.7em + 6px)!important;overflow:visible!important;position:relative;z-index:30}
+body.mob.simview #v-sim>.pro-out .warns.open li:not(.none){display:block!important;-webkit-line-clamp:unset!important;max-height:none!important;overflow:visible!important;background-color:var(--rt-surface,#fff)!important;background-image:linear-gradient(rgba(214,110,60,.14),rgba(214,110,60,.14));box-shadow:0 4px 14px rgba(0,0,0,.22);position:relative}
+body.mob.simview #v-sim>.pro-out .warns.open li:not(.none)+li{margin-top:0}
+body.mob.simview #v-sim>.pro-out .warns:focus-visible{outline:2px solid var(--rt-accent);outline-offset:1px}
+/* 課題カード（作業画面の上）：高さを固定せず、課題文・レベル選択が欄の中でスクロールしないように（中身が増えるのはヒント・結果の列だけで、その列は内側で収める） */
+#mbar #learncard{height:auto!important;min-height:142px}
+#mbar .mcol1{flex:0 1 520px!important;overflow:visible!important;padding-right:0}
+#mbar .mlvsel{flex-wrap:wrap!important}
+#mbar .mcol2{max-height:120px}
+/* 課題の欄（画像の下）：欄の中でスクロールさせない。閉じているときは要約、押すと（ヒントを出したときも）全文を重ねて表示。欄の高さは変えない */
+.mstat .mscaret{font-size:11px;font-weight:400;opacity:.8}
+body.mob .mstat .mscaret{display:none}
+.mstat .msold,.mstat .msfull{display:none}
+.mstat.open .msold,.mstat.open .msfull{display:block}
+.mstat.open .msshort{display:none}
+@media(min-width:761px){
+  body:not(.mob) .pro-out .mstat{position:relative;overflow:visible!important}
+  body:not(.mob) .pro-out .mstat .msdrop{overflow:hidden!important;scrollbar-width:none}
+  body:not(.mob) .pro-out .mstat.open .msdrop{position:absolute;left:-1px;right:-1px;top:29px;height:auto!important;max-height:none;z-index:25;background:var(--rt-surface);border:1px solid var(--rt-accent);border-top:0;border-radius:0 0 8px 8px;padding:4px 10px 9px;box-shadow:0 10px 22px rgba(0,0,0,.18)}
+  body:not(.mob) .pro-out .mstat.open .msdrop .mslast,body:not(.mob) .pro-out .mstat.open .msl li{white-space:normal!important;overflow:visible;text-overflow:clip;line-height:1.55}
+  body:not(.mob) .pro-out .mstat.open .msdrop .mslast{margin:4px 0 0!important}
+}
+/* 課題中の帯（PC・作業画面）：帯そのものを課題のバナーに。太字・囲み・2行まで。高さは固定（課題を替えても画像の大きさが変わらない） */
+.wsbar.wsmis{height:62px;padding:0 12px 0 10px;border:1.5px solid var(--rt-accent);border-left:6px solid var(--rt-accent);background:var(--rt-accent-soft,#fbeee8)}
+.wsbar .wst.wsgoal{display:flex;align-items:center;gap:12px;white-space:normal;cursor:default;overflow:hidden;color:var(--rt-ink)}
+.wsgoal .lab{flex:none;background:var(--rt-accent);color:#fff;border-radius:6px;padding:3px 10px;font-weight:800;font-size:13px}
+.wsgoal .tt{flex:0 1 auto;max-width:32%;font-weight:800;font-size:16px;line-height:1.35;color:var(--rt-ink)}
+.wsgoal .gg{flex:1 1 0;min-width:0;font-size:14px;line-height:1.5;color:var(--rt-ink);font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wsbar.wsmis select{background:var(--rt-surface)}
+/* 課題の欄（閉じているとき）：行の高さをそろえ、半分だけ見える行を作らない */
+@media(min-width:761px){
+  body:not(.mob) .pro-out .mstat:not(.open) .msdrop{height:38px!important}
+  body:not(.mob) .pro-out .mstat:not(.open) .msl{row-gap:0!important;gap:0 12px!important}
+  body:not(.mob) .pro-out .mstat:not(.open) .msl li,body:not(.mob) .pro-out .mstat:not(.open) .mslast{height:19px;line-height:19px!important;margin:0!important}
+}
+.mstat .msmore{border:1px solid var(--rt-accent);background:var(--rt-surface);color:var(--rt-accent-dark,var(--rt-accent));border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;cursor:pointer;flex:none}
 </style>
 </head>
-<body><a class="skip" href="#v-sim">本文へ移動</a>
+<body class="boot"><a class="skip" href="#v-sim">本文へ移動</a>
 <a href="#mainContent" style="position:absolute;left:-9999px" onfocus="this.style.left='10px'" onblur="this.style.left='-9999px'">本文へ</a>
 <div class="layout">
 <aside class="sidebar" id="sidebar" aria-label="シーケンスの選択"><div class="brand"><div class="brand-mark">MR</div><div class="brand-name">パラメータシミュレーター Pro</div><div class="brand-meta">院内教育版 · 全身・網羅版 2026.11</div><input id="seqq" class="book-search" type="search" aria-label="シーケンスを検索" placeholder="シーケンス名で検索（HASTE・FASE…）"></div><nav id="navigation"></nav></aside><div id="sbgrip" role="separator" aria-orientation="vertical" aria-label="サイドバーの幅（ドラッグ・左右キーで調整、ダブルクリックで元に戻す）" title="ドラッグで幅を変更／ダブルクリックで元に戻す" tabindex="0"></div>
 <div id="shade" class="mobile-shade"></div>
-<main class="main" id="mainContent"><header class="topbar"><div><button type="button" class="menu-btn" id="menu" aria-label="目次を開く" aria-expanded="false">目次</button> <b>パラメータから画像を考える — 全身版</b></div><div><span>Siemens · Canon · GE · Philips · Fujifilm · United Imaging ／ 0.55・1.5・3 T</span> <label class="themesw"><span>配色</span><select id="themesel" aria-label="配色"><option value="standard">標準</option><option value="clinical">ライト</option><option value="dark">ダーク</option><option value="warm">ウォーム</option></select></label><button type="button" class="print-button" onclick="window.print()">印刷</button></div></header>
+<main class="main" id="mainContent"><header class="topbar"><div><button type="button" class="menu-btn" id="menu" aria-label="目次を開く" aria-expanded="false">目次</button><button type="button" class="menu-btn sbtog" id="sbtog" aria-pressed="false" title="左のメニューを隠して、作業画面を広くします">メニューを隠す</button> <b>パラメータから画像を考える — 全身版</b></div><div><span>Siemens · Canon · GE · Philips · Fujifilm · United Imaging ／ 0.55・1.5・3 T</span> <label class="themesw"><span>配色</span><select id="themesel" aria-label="配色"><option value="standard">標準</option><option value="clinical">ライト</option><option value="dark">ダーク</option><option value="warm">ウォーム</option></select></label><button type="button" class="print-button" onclick="window.print()">印刷</button></div></header>
 <div class="content" id="content">
  <div class="view" id="v-sim" tabindex="-1">
   <header class="chapter-header"><div class="chapter-no">PARAMETER LAB PRO · <span id="sqcat"></span></div><h1 id="sqname">—</h1>
-   <p class="sim-beginner">まず1つのつまみだけ動かして、画像・右側の見積もり・コントラストのグラフがどう変わるかを見ましょう。グラフの縦の破線が現在の値です。画像は上下左右のドラッグでウインドウ幅・レベル、ダブルクリックで自動に戻ります。</p>
+   <p class="sim-beginner">まず1つのつまみだけ動かして、画像・画像の下の見積もり・コントラストのグラフがどう変わるかを見ましょう。グラフの縦の破線が現在の値です。画像は上下左右のドラッグでウインドウ幅・レベル、ダブルクリックで自動に戻ります。</p>
    <p id="sqdesc"></p><div class="vend" id="vend"></div></header>
   <div class="notice"><p><strong>すべて教育用モデルです。</strong>組織値は文献値を丸めた代表値または推定値で、仮想ファントムは解析的な図形で描いた模式図です。患者画像・診断閾値・装置の表示値（撮像時間・SAR）を再現するものではありません。メーカー名称は確認度つきで表示しています。</p></div>
   <div class="pro-top one" id="protop">
@@ -456,22 +910,24 @@ body.mob select{font-size:15px}
      <div class="sim-controls" id="sys"></div></section>
   </div>
   <div id="mbar" class="mbar" hidden aria-label="課題"></div>
+  <div id="wsbar" class="wsbar" hidden></div>
   <div class="pro-grid">
    <div class="pro-params">
     <section class="sim-card" id="sim-params"><h2>撮像パラメータ <button type="button" class="chipbtn" id="reset" style="float:right;font-size:12.5px">既定値に戻す</button></h2>
      <div id="optbox" class="optbox" hidden><div class="opth">目的を優先して最適化 <span class="q" title="いまの条件から出発し、選んだ目的が良くなる方向へパラメータを自動で動かします。撮像時間・SNR・SAR・分解能などの制約は守ります。">?</span></div><div id="optbtns" class="optbtns" role="group" aria-label="最適化の目的"></div><div id="optres" class="optres" hidden aria-live="polite"></div></div>
      <div class="gtools"><button type="button" id="gopen">すべて開く</button><button type="button" id="gclose">すべて閉じる</button><span>見出しを押すと開閉します</span></div>
      <div id="params"></div>
-     <p class="sim-note">最短値より短い TE・TR・エコー間隔は計算時に補正し、数値を黄色で示します。範囲は装置の上限より広く取ってあり、実機で設定できない値も含みます。</p></section>
+     <p class="sim-note">最短値より短い TE・TR・エコー間隔は計算時に補正し、数値を黄色で示します。範囲は装置の上限より広く取ってあり、実機で設定できない値も含みます。</p><div id="lside" class="lside" hidden></div></section>
    </div>
    <div class="pro-side"><aside class="pro-out" aria-label="画像と見積もり">
-    <div class="sim-output"><div class="sim-image"><h3><span id="imgttl">—</span><span class="busy" id="busy"></span></h3>
-      <div class="stage" id="stage"></div><div id="minichart" hidden aria-label="コントラストのグラフ（小）"></div>
-      <div class="vtools"><label><input type="checkbox" id="showK"> k空間</label><label><input type="checkbox" id="showLab"> 組織境界</label><label><input type="checkbox" id="color"> カラー</label>
-       <button type="button" id="pin">比較用に固定</button><button type="button" id="auto">自動WW/WL</button><button type="button" id="save">PNG保存</button><button type="button" id="share" title="いまの部位・シーケンス・パラメータを再現できるリンクをコピーします">リンクで共有</button></div><div id="cmptab" class="cmptab" hidden></div>
-      <div class="thumbs" id="thumbs"></div>
-      <div class="hover" id="hover">画像上にカーソルを置くと、組織名・信号・T1/T2 を表示します。</div></div>
-     <div class="metrics" id="metrics"></div><ul class="warns" id="warns"></ul></div>
+    <div class="sim-output"><div class="sim-image"><div class="imghead"><h3><span id="imgttl">—</span><span class="busy" id="busy">計算中…</span></h3><div class="thumbs" id="thumbs"></div></div>
+<div class="vtools"><label><input type="checkbox" id="showK"> k空間</label><label><input type="checkbox" id="showLab"> 組織境界</label><label><input type="checkbox" id="color"> カラー</label>
+       <button type="button" id="pin">比較用に固定</button><button type="button" id="auto">自動WW/WL</button><button type="button" id="save">PNG保存</button><button type="button" id="share" title="いまの部位・シーケンス・パラメータを再現できるリンクをコピーします">リンクで共有</button></div>
+      <div class="stage" id="stage"></div><div class="hover" id="hover">画像上にカーソルを置くと、組織名・信号・T1/T2 を表示します。</div><div id="minichart" hidden aria-label="コントラストのグラフ（小）"></div>
+      <div class="metrics" id="metrics"></div><ul class="warns" id="warns"></ul>
+<div id="cmptab" class="cmptab" hidden></div>
+      </div>
+     </div>
     </aside><aside class="pro-chart" aria-label="コントラストのグラフ"><div class="sim-output chartbox"><h3 style="font-size:14px;margin:0 0 8px">コントラストのグラフ</h3><div id="chartctl"></div><canvas id="chartcv" tabindex="0" role="img" aria-describedby="chartnote" style="width:100%;display:block;background:var(--ch-bg,#fff);border:1px solid var(--rt-line);border-radius:4px"></canvas><div class="hover" id="chartnote" aria-live="polite"></div></div><div id="kfill" hidden></div><details id="psdbox" class="psdbox" open><summary>パルスシーケンス図（模式図）</summary><canvas id="psdcv" role="img" aria-label="パルスシーケンス図" style="width:100%;display:block"></canvas><div id="psdnote" class="psdnote"></div></details>
    </aside></div>
   </div>

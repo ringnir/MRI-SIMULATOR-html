@@ -61,7 +61,7 @@
 | | |
 |---|---|
 | 🎯 **Optimize for a goal** | One-click buttons — Shorter scan, Higher SNR, Finer resolution, Higher contrast (CNR), Lower SAR — adjust parameters while respecting constraints (time, SNR, SAR, resolution). Review the before/after table, then apply or undo |
-| 🏆 **Tasks with auto-grading** | 28 tasks in four levels — Student, Basic, Advanced and Expert, seven each — from *Make a T1-weighted image* to *High-resolution fat-suppressed PD of the knee at 3 T* and *Raise grey–white CNR in MPRAGE*. Eight (⚠) are artifact tasks: they start from an image with deliberately introduced noise, respiratory ghosts, parallel-imaging noise, aliasing, chemical shift, metal, EPI distortion or several overlapping artifacts; you first identify the cause (multiple choice), then change the settings to reduce it (graded from the image background). On desktop, the task is shown as a wide bar directly above the workspace, so criteria (✓/✗ with current values), parameters, image and chart are all on one screen. Automatic pass/fail, graded hints (the first names the parameters to change and marks them on screen), and CSV export of time, hints used and changes made (usable for teaching and education research) |
+| 🏆 **Tasks with auto-grading** | 28 tasks in four levels — Student, Basic, Advanced and Expert, seven each — from *Make a T1-weighted image* to *High-resolution fat-suppressed PD of the knee at 3 T* and *Raise grey–white CNR in MPRAGE*. Eight (⚠) are artifact tasks: they start from an image with deliberately introduced noise, respiratory ghosts, parallel-imaging noise, aliasing, chemical shift, metal, EPI distortion or several overlapping artifacts; you first identify the cause (multiple choice), then change the settings to reduce it (graded from the image background). On desktop, the task is shown in bold in a framed bar at the top of the workspace, so criteria (✓/✗ with current values), parameters, image and chart are all on one screen. Automatic pass/fail, graded hints (the first names the parameters to change and marks them on screen), and CSV export of time, hints used and changes made (usable for teaching and education research) |
 | 🎓 **Learning mode** | 15 common sequences with only the parameters that matter for learning, teaching points and presets |
 | 🔗 **Share by link** | Region, sequence, parameters and chart settings are encoded in the URL; opening the link restores the same conditions (handy for slides or answering questions) |
 
@@ -107,7 +107,7 @@
 | `#mission` | Tasks (auto-graded) |
 | `#expert&c=…` | A link made with *Share link* that restores its conditions |
 
-**Switching modes.** Use the *Learning / Task / Expert* switch at the top of the sidebar (on phones, open it with the menu button at the top left). *Task* starts with the first task you have not solved yet. Buttons above the task card choose the level (Student, Basic, Advanced, Expert) and show how many you have solved in each.
+**Switching modes.** Use the *Learning / Task / Expert* switch at the top of the sidebar (on a PC, show it with ☰ or *Show menu* if it is hidden; on phones, open it with the menu button at the top left). *Task* starts with the first task you have not solved yet. Buttons above the task card choose the level (Student, Basic, Advanced, Expert) and show how many you have solved in each.
 
 **Basics.** Choose the anatomy, lesions and field strength at the top, then move the parameters on the left; the image in the middle and the chart on the right update. The dashed vertical line in the chart is the current value. Drag on the image to change window width/level; double-click to reset. Click a parameter group heading to open or close it.
 
@@ -195,14 +195,14 @@ For bug reports, vendor-name corrections and proposals, see [CONTRIBUTING.md](CO
 
 If you use it in a paper or presentation, please cite it as:
 
-> Ito, R. (2026). *MRI Parameter Simulator Pro (whole-body edition)* (Version 1.1.0) [Computer software]. https://github.com/ringnir/MRI-SIMULATOR-html
+> Ito, R. (2026). *MRI Parameter Simulator Pro (whole-body edition)* (Version 1.2.0) [Computer software]. https://github.com/ringnir/MRI-SIMULATOR-html
 
 ```bibtex
 @software{Ito_MRI_Parameter_Simulator_Pro_2026,
   author  = {Ito, Rintaro},
   title   = {{MRI Parameter Simulator Pro (whole-body edition)}},
   year    = {2026},
-  version = {1.1.0},
+  version = {1.2.0},
   url     = {https://github.com/ringnir/MRI-SIMULATOR-html},
   license = {MIT}
 }

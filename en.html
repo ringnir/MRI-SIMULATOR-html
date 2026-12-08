@@ -459,7 +459,26 @@ html[data-theme=dark] .pgrp>button.grp:hover{color:var(--rt-accent-dark)}
 .thumbs button[aria-pressed=true]{border-color:var(--rt-accent)}
 .thumbs button span{position:absolute;left:0;right:0;bottom:0;background:rgba(8,18,27,.72);color:#fff;font-size:10.5px;line-height:1.3;padding:2px 4px;text-align:left}
 .hover{font-size:12.5px;color:var(--rt-ink-2);min-height:22px;margin-top:8px;line-height:1.6}
-.busy{font-size:12px;color:var(--rt-accent-dark);font-weight:700}
+#hover{height:3.2em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#chartnote{min-height:3.2em}
+.busy{font-size:12px;color:var(--rt-accent-dark);font-weight:700;white-space:nowrap;flex:none;visibility:hidden}
+.busy.on{visibility:visible}
+.qtip{position:fixed;z-index:400;background:var(--rt-ink,#1b2430);color:#fff;font-size:12.5px;line-height:1.6;padding:8px 11px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-weight:400}
+.sim-control .q{position:relative;cursor:pointer}
+.sim-control .q::after{content:"";position:absolute;inset:-9px}
+.cvph{display:flex;align-items:center;justify-content:center;background:#08121b;color:#8aa;border-radius:4px;font-size:13px;max-width:100%}
+.sim-image h3{position:relative}
+body.mob .sim-image h3 .busy{position:absolute;right:0;top:0;background:var(--rt-surface);padding:0 4px}
+.stage{align-items:center}
+/* パラメータ：名前は左、数値は右上にそろえ、スライダーは必ず下の行 */
+label.sim-control[data-k]:not([data-k=bvals]){display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;row-gap:2px;align-items:end;align-content:end}
+label.sim-control[data-k] .nm{grid-column:1;min-width:0;line-height:1.3}
+label.sim-control[data-k] .val{grid-column:2;float:none!important;margin:0!important;align-self:end}
+label.sim-control[data-k] input[type=range]{grid-column:1 / -1;width:100%}
+/* スクロールバーの出入りで画像が横に動かないように、溝を常に確保 */
+.pro-out,.pro-chart,.pro-side,.pro-params>.sim-card{scrollbar-gutter:stable}
+html{scrollbar-gutter:stable}
+#imgttl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
 .metric{background:var(--rt-surface);border:1px solid var(--rt-line);border-radius:var(--rt-radius-sm);padding:5px 9px;line-height:1.35}
 .metric b{display:block;font-size:15.5px;color:var(--rt-accent-dark);font-variant-numeric:tabular-nums}
@@ -501,12 +520,13 @@ ul.warns li.info{background:var(--rt-accent-soft);border-color:var(--rt-accent-l
 .les{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 2px}
 .vend{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin:4px 0 0}
 .vend b{color:var(--rt-navy)}
+.vend .vp{display:contents}
 .chapter-header .vend b{color:#8fe3df} .chapter-header .vend span{color:#fff}
 .chapter-header .cf.o{background:#1c6b45;color:#e8f5ee;border-color:#2f8f61} .chapter-header .cf.c{background:#7a4f08;color:#fff6e5;border-color:#a06a10} .chapter-header .cf.x{background:#9f2f3b;color:#fdecee;border-color:#c04a57}
 #v-sim .chapter-header{padding:20px 28px 18px;margin-bottom:18px} #v-sim .chapter-header h1{font-size:26px;margin-bottom:4px} #v-sim .chapter-header p{font-size:14.5px;line-height:1.75;margin-bottom:6px} #v-sim .chapter-header p.sim-beginner{margin:8px 0 8px;padding:8px 14px}
 .vend{grid-template-columns:auto 1fr auto 1fr auto 1fr;font-size:13.5px} @media(max-width:1100px){ .vend{grid-template-columns:auto 1fr} }
 .sidebar .nav-btn small{max-width:calc(var(--sbw,300px) - 150px)}
-:root{--sbw:300px}
+:root{--sbw:300px} @media(max-width:1499px){ :root{--sbw:236px} }
 @media(min-width:761px){ .layout{grid-template-columns:var(--sbw) minmax(0,1fr)} }
 #sbgrip{position:fixed;top:var(--rt-bar-h,0px);bottom:0;left:calc(var(--sbw) - 4px);width:8px;cursor:col-resize;z-index:20;touch-action:none;background:transparent}
 #sbgrip::after{content:"";position:absolute;left:3px;top:0;bottom:0;width:2px;background:transparent;transition:background .15s}
@@ -648,7 +668,7 @@ body.mob .sidebar,body .sidebar.open{z-index:130} body.mob #shade,#shade.visible
 #vmore{display:none}
 .mquit{border-color:var(--rt-line-strong)!important;color:var(--rt-muted)!important}
 body.mob.simview #v-sim>.pro-out{padding:5px 8px 5px}
-body.mob.simview #v-sim>.pro-out .sim-output{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;row-gap:3px;align-items:start;padding:6px}
+body.mob.simview #v-sim>.pro-out .sim-output{display:grid;grid-template-columns:min(200px,50vw) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto auto;column-gap:8px;row-gap:3px;align-items:start;padding:6px}
 body.mob.simview #v-sim>.pro-out .sim-image{display:contents}
 body.mob.simview #v-sim>.pro-out .sim-image h3{grid-column:1 / -1;grid-row:1;margin:0}
 body.mob.simview #v-sim>.pro-out .stage{grid-column:1;grid-row:2 / span 3;flex-direction:column;align-items:center;gap:3px}
@@ -659,13 +679,18 @@ body.mob.simview #v-sim>.pro-out .thumbs{grid-column:1;grid-row:5;max-width:200p
 body.mob.simview #v-sim>.pro-out .mstat{grid-column:2;grid-row:2;margin:0;padding:3px 7px;font-size:11.5px}
 body.mob.simview #v-sim>.pro-out .metrics{grid-column:2;grid-row:3;display:flex;flex-direction:column;gap:3px;overflow:visible;margin:0;padding:0}
 body.mob.simview #v-sim>.pro-out .metric{max-width:none;padding:2px 7px;display:flex;flex-direction:column}
-body.mob.simview #v-sim>.pro-out .metric:nth-child(n+5){display:none}
+body.mob.simview #v-sim>.pro-out .metric{display:none}
+body.mob.simview #v-sim>.pro-out .metric.k-cnr,body.mob.simview #v-sim>.pro-out .metric.k-t,body.mob.simview #v-sim>.pro-out .metric.k-snr,body.mob.simview #v-sim>.pro-out .metric.k-sar{display:flex}
+body.mob.simview #v-sim>.pro-out .metric.k-t{order:1} body.mob.simview #v-sim>.pro-out .metric.k-snr{order:2} body.mob.simview #v-sim>.pro-out .metric.k-sar{order:3} body.mob.simview #v-sim>.pro-out .metric.k-cnr{order:4}
+body.mob.simview #v-sim>.pro-out .metric b,body.mob.simview #v-sim>.pro-out .metric span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+body.mob.simview #v-sim>.pro-out .metric b small{display:none}
 body.mob.simview #v-sim>.pro-out .metric b{font-size:13px;line-height:1.25}
 body.mob.simview #v-sim>.pro-out .metric span{font-size:10px;line-height:1.25}
-body.mob.simview #v-sim>.pro-out .warns{grid-column:2;grid-row:4;margin:0;max-height:none;font-size:10.5px;line-height:1.35;padding:0;cursor:pointer}
-body.mob.simview #v-sim>.pro-out .warns li{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:2px 6px;margin:0 0 2px}
+body.mob.simview #v-sim>.pro-out .warns{grid-column:2;grid-row:4;margin:0;max-height:none;font-size:10.5px;line-height:1.35;padding:0;cursor:pointer;min-height:calc(2.7em + 6px)}
+body.mob.simview #v-sim>.pro-out .warns.open{height:auto}
+body.mob.simview #v-sim>.pro-out .warns li{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:2px 6px;margin:0;max-height:calc(2.7em + 6px);box-sizing:border-box}
 body.mob.simview #v-sim>.pro-out .warns li:nth-child(n+2){display:none}
-body.mob.simview #v-sim>.pro-out .warns.open li{display:block;-webkit-line-clamp:unset}
+body.mob.simview #v-sim>.pro-out .warns.open li{display:block;-webkit-line-clamp:unset;max-height:none;margin-bottom:2px}
 body.mob.simview #v-sim>.pro-out .warns:not(.open) li:first-child:not(:only-child)::after{content:" ＋";font-weight:700}
 body.mob.simview #v-sim>.pro-out .vtools{grid-column:1 / -1;grid-row:6;flex-wrap:wrap;gap:4px;margin:3px 0 0}
 body.mob.simview #v-sim>.pro-out .vtools label{display:none}
@@ -692,7 +717,7 @@ body.mob .pro-params .sim-control[data-k] input[type=range]{flex:1 0 100%;height
 body.mob .pro-params .sim-control .q{font-size:9.5px;width:14px;height:14px;line-height:14px}
 body.mob .pro-params .sim-control select{font-size:12.5px;min-height:30px;padding:2px 6px}
 body.mob .pro-params .pgrp .grp{padding:6px 0;font-size:13.5px}
-body.mob .optbtns{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px} body.mob .optbtns::-webkit-scrollbar{display:none}
+body.mob .optbtns{flex-wrap:wrap;gap:5px}
 body.mob .optbtns button{flex:none}
 body.mob .gtools span{display:none} body.mob .gtools button{min-height:26px;padding:2px 10px;font-size:12px}
 body.mob .pro-params .sim-card>h2{font-size:16px;margin:0 0 6px}
@@ -745,7 +770,7 @@ body.mob .mlvsel button{font-size:11.5px;padding:3px 8px}
   body:not(.mob) .pro-params>.sim-card{flex:1 1 auto;min-height:0;overflow:auto;margin:0}
   body:not(.mob) .pro-out,body:not(.mob) .pro-chart{position:relative;top:auto;height:100%;max-height:none;min-height:0;overflow:auto}
   body:not(.mob) .pro-params>.sim-card,body:not(.mob) .pro-out,body:not(.mob) .pro-chart{scrollbar-width:thin;scrollbar-color:var(--rt-line-strong) transparent}
-  body:not(.mob) .pro-out>.sim-output{min-height:100%;box-sizing:border-box}
+  body:not(.mob) .pro-out>.sim-output{box-sizing:border-box}
   body:not(.mob) .pro-params>.sim-card{padding:16px 16px 14px}
   body:not(.mob) .pro-params>.sim-card>h2{position:sticky;top:-16px;z-index:3;background:var(--rt-surface);margin:-16px -16px 8px;padding:14px 16px 8px;border-bottom:1px solid var(--rt-line)}
   body:not(.mob) .pro-out .sim-output{padding:12px 14px}
@@ -770,12 +795,12 @@ body.mob .mlvsel button{font-size:11.5px;padding:3px 8px}
 /* ===== PC の課題バー（作業画面のすぐ上、横長） ===== */
 .mcol1,.mcol2,.mcol3{min-width:0}
 #mbar{scroll-margin-top:12px;margin:0 0 10px}
-body.mbar:not(.mob) #mstat{display:none!important}
-#mbar #learncard{display:flex;gap:18px;align-items:stretch;margin:0;padding:10px 16px;border:1px solid var(--rt-accent);box-shadow:0 1px 0 rgba(0,0,0,.02);height:196px;box-sizing:border-box;overflow:hidden}
+
+#mbar #learncard{display:flex;gap:18px;align-items:stretch;margin:0;padding:10px 16px;border:1px solid var(--rt-accent);box-shadow:0 1px 0 rgba(0,0,0,.02);height:142px;box-sizing:border-box;overflow:hidden}
 #mbar .mcol1,#mbar .mcol2{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--rt-line-strong) transparent;padding-right:4px}
 #mbar .mcol3{overflow:visible}
-#mbar .mcol1{flex:0 0 330px} #mbar .mcol2{flex:1 1 auto} #mbar .mcol3{flex:0 0 auto}
-#mbar .mlvsel{margin:0 0 6px;gap:3px} #mbar .mlvsel button{padding:2px 8px;font-size:11.5px}
+#mbar .mcol1{flex:0 0 410px} #mbar .mcol2{flex:1 1 auto} #mbar .mcol3{flex:0 0 auto}
+#mbar .mlvsel{margin:0 0 6px;gap:3px;flex-wrap:nowrap} #mbar .mlvsel button{padding:2px 7px;font-size:11px;white-space:nowrap}
 #mbar h2{font-size:16px;margin:0 0 2px;line-height:1.35} #mbar .mlv{margin:0 0 4px;font-size:11.5px} #mbar .mgoal{font-size:12.5px;line-height:1.55;margin:0}
 #mbar .mquiz{margin:0 0 6px;padding:5px 9px} #mbar .mquiz .mq{font-size:12.5px;margin:1px 0 4px} #mbar .mqopts button{padding:2px 9px;font-size:12px} #mbar .mqfb{margin:3px 0 0;font-size:12px}
 #mbar .mquiz .mq:last-child{display:none}
@@ -842,21 +867,450 @@ body.mob .sim-control input[type=number]{font-size:16px}
 body.mob select{font-size:15px}
 @media print{ #mtabs{display:none!important} }
 
+
+/* ===== 2026-12 UI 改善（ちらつき・レイアウト） ===== */
+/* スマホ：押しやすさ（指で押す所は 36px 以上） */
+body.mob.simview #v-sim>.pro-out .vtools button{min-height:36px;padding:4px 12px}
+body.mob .optbtns button{min-height:36px}
+body.mob .pro-params .sim-control[data-k] .val input{height:32px}
+body.mob .gtools button{min-height:36px}
+body.mob .pgrp>button.grp{min-height:40px}
+body.mob input[type=checkbox]{width:18px;height:18px}
+
+/* ===== PC（幅 1200px 以上）：見出しを薄くして、作業画面を最初の画面に入れる ===== */
+.phsel{display:none}
+@media(min-width:1200px){
+  body:not(.mob) #v-sim{display:block!important}
+  body:not(.mob) #v-sim>.chapter-header{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,auto);column-gap:22px;row-gap:0;align-items:start;padding:10px 18px 8px!important;margin:0 0 8px!important}
+  body:not(.mob) #v-sim>.chapter-header>*{grid-column:1}
+  body:not(.mob) #v-sim>.chapter-header .chapter-no{margin:0;font-size:11px}
+  body:not(.mob) #v-sim>.chapter-header h1{font-size:20px!important;margin:0 0 2px!important;line-height:1.3}
+  body:not(.mob) #v-sim>.chapter-header #sqdesc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px!important;line-height:1.55!important;margin:0!important;cursor:pointer}
+  body:not(.mob) #v-sim>.chapter-header #sqdesc.open{-webkit-line-clamp:unset}
+  body:not(.mob) #v-sim>.chapter-header p.sim-beginner{font-size:12px!important;margin:4px 0!important;padding:4px 9px!important}
+  body:not(.mob) #v-sim>.chapter-header .vend{grid-column:2;grid-row:1 / span 4;display:grid!important;grid-template-columns:auto auto auto auto!important;gap:1px 10px!important;font-size:12px!important;margin:0!important;align-content:start;white-space:nowrap}
+  body:not(.mob) #v-sim>.chapter-header .vend .cf{font-size:0;width:8px;height:8px;padding:0;margin-left:4px;vertical-align:1px}
+  body:not(.mob) #v-sim>.chapter-header .notice.inhero{grid-column:1 / -1;margin:6px 0 0;padding:5px 0 0}
+  body:not(.mob) #v-sim>.chapter-header .notice.inhero p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px!important;cursor:pointer}
+  body:not(.mob) #v-sim>.chapter-header .notice.inhero.open p{white-space:normal}
+  body:not(.mob) #protop{margin:0 0 8px!important;display:block!important}
+  body:not(.mob) #protop.one #sim-setup,body:not(.mob) #sim-setup{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:8px 14px!important;height:auto!important}
+  body:not(.mob) #sim-setup>h2{display:none}
+  body:not(.mob) #sim-setup .phchips{margin:0!important;display:block!important}
+  body:not(.mob) #sim-setup .phrow{display:none!important}
+  body:not(.mob) .phsel{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+  body:not(.mob) .phsel select{font-size:13.5px;padding:5px 8px;min-width:260px;border:1px solid var(--rt-line-strong);border-radius:var(--rt-radius-sm);background:var(--rt-surface);color:var(--rt-ink)}
+  body:not(.mob) #sim-setup .les{display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:0!important;font-size:12.5px;flex:1 1 380px}
+  body:not(.mob) #sim-setup .les>.sim-control{width:auto!important;margin:0 4px 0 0!important;font-weight:700}
+  body:not(.mob) #sim-setup .les label{display:inline-flex!important;margin:0!important}
+  body:not(.mob) #sim-setup #popts:empty{display:none}
+  body:not(.mob) #sim-setup #popts,body:not(.mob) #sim-setup #sys{display:flex!important;gap:10px;margin:0!important;grid-template-columns:none!important}
+  body:not(.mob) #sim-setup #sys .sim-control,body:not(.mob) #sim-setup #popts .sim-control{display:inline-flex;align-items:center;gap:8px;margin:0!important;font-size:13px;font-weight:700}
+  body:not(.mob) #sim-setup #sys select,body:not(.mob) #sim-setup #popts select{width:auto;min-width:96px;margin:0;padding:5px 8px}
+  body:not(.mob) #learncard{padding:10px 14px!important;margin:0 0 8px}
+  body:not(.mob) #protop:not(.one){display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+}
+/* 1200〜1499px（ノートPC）：3列のまま、パラメータは1列（名前が折り返さないように）。画像とグラフを同時に見る */
+@media(min-width:1200px) and (max-width:1499px){
+  body:not(.mob) .pro-grid{grid-template-columns:minmax(250px,0.78fr) minmax(0,1.2fr) minmax(0,1fr)!important;gap:10px!important}
+  body:not(.mob) .pro-params .sim-controls{grid-template-columns:1fr!important;gap:6px!important}
+  body:not(.mob) .pro-params>.sim-card{padding:12px 12px 10px!important}
+  body:not(.mob) .pro-params>.sim-card>h2{margin:-12px -12px 6px!important;padding:12px 12px 6px!important;top:-12px!important}
+  body:not(.mob) .pgrp>button.grp{font-size:14px}
+}
+
+/* PC：見積もりは画像のすぐ下に、小さく4列で（撮像時間・SNR・SARが常に見えるように） */
+@media(min-width:761px){
+  body:not(.mob) .pro-out .metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px;align-content:start}
+  body:not(.mob) .pro-out .metric{padding:3px 8px;min-width:0}
+  body:not(.mob) .pro-out .metric b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body:not(.mob) .pro-out .metric span{display:block;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body:not(.mob) .pro-out .metric.k-cnr{display:flex;align-items:baseline;gap:8px;grid-column:1 / -1}
+  body:not(.mob) .pro-out .metric.k-cnr b{flex:none}
+  body:not(.mob) .pro-out .metric.k-t,body:not(.mob) .pro-out .metric.k-snr,body:not(.mob) .pro-out .metric.k-sar{border-color:var(--rt-accent-line,var(--rt-line))}
+  body:not(.mob) .pro-out .warns{margin-top:6px}
+  body:not(.mob) .pro-out .warns li{padding:4px 9px;margin:3px 0;font-size:12px;line-height:1.5}
+}
+@media(min-width:1200px) and (min-height:680px){
+  body:not(.mob) .pro-grid{height:var(--gridH,calc(100vh - 24px))!important}
+}
+
+@media(min-width:1200px){
+  body:not(.mob) .content{padding-top:12px!important}
+  body:not(.mob) .topbar{padding-top:9px!important;padding-bottom:9px!important}
+  label.sim-control[data-k] .val input{width:58px!important}
+  label.sim-control[data-k] .val small{font-size:10.5px}
+}
+@media(min-width:1200px) and (max-width:1499px){
+  body:not(.mob) #v-sim>.chapter-header .vend{grid-column:1 / -1!important;grid-row:auto!important;display:flex!important;flex-wrap:wrap;gap:1px 16px!important;margin-top:4px!important}
+  body:not(.mob) #v-sim>.chapter-header .vend .vp{display:inline-flex;gap:6px;align-items:baseline}
+  body:not(.mob) #v-sim>.chapter-header #sqdesc{-webkit-line-clamp:1}
+  body:not(.mob) .phsel select{min-width:200px}
+}
+
+body.boot .layout{visibility:hidden}
+
+/* スマホ：画像の上の注記を減らし（見出しと重複）、解剖に重ならないように */
+body.mob .cv .lab{display:none}
+body.mob.simview #v-sim>.pro-out .stage .cv .lab2{font-size:8.5px;right:3px;bottom:2px;opacity:.9}
+body.mob.simview #v-sim>.pro-out .stage .cv .lab2 .vx{display:none}
+
+/* 課題の達成状況（画像のすぐ下）：条件を1行ずつ、高さが変わらないように */
+.mstat{cursor:default}
+.mstat .mshd{all:unset;cursor:pointer;display:block;font-weight:700}
+.mstat .msl{list-style:none;margin:3px 0 0;padding:0;font-size:12px;font-weight:400}
+.mstat .msl li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.55}
+.mstat .msl li.ng{color:var(--rt-danger,#b42318)} .mstat .msl li.ok{color:var(--rt-ok,#17804a)}
+.mstat .msnext{margin-top:5px;border:1px solid var(--rt-ok,#17804a);background:var(--rt-ok,#17804a);color:#fff;border-radius:999px;padding:4px 14px;font-weight:700;cursor:pointer;min-height:32px}
+body.mob .mstat .msl{display:none} body.mob .mstat.open .msl{display:block}
+
+.wlc{position:fixed;inset:0;z-index:500;background:rgba(20,16,12,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.wlcbox{background:var(--rt-surface,#fff);color:var(--rt-ink);border-radius:14px;max-width:460px;width:100%;padding:20px 20px 14px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.wlcbox h2{margin:0 0 12px;font-size:19px}
+.wlcopt{display:block;width:100%;text-align:left;border:1px solid var(--rt-line-strong);background:var(--rt-surface);border-radius:10px;padding:11px 14px;margin:0 0 8px;cursor:pointer;color:var(--rt-ink)}
+.wlcopt b{display:block;font-size:15px;color:var(--rt-accent-dark,var(--rt-accent))} .wlcopt span{display:block;font-size:12.5px;color:var(--rt-muted);margin-top:2px;line-height:1.5}
+.wlcopt.first{border-color:var(--rt-accent);background:var(--rt-accent-soft)}
+.wlcopt:hover,.wlcopt:focus-visible{border-color:var(--rt-accent)}
+.wlcnote{font-size:12px;color:var(--rt-muted);margin:6px 2px 0}
+
+/* スマホのグラフタブ：グラフを選択欄より上に */
+body.mob .pro-chart .chartbox{display:flex;flex-direction:column}
+body.mob .pro-chart .chartbox>h3{order:0} body.mob .pro-chart .chartbox>#chartcv{order:1} body.mob .pro-chart .chartbox>#chartnote{order:2} body.mob .pro-chart .chartbox>#chartctl{order:3;margin-top:8px}
+label.sim-control[data-k] .nm .uh{display:block;font-size:10.5px;font-weight:400;color:var(--rt-muted);line-height:1.3}
+
+.sbtog{display:none;margin-right:10px;font-size:12.5px}
+@media(min-width:761px){ body:not(.mob) .sbtog{display:inline-flex;align-items:center} }
+body.sbhide:not(.mob) .layout{grid-template-columns:minmax(0,1fr)!important}
+body.sbhide:not(.mob) .sidebar,body.sbhide:not(.mob) #sbgrip{display:none!important}
+@media(min-width:761px){ body:not(.mob) #chartctl:empty{min-height:325px} }
+
+/* PC の課題の帯：条件は画像の下（#mstat）に出すので帯からは外し、帯を低く */
+body:not(.mob) #mbar .mcrit{display:none}
+#mbar .mcol3 .sim-presets button{padding:3px 10px!important}
+#mbar .mcol1 .mlv{display:inline} #mbar .mcol1 h2{font-size:15px!important}
+
+/* スマホ：画像まわりのボタンは押しやすく（古い小さい指定より優先） */
+body.mob.simview #v-sim>.pro-out .sim-image .vtools button,body.mob.simview #v-sim>.pro-out .vtools>button{min-height:36px!important;padding:4px 12px!important;font-size:12.5px!important}
+body.mob .vtools label{min-height:36px;display:inline-flex;align-items:center;gap:6px}
+/* スマホ：WW/WL は左下に（下端中央の方向表示 P と離す） */
+body.mob.simview #v-sim>.pro-out .stage .cv .lab2{right:auto!important;left:4px!important;text-align:left}
+/* 各社名称の確認度：短い文字で */
+.vend .cf{font-size:9.5px!important;width:auto!important;height:auto!important;padding:0 5px!important;line-height:1.5}
+/* パラメータ名：日本語の語の途中で折り返さない */
+label.sim-control[data-k] .nm{word-break:keep-all;overflow-wrap:anywhere}
+/* 最適化：見出しを押すと開く（既定は閉じて1行） */
+.optbox .opth{cursor:pointer;display:flex;align-items:center;gap:6px}
+.optbox .opth::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+.optbox:not(.closed) .opth::before{transform:rotate(90deg)}
+.optbox.closed .optbtns,.optbox.closed .optres{display:none!important}
+.optbox.closed{padding-bottom:6px!important}
+.nm .nw{white-space:nowrap}
+
+/* スマホ：画像の下のボタンは1段に（自動WW/WL・共有は「表示…」の中へ） */
+body.mob.simview #v-sim>.pro-out .vtools:not(.more) #auto,body.mob.simview #v-sim>.pro-out .vtools:not(.more) #share{display:none}
+body.mob.simview #v-sim>.pro-out .vtools{flex-wrap:nowrap}
+body.mob.simview #v-sim>.pro-out .vtools.more{flex-wrap:wrap}
+/* スマホの課題：右列は「達成状況・撮像時間・SNR・SAR」（CNR は条件の一覧で見る） */
+body.mob[data-mode=mission].simview #v-sim>.pro-out .metric.k-cnr{display:none!important}
+.lpts{margin:8px 0 0} .lpts summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--rt-muted)} .lpts ul{margin-top:6px}
+
+/* スマホの比較：切り替えボタンと境目のつまみは画像に重ねる（上の固定欄の高さを変えない） */
+body.mob.simview #v-sim>.pro-out .stage{position:relative}
+body.mob.simview #v-sim>.pro-out .stage .cmpbar{position:absolute;top:2px;left:50%;transform:translateX(-50%);z-index:4;margin:0!important;background:rgba(8,18,27,.7);border-radius:999px;padding:2px}
+body.mob.simview #v-sim>.pro-out .stage .cmpbar button{min-height:26px!important;color:#fff;background:transparent;border-color:transparent}
+body.mob.simview #v-sim>.pro-out .stage .cmpbar button.on{background:var(--rt-accent);}
+body.mob.simview #v-sim>.pro-out .stage .cmprange{position:absolute;left:0;right:0;bottom:2px;z-index:4;margin:0!important;width:100%!important}
+body.mob.simview #v-sim>.pro-out .stage .cmpmsg{position:absolute;left:4px;right:4px;bottom:20px;z-index:4;font-size:10.5px;background:rgba(255,255,255,.9);padding:3px 6px;border-radius:6px;margin:0}
+
+label.sim-control[data-k] .nm.nw1{white-space:nowrap}
+.cv.small .lab{display:none}
+.cv.small .lab2{left:6px;right:auto;text-align:left;font-size:10.5px}
+.cv.small .lab2 .vx{display:none}
+body.mob #sim-tissue td{white-space:nowrap}
+@media(max-width:1499px){ .sidebar .brand-name{font-size:15px} .sidebar .modesw button{font-size:11.5px;padding:6px 2px} }
+
+/* PC：画像の道具は画像の上に1行、組織の情報は画像のすぐ下に1行（列の中でスクロールしなくても全部見える） */
+@media(min-width:761px){
+  body:not(.mob) .pro-out .vtools{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin:2px 0 6px;font-size:12px}
+  body:not(.mob) .pro-out .vtools button{min-height:0;padding:2px 9px;font-size:12px}
+  body:not(.mob) .pro-out .vtools label{font-size:12px;gap:3px}
+  body:not(.mob) #hover{height:22px;margin-top:4px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:22px}
+  body:not(.mob) .pro-out .metrics{min-height:0}
+}
+.pgrp>button.grp{word-break:keep-all} .pgrp>button.grp .gbadge{white-space:nowrap;flex:none}
+body.mob .mstat .msl li{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+/* ノートPCで作業画面に合わせたとき：部位・静磁場と、いまの課題・学習の要点を1行で（上へ戻らなくてよいように） */
+.wsbar{display:flex;align-items:center;gap:10px;height:36px;margin:0 0 8px;padding:0 12px;border:1px solid var(--rt-line);border-radius:var(--rt-radius-sm,8px);background:var(--rt-surface);font-size:12.5px;white-space:nowrap;overflow:hidden}
+.wsbar[hidden]{display:none}
+.wsbar select{font-size:12.5px;padding:2px 6px;max-width:230px;border:1px solid var(--rt-line-strong);border-radius:6px;background:var(--rt-surface);color:var(--rt-ink)}
+.wsbar .wst{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--rt-ink-2)} .wsbar .wst b{color:var(--rt-accent-dark,var(--rt-accent))}
+.wsbar button{border:1px solid var(--rt-line-strong);background:var(--rt-surface);border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer;flex:none}
+.pro-out .mstat{min-height:0!important}
+body.mob.simview #v-sim>.pro-out .metric{padding:4px 8px}
+body.mob.simview #v-sim>.pro-out .metric b{font-size:14.5px}
+body.mob.simview #v-sim>.pro-out .metric span{font-size:10.5px}
+body.mob.simview #v-sim>.pro-out .metrics{gap:5px}
+.pgrp>button.grp{white-space:nowrap}
+
+/* スマホの組織表：見出しの行を、上に固定した画像の欄の下に貼り付ける */
+body.mob #sim-tissue .data-table-wrap{overflow:visible}
+body.mob #sim-tissue table{font-size:11px;width:100%}
+body.mob #sim-tissue thead th{position:sticky;top:var(--mobTop,0px);z-index:2;background:var(--rt-surface-2,var(--rt-surface));font-size:10.5px}
+body.mob #sim-tissue td{white-space:normal} body.mob #sim-tissue td:nth-child(2){white-space:nowrap}
+ul.warns li.none{display:none}
+body.mob.simview #v-sim>.pro-out .warns li.none{display:block;border:0;background:transparent;color:var(--rt-muted);padding:2px 6px}
+body.mob #sim-tissue th:nth-child(n+4),body.mob #sim-tissue td:nth-child(n+4){display:none}
+body.mob #sim-tissue table{table-layout:fixed} body.mob #sim-tissue th,body.mob #sim-tissue td{padding:6px 5px!important} body.mob #sim-tissue th:nth-child(1){width:30%} body.mob #sim-tissue th:nth-child(2){width:38%} body.mob #sim-tissue .bar-cell i{max-width:60px}
+body.mob.simview #v-sim>.pro-out .metrics{min-height:180px}
+body.mob.simview #v-sim>.pro-out .warns{height:calc(2.7em + 6px);overflow:hidden} body.mob.simview #v-sim>.pro-out .warns.open{height:auto;overflow:visible}
+
+/* 比較：切替ボタンは1行を占め、2枚は横に並べる。スライダーのつまみは画像に重ねる */
+body:not(.mob) .stage .cmpbar{flex:0 0 100%;margin:0 0 4px}
+body:not(.mob) .stage{position:relative}
+body:not(.mob) .stage .cmprange{position:absolute;left:50%;transform:translateX(-50%);bottom:4px;z-index:4;margin:0!important}
+@media(min-width:1200px){ body:not(.mob) #v-sim>.chapter-header #sqdesc{min-height:3.1em} }
+@media(min-width:1200px) and (max-width:1499px){ body:not(.mob) #v-sim>.chapter-header #sqdesc{min-height:1.55em} }
+
+/* PC：道具は1行（PNG保存・共有は「表示…」の中）、注意は1件1行、課題中の見積もりは4つ、判定欄は1〜2行 */
+@media(min-width:761px){
+  body:not(.mob) .pro-out #vmore{display:inline-block}
+  body:not(.mob) .pro-out .vtools:not(.more) #save,body:not(.mob) .pro-out .vtools:not(.more) #share{display:none}
+  body:not(.mob) .pro-out .vtools button{min-height:28px}
+  body:not(.mob) .pro-out .warns li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body[data-mode=mission]:not(.mob) .pro-out .metric:not(.k-cnr):not(.k-t):not(.k-snr):not(.k-sar){display:none}
+  body[data-mode=mission]:not(.mob) .pro-out .metric.k-cnr{grid-column:auto!important;display:block}
+  body[data-mode=mission]:not(.mob) .pro-out .metric.k-cnr .cnrh{display:none}
+  body[data-mode=mission]:not(.mob) .pro-out .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+  body:not(.mob) .pro-out .mstat{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:5px 10px}
+  body:not(.mob) .pro-out .mstat .msl{display:flex;gap:10px;margin:0;min-width:0;flex:1 1 0;overflow:hidden}
+  body:not(.mob) .pro-out .mstat .msl li{flex:0 1 auto;min-width:0}
+  body:not(.mob) .pro-out .mstat .mslast{flex:0 0 100%;margin:0;font-size:12px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--rt-ink-2)}
+  body:not(.mob) .pro-out .mstat .msnext{margin:0}
+}
+.mstat .mshint{border:1px solid var(--rt-accent);background:var(--rt-surface);color:var(--rt-accent-dark,var(--rt-accent));border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer;flex:none}
+body.mob .mstat .mshint{min-height:30px;margin-top:4px}
+body.mob .mstat .mslast{font-size:11px;margin:3px 0 0;font-weight:400}
+.metric .cnrh{font-size:inherit}
+body.mob .metric .cnrh{display:none}
+@media(max-width:1499px){ .sidebar .brand-name{white-space:nowrap;font-size:14px} }
+/* スマホ：右列（見積もり＋注意）が画像の高さに収まるように小さく。注意の欄は場所を取らない */
+body.mob.simview #v-sim>.pro-out .metrics{min-height:0!important;gap:3px!important}
+body.mob.simview #v-sim>.pro-out .metric{padding:2px 7px!important}
+body.mob.simview #v-sim>.pro-out .metric b{font-size:13.5px!important;line-height:1.25}
+body.mob.simview #v-sim>.pro-out .metric span{font-size:10px!important;line-height:1.25}
+body.mob.simview #v-sim>.pro-out .warns{min-height:0!important;height:auto!important;max-height:calc(2.7em + 6px);overflow:hidden}
+body.mob.simview #v-sim>.pro-out .warns.open{max-height:none}
+body.mob.simview #v-sim>.pro-out .warns li{font-size:10.5px!important;line-height:1.35!important}
+body.mob.simview #v-sim>.pro-out .warns li.none{display:none!important}
+body.mob.simview #v-sim>.pro-out:has(.mstat.open) .warns{display:none}
+body.mob.simview #v-sim>.pro-out .sim-output{grid-template-rows:auto auto auto minmax(0,1fr) auto auto!important}
+
+/* PC：出力の切り替え（DWI の b 値・ADC など）は見出しの下の1行の札に。高さは常に確保（シーケンスを替えても画像の大きさが変わらない） */
+@media(min-width:761px){
+  body:not(.mob) .pro-out .thumbs{display:flex;flex-wrap:nowrap;gap:4px;height:26px;margin:2px 0 4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+  body:not(.mob) .pro-out .thumbs button{flex:none;background:var(--rt-surface);border:1px solid var(--rt-line-strong);border-radius:999px;padding:0 10px;height:24px;line-height:22px;overflow:visible}
+  body:not(.mob) .pro-out .thumbs button canvas{display:none}
+  body:not(.mob) .pro-out .thumbs button span{position:static;background:transparent;color:var(--rt-ink-2);font-size:12px;padding:0;line-height:22px}
+  body:not(.mob) .pro-out .thumbs button[aria-pressed=true]{background:var(--rt-accent);border-color:var(--rt-accent)} body:not(.mob) .pro-out .thumbs button[aria-pressed=true] span{color:#fff}
+  #pin{min-width:7.5em}
+  body[data-mode=learn]:not(.mob) .pro-out .metric.k-cnr{grid-column:auto!important;display:block}
+  body[data-mode=learn]:not(.mob) .pro-out .metric.k-cnr .cnrh{display:none}
+  body[data-mode=learn]:not(.mob) .pro-out .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+body[data-mode=learn]:not(.mob) .pro-out .metrics,body[data-mode=mission]:not(.mob) .pro-out .metrics{grid-template-columns:repeat(4,minmax(0,1fr))!important;min-height:0!important}
+@media(min-width:1200px) and (max-width:1799px){ body:not(.mob) .pro-out .vtools:not(.more) label{display:none} }
+body:not(.mob) .pro-out .warns{margin-top:6px}
+
+/* スマホ：出力の切り替え（DWI など）は見出しの行の右に札で（固定欄の高さを変えない） */
+body.mob.simview #v-sim>.pro-out .sim-image h3{grid-column:1!important;min-width:0}
+body.mob.simview #v-sim>.pro-out .thumbs{grid-column:2!important;grid-row:1!important;max-width:none!important;display:flex;flex-wrap:nowrap;gap:3px;overflow-x:auto;height:22px;margin:0!important;scrollbar-width:none;justify-content:flex-start}
+body.mob.simview #v-sim>.pro-out .thumbs::-webkit-scrollbar{display:none}
+body.mob.simview #v-sim>.pro-out .thumbs button{flex:none;background:var(--rt-surface);border:1px solid var(--rt-line-strong);border-radius:999px;padding:0 8px;height:22px;line-height:20px}
+body.mob.simview #v-sim>.pro-out .thumbs button canvas{display:none}
+body.mob.simview #v-sim>.pro-out .thumbs button span{position:static;background:transparent;color:var(--rt-ink-2);font-size:10.5px;padding:0;line-height:20px}
+body.mob.simview #v-sim>.pro-out .thumbs button[aria-pressed=true]{background:var(--rt-accent);border-color:var(--rt-accent)} body.mob.simview #v-sim>.pro-out .thumbs button[aria-pressed=true] span{color:#fff}
+body.mob.simview #v-sim>.pro-out .warns{align-self:start}
+body.mob #learncard .mcol3 .sim-presets{gap:6px} body.mob #learncard .mcol3 .sim-presets button{min-height:34px;font-size:12.5px;padding:3px 12px}
+
+/* 見出しの行：シーケンス名（左）と出力の切り替えの札（右）を1行に */
+.imghead{display:flex;align-items:center;gap:8px;min-width:0}
+.imghead h3{flex:1 1 0;min-width:0;margin:0!important}
+.imghead .thumbs{flex:0 1 auto;max-width:65%;justify-content:flex-start}
+body:not(.mob) .pro-out .imghead{height:26px;margin:0 0 4px}
+body:not(.mob) .pro-out .thumbs{margin:0!important;height:24px}
+body.mob.simview #v-sim>.pro-out .imghead{grid-column:1 / -1;grid-row:1}
+body.mob.simview #v-sim>.pro-out .imghead .thumbs{grid-column:auto!important;grid-row:auto!important}
+body.mob.simview #v-sim>.pro-out .sim-image h3{grid-column:auto!important}
+/* 判定欄：PC は高さ固定（条件は1件1行、多いときは中でスクロール）、スマホは開いたときだけ重ねて表示 */
+body:not(.mob) .pro-out .mstat{display:block!important;height:100px;box-sizing:border-box;padding:5px 10px!important;overflow:hidden}
+body:not(.mob) .pro-out .mstat .mshead{display:flex;align-items:center;gap:10px;height:24px}
+body:not(.mob) .pro-out .mstat .msact{margin-left:auto;display:flex;gap:6px}
+body:not(.mob) .pro-out .mstat .msdrop{height:78px;overflow-y:auto;scrollbar-width:thin}
+body:not(.mob) .pro-out .mstat .msl{display:block!important;margin:0!important}
+body:not(.mob) .pro-out .mstat .msl li{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.55}
+body:not(.mob) .pro-out .mstat .mslast{margin:2px 0 0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body:not(.mob) .pro-out .mstat .mshint{margin-top:3px}
+.mstat .msnext{min-height:26px!important;padding:2px 12px!important;margin:0!important}
+body.mob .mstat{position:relative}
+body.mob .mstat .mshead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+body.mob .mstat .msdrop{display:none}
+body.mob .mstat.open .msdrop{display:block;position:absolute;left:-1px;right:-1px;top:100%;z-index:6;background:var(--rt-surface);border:1px solid var(--rt-accent);border-radius:0 0 8px 8px;padding:6px 8px;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+body.mob .mstat.open .msl{display:block!important}
+body.mob.simview #v-sim>.pro-out:has(.mstat.open) .warns{display:revert}
+/* 見積もりの値とラベルは1行（全文はマウスを乗せると出る） */
+body:not(.mob) .pro-out .metric b,body:not(.mob) .pro-out .metric span{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block}
+body[data-mode=learn]:not(.mob) .pro-out .metric.k-cnr b small,body[data-mode=mission]:not(.mob) .pro-out .metric.k-cnr b small{display:none}
+/* スマホの注意欄：ちょうど2行で切る */
+body.mob.simview #v-sim>.pro-out .warns{max-height:calc(2.7em + 4px)!important}
+body.mob.simview #v-sim>.pro-out .warns li{max-height:calc(2.7em + 4px)!important}
+/* ノートPC：グラフの設定（チェックと凡例）はたためる欄に */
+.chopt>summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--rt-muted);margin:2px 0 4px}
+
+/* 比較の切替ボタンは画像に重ねる（固定の開始・解除で周りが動かない）。「比較用に固定」は幅を固定 */
+body:not(.mob) .stage .cmpbar{position:absolute!important;top:4px;left:50%;transform:translateX(-50%);z-index:4;margin:0!important;flex:none!important;background:rgba(8,18,27,.72);border-color:transparent!important}
+body:not(.mob) .stage .cmpbar button{background:transparent;color:#fff}
+body:not(.mob) .stage .cmpbar button.on{background:var(--rt-accent);color:#fff}
+#pin{width:8.2em;min-width:0!important;justify-content:center;text-align:center}
+body.mob #pin{width:7.6em}
+
+/* PC の見積もり：高さを固定（エキスパート2行・勉強用と課題1行）。注意は1行 */
+@media(min-width:761px){
+  body:not(.mob) .pro-out .metrics{grid-auto-rows:44px;height:93px;overflow:hidden;margin-top:6px!important}
+  body[data-mode=mission]:not(.mob) .pro-out .metrics{height:44px!important}
+  body:not(.mob) .pro-out .metric{height:44px;box-sizing:border-box}
+  body:not(.mob) .pro-out .metric.k-cnr{grid-column:auto!important;display:block!important}
+  body:not(.mob) .pro-out .metric.k-cnr .cnrp,body:not(.mob) .pro-out .metric.k-cnr .cnrh,body:not(.mob) .pro-out .metric.k-cnr b small{display:none}
+  body:not(.mob) .pro-out .warns{height:28px;margin-top:6px!important;overflow:hidden}
+  body:not(.mob) .pro-out .warns li{margin:0!important;padding:3px 9px!important;line-height:20px}
+  body:not(.mob) .pro-out .warns li:nth-child(n+2){display:none}
+  body:not(.mob) .pro-out .warns li:first-child:not(:only-child)::after{content:" ＋";font-weight:700}
+  body:not(.mob) .pro-out .mstat .msdrop{height:64px!important}
+}
+.wsbar .wsmenu{font-size:15px;line-height:1;padding:2px 9px}
+.wsbar .wsseq{max-width:260px}
+.wsbar button[disabled]{opacity:.4;cursor:default}
+@media(min-width:1200px){ body:not(.mob) #chartctl:empty{min-height:274px!important} }
+/* スマホの課題：クリア後も1行（次の課題へは右に）。カードの条件の一覧とヒントのボタンは、上の欄と重複するので出さない */
+body.mob .mstat .mshead{flex-wrap:nowrap} body.mob .mstat .mshd{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} body.mob .mstat .msnext{flex:none;min-height:24px!important;padding:1px 9px!important;font-size:11.5px}
+body.mob #learncard #mcrit,body.mob #learncard #mhintbtn{display:none}
+.mdone button{border:1px solid var(--rt-accent);background:var(--rt-surface);color:var(--rt-accent-dark,var(--rt-accent));border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer;margin-top:6px}
+#psdcv{min-height:230px}
+@media(min-width:761px){ body:not(.mob) #chartnote{min-height:120px} }
+body.mob.simview #v-sim>.pro-out .imghead{height:22px;overflow:hidden}
+body.mob.simview #v-sim>.pro-out .metric{padding:1px 7px!important}
+body.mob.simview #v-sim>.pro-out .metric b{line-height:1.2!important}
+body.mob .mstat .msnext{min-height:0!important;height:20px;line-height:18px!important;padding:0 8px!important;font-size:11px!important}
+body.mob .mstat .mshd{line-height:20px}
+.mstat .msnext{white-space:nowrap;flex:none}
+
+/* PC：画像の下の帯は、どのモードもほぼ同じ高さ（画像の大きさをモードでそろえる） */
+@media(min-width:761px){
+  body:not(.mob):not([data-mode=mission]) .pro-out .warns{height:52px!important}
+  body:not(.mob):not([data-mode=mission]) .pro-out .warns li:nth-child(2){display:block!important;margin-top:2px!important}
+  body:not(.mob):not([data-mode=mission]) .pro-out .warns li:nth-child(n+3){display:none}
+  body:not(.mob):not([data-mode=mission]) .pro-out .warns li:first-child:not(:only-child)::after{content:none}
+  body:not(.mob):not([data-mode=mission]) .pro-out .warns li:nth-child(2):not(:last-child)::after{content:" ＋";font-weight:700}
+  body:not(.mob) .pro-out .mstat{height:72px!important}
+  body:not(.mob) .pro-out .mstat .mshead{height:22px!important}
+  body:not(.mob) .pro-out .mstat .msdrop{height:40px!important}
+  body:not(.mob) .pro-out .mstat .msl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+  body:not(.mob) .pro-out .mstat .msact .mshint{margin:0}
+}
+.wsbar .wst{cursor:help}
+
+.cnrs{display:none} body:not(.mob) .pro-out .metric.k-cnr .cnrs{display:inline;font-size:inherit}
+body.mob .cnrs{display:none}
+#stage canvas,#chartcv{transition:none}
+body.computing:not(.dragging) #stage canvas{opacity:.8;transition:opacity .2s ease 1s}
+body:not(.dragging) #chartcv.stale{opacity:.6;transition:opacity .2s ease 1s}
+body.mob .mstat .mshd::after{content:" ▾";font-size:10px}
+body.mob .mstat.open .mshd::after{content:" ▴"}
+body.mob #mresult{display:none}
+.wsbar button{min-height:26px;min-width:28px}
+
+.pro-params.onecol .sim-controls{grid-template-columns:1fr!important}
+.wsbar select{min-height:26px}
+/* スマホの CNR のカードは「CNR」と値だけの1行（高さを変えない） */
+body.mob .metric.k-cnr b small,body.mob .metric.k-cnr .cnrp,body.mob .metric.k-cnr .cnrs,body.mob .metric.k-cnr .cnrh{display:none!important}
+body.mob.simview #v-sim>.pro-out .metric{height:36px;overflow:hidden;box-sizing:border-box}
+@media(min-width:761px){
+  body[data-mode=learn]:not(.mob) .pro-out .warns li:first-child{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-height:46px}
+  body[data-mode=learn]:not(.mob) .pro-out .warns li:nth-child(n+2){display:none!important}
+}
+/* 横に学習カードと並ぶときも、部位・病変の設定は上詰め（縦に間延びさせない） */
+.pro-top #sim-setup{align-content:flex-start;row-gap:10px}
+/* 薄表示から戻るときも滑らかに（急に明るく戻らない） */
+#stage canvas,#chartcv{transition:opacity .2s ease}
+@media(min-width:761px){ body:not(.mob) .pro-chart #chartctl:empty{min-height:var(--chctl,274px)!important} }
+/* PC：注意がないときも「注意事項なし」を1行（場所が空いて見えないように） */
+@media(min-width:761px){ body:not(.mob) .pro-out ul.warns li.none{display:block!important;border:0;background:transparent;color:var(--rt-muted);padding:4px 8px;font-size:12.5px} }
+/* PC：「課題クリア！」などの通知は右上へ（下の注意の行を隠さない） */
+@media(min-width:761px){ body:not(.mob) #toast{bottom:auto;top:72px;left:auto;right:24px;transform:translateY(-10px)} body:not(.mob) #toast.on{transform:translateY(0)} }
+/* 勉強用・PC：パラメータの下が空くときは学習のポイントを置く（上のカードは作業画面から外れているため） */
+.lside{margin-top:14px;padding:12px 14px;border:1px solid var(--rt-line);border-radius:10px;background:var(--rt-surface-2,rgba(0,0,0,.02))}
+.lside h3{font-size:14px;margin:0 0 6px}
+.lside p{font-size:13px;margin:0 0 6px;line-height:1.6}
+.lside ul{font-size:13px;margin:0;padding-left:1.2em;line-height:1.65}
+.lside li{margin:2px 0}
+body.mob .lside{display:none!important}
+/* スマホ：注意の欄は押すと全文が出ることを右下の「▸」で示す */
+body.mob.simview #v-sim>.pro-out .warns{position:relative}
+body.mob.simview #v-sim>.pro-out .warns:not(.open):has(li:not(.none))::after{content:"▸";content:"▸" / "";position:absolute;right:2px;bottom:1px;font-size:12px;line-height:1;padding:2px 4px;color:#fff;background:var(--rt-accent);border-radius:4px;font-weight:700}
+body.mob.simview #v-sim>.pro-out .warns:not(.open) li:first-child:not(:only-child)::after{content:""}
+/* スマホ：注意の欄を押したら全文を重ねて表示（固定欄の高さは変えない） */
+body.mob.simview #v-sim>.pro-out .warns.open{height:calc(2.7em + 6px)!important;max-height:calc(2.7em + 6px)!important;overflow:visible!important;position:relative;z-index:30}
+body.mob.simview #v-sim>.pro-out .warns.open li:not(.none){display:block!important;-webkit-line-clamp:unset!important;max-height:none!important;overflow:visible!important;background-color:var(--rt-surface,#fff)!important;background-image:linear-gradient(rgba(214,110,60,.14),rgba(214,110,60,.14));box-shadow:0 4px 14px rgba(0,0,0,.22);position:relative}
+body.mob.simview #v-sim>.pro-out .warns.open li:not(.none)+li{margin-top:0}
+body.mob.simview #v-sim>.pro-out .warns:focus-visible{outline:2px solid var(--rt-accent);outline-offset:1px}
+/* 課題カード（作業画面の上）：高さを固定せず、課題文・レベル選択が欄の中でスクロールしないように（中身が増えるのはヒント・結果の列だけで、その列は内側で収める） */
+#mbar #learncard{height:auto!important;min-height:142px}
+#mbar .mcol1{flex:0 1 520px!important;overflow:visible!important;padding-right:0}
+#mbar .mlvsel{flex-wrap:wrap!important}
+#mbar .mcol2{max-height:120px}
+/* 課題の欄（画像の下）：欄の中でスクロールさせない。閉じているときは要約、押すと（ヒントを出したときも）全文を重ねて表示。欄の高さは変えない */
+.mstat .mscaret{font-size:11px;font-weight:400;opacity:.8}
+body.mob .mstat .mscaret{display:none}
+.mstat .msold,.mstat .msfull{display:none}
+.mstat.open .msold,.mstat.open .msfull{display:block}
+.mstat.open .msshort{display:none}
+@media(min-width:761px){
+  body:not(.mob) .pro-out .mstat{position:relative;overflow:visible!important}
+  body:not(.mob) .pro-out .mstat .msdrop{overflow:hidden!important;scrollbar-width:none}
+  body:not(.mob) .pro-out .mstat.open .msdrop{position:absolute;left:-1px;right:-1px;top:29px;height:auto!important;max-height:none;z-index:25;background:var(--rt-surface);border:1px solid var(--rt-accent);border-top:0;border-radius:0 0 8px 8px;padding:4px 10px 9px;box-shadow:0 10px 22px rgba(0,0,0,.18)}
+  body:not(.mob) .pro-out .mstat.open .msdrop .mslast,body:not(.mob) .pro-out .mstat.open .msl li{white-space:normal!important;overflow:visible;text-overflow:clip;line-height:1.55}
+  body:not(.mob) .pro-out .mstat.open .msdrop .mslast{margin:4px 0 0!important}
+}
+/* 課題中の帯（PC・作業画面）：帯そのものを課題のバナーに。太字・囲み・2行まで。高さは固定（課題を替えても画像の大きさが変わらない） */
+.wsbar.wsmis{height:62px;padding:0 12px 0 10px;border:1.5px solid var(--rt-accent);border-left:6px solid var(--rt-accent);background:var(--rt-accent-soft,#fbeee8)}
+.wsbar .wst.wsgoal{display:flex;align-items:center;gap:12px;white-space:normal;cursor:default;overflow:hidden;color:var(--rt-ink)}
+.wsgoal .lab{flex:none;background:var(--rt-accent);color:#fff;border-radius:6px;padding:3px 10px;font-weight:800;font-size:13px}
+.wsgoal .tt{flex:0 1 auto;max-width:32%;font-weight:800;font-size:16px;line-height:1.35;color:var(--rt-ink)}
+.wsgoal .gg{flex:1 1 0;min-width:0;font-size:14px;line-height:1.5;color:var(--rt-ink);font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wsbar.wsmis select{background:var(--rt-surface)}
+/* 課題の欄（閉じているとき）：行の高さをそろえ、半分だけ見える行を作らない */
+@media(min-width:761px){
+  body:not(.mob) .pro-out .mstat:not(.open) .msdrop{height:38px!important}
+  body:not(.mob) .pro-out .mstat:not(.open) .msl{row-gap:0!important;gap:0 12px!important}
+  body:not(.mob) .pro-out .mstat:not(.open) .msl li,body:not(.mob) .pro-out .mstat:not(.open) .mslast{height:19px;line-height:19px!important;margin:0!important}
+}
+.mstat .msmore{border:1px solid var(--rt-accent);background:var(--rt-surface);color:var(--rt-accent-dark,var(--rt-accent));border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;cursor:pointer;flex:none}
 </style>
 <style>:root{--rt-font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}body,button,input,select,textarea{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}</style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%23007d82%27/%3E%3Cpath d=%27M5 12h3l2-5 3 10 2-5h4%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>:root{--rt-bar-h:0px}.sidebar{padding-top:26px}</style>
 </head>
-<body><a class="skip" href="#v-sim">Skip to content</a>
+<body class="boot"><a class="skip" href="#v-sim">Skip to content</a>
 <a href="#mainContent" style="position:absolute;left:-9999px" onfocus="this.style.left='10px'" onblur="this.style.left='-9999px'">Skip to content</a>
 <div class="layout">
 <aside class="sidebar" id="sidebar" aria-label="Select sequence"><div class="brand"><div class="brand-mark">MR</div><div class="brand-name">Parameter Simulator Pro</div><div class="brand-meta">Educational · whole-body edition 2026.11</div><input id="seqq" class="book-search" type="search" aria-label="Search sequences" placeholder="Search by sequence name (HASTE, FASE…)"></div><nav id="navigation"></nav></aside><div id="sbgrip" role="separator" aria-orientation="vertical" aria-label="Sidebar width (drag or use the left/right keys to adjust; double-click to reset)" title="Drag to resize / double-click to reset" tabindex="0"></div>
 <div id="shade" class="mobile-shade"></div>
-<main class="main" id="mainContent"><header class="topbar"><div><button type="button" class="menu-btn" id="menu" aria-label="Open contents" aria-expanded="false">Contents</button> <b>From parameters to images — Whole-Body Edition</b></div><div><span>Siemens · Canon · GE · Philips · Fujifilm · United Imaging / 0.55 · 1.5 · 3 T</span> <label class="themesw"><span>Theme</span><select id="themesel" aria-label="Theme"><option value="standard">Standard</option><option value="clinical">Light</option><option value="dark">Dark</option><option value="warm">Warm</option></select></label><span class="langsw" style="margin-right:10px"><a href="index.html" onclick="this.href='index.html'+location.hash">日本語</a> · <b>English</b> · <a href="zh.html" onclick="this.href='zh.html'+location.hash">中文</a></span> <button type="button" class="print-button" onclick="window.print()">Print</button></div></header>
+<main class="main" id="mainContent"><header class="topbar"><div><button type="button" class="menu-btn" id="menu" aria-label="Open contents" aria-expanded="false">Contents</button><button type="button" class="menu-btn sbtog" id="sbtog" aria-pressed="false" title="Hide the left menu to widen the workspace">Hide menu</button> <b>From parameters to images — Whole-Body Edition</b></div><div><span>Siemens · Canon · GE · Philips · Fujifilm · United Imaging / 0.55 · 1.5 · 3 T</span> <label class="themesw"><span>Theme</span><select id="themesel" aria-label="Theme"><option value="standard">Standard</option><option value="clinical">Light</option><option value="dark">Dark</option><option value="warm">Warm</option></select></label><span class="langsw" style="margin-right:10px"><a href="index.html" onclick="this.href='index.html'+location.hash">日本語</a> · <b>English</b> · <a href="zh.html" onclick="this.href='zh.html'+location.hash">中文</a></span> <button type="button" class="print-button" onclick="window.print()">Print</button></div></header>
 <div class="content" id="content">
  <div class="view" id="v-sim" tabindex="-1">
   <header class="chapter-header"><div class="chapter-no">PARAMETER LAB PRO · <span id="sqcat"></span></div><h1 id="sqname">—</h1>
-   <p class="sim-beginner">Start by moving just one control and watch how the image, the estimates on the right and the contrast graph change. The vertical dashed line on the graph marks the current value. Drag on the image vertically/horizontally to adjust window width/level; double-click to return to auto.</p>
+   <p class="sim-beginner">Start by moving just one control and watch how the image, the estimates below it and the contrast graph change. The vertical dashed line on the graph marks the current value. Drag on the image vertically/horizontally to adjust window width/level; double-click to return to auto.</p>
    <p id="sqdesc"></p><div class="vend" id="vend"></div></header>
   <div class="notice"><p><strong>Everything here is an educational model.</strong> Tissue values are rounded representative literature values or estimates, and the virtual phantom is a schematic drawn with analytic shapes. It does not reproduce patient images, diagnostic thresholds or scanner-displayed values (scan time, SAR). Vendor names are shown with a confidence level.</p></div>
   <div class="pro-top one" id="protop">
@@ -867,22 +1321,24 @@ body.mob select{font-size:15px}
      <div class="sim-controls" id="sys"></div></section>
   </div>
   <div id="mbar" class="mbar" hidden aria-label="Task"></div>
+  <div id="wsbar" class="wsbar" hidden></div>
   <div class="pro-grid">
    <div class="pro-params">
     <section class="sim-card" id="sim-params"><h2>Imaging parameters <button type="button" class="chipbtn" id="reset" style="float:right;font-size:12.5px">Reset to defaults</button></h2>
      <div id="optbox" class="optbox" hidden><div class="opth">Optimize for a goal <span class="q" title="Starting from the current settings, parameters are adjusted automatically toward the chosen goal while keeping constraints such as scan time, SNR, SAR and resolution.">?</span></div><div id="optbtns" class="optbtns" role="group" aria-label="Optimization goal"></div><div id="optres" class="optres" hidden aria-live="polite"></div></div>
      <div class="gtools"><button type="button" id="gopen">Expand all</button><button type="button" id="gclose">Collapse all</button><span>Click a heading to expand or collapse</span></div>
      <div id="params"></div>
-     <p class="sim-note">TE, TR and echo spacing shorter than the minimum are corrected during calculation, and the values are shown in yellow. Ranges are wider than scanner limits and include values that cannot be set on real scanners.</p></section>
+     <p class="sim-note">TE, TR and echo spacing shorter than the minimum are corrected during calculation, and the values are shown in yellow. Ranges are wider than scanner limits and include values that cannot be set on real scanners.</p><div id="lside" class="lside" hidden></div></section>
    </div>
    <div class="pro-side"><aside class="pro-out" aria-label="Image & estimates">
-    <div class="sim-output"><div class="sim-image"><h3><span id="imgttl">—</span><span class="busy" id="busy"></span></h3>
-      <div class="stage" id="stage"></div><div id="minichart" hidden aria-label="Contrast chart (small)"></div>
-      <div class="vtools"><label><input type="checkbox" id="showK"> k-space</label><label><input type="checkbox" id="showLab"> Tissue boundaries</label><label><input type="checkbox" id="color"> Color</label>
-       <button type="button" id="pin">Pin for comparison</button><button type="button" id="auto">Auto WW/WL</button><button type="button" id="save">Save PNG</button><button type="button" id="share" title="Copy a link that reproduces the current region, sequence and parameters">Share link</button></div><div id="cmptab" class="cmptab" hidden></div>
-      <div class="thumbs" id="thumbs"></div>
-      <div class="hover" id="hover">Hover over the image to show tissue name, signal and T1/T2.</div></div>
-     <div class="metrics" id="metrics"></div><ul class="warns" id="warns"></ul></div>
+    <div class="sim-output"><div class="sim-image"><div class="imghead"><h3><span id="imgttl">—</span><span class="busy" id="busy">Calculating…</span></h3><div class="thumbs" id="thumbs"></div></div>
+<div class="vtools"><label><input type="checkbox" id="showK"> k-space</label><label><input type="checkbox" id="showLab"> Tissue boundaries</label><label><input type="checkbox" id="color"> Color</label>
+       <button type="button" id="pin">Pin for comparison</button><button type="button" id="auto">Auto WW/WL</button><button type="button" id="save">Save PNG</button><button type="button" id="share" title="Copy a link that reproduces the current region, sequence and parameters">Share link</button></div>
+      <div class="stage" id="stage"></div><div class="hover" id="hover">Hover over the image to show tissue name, signal and T1/T2.</div><div id="minichart" hidden aria-label="Contrast chart (small)"></div>
+      <div class="metrics" id="metrics"></div><ul class="warns" id="warns"></ul>
+<div id="cmptab" class="cmptab" hidden></div>
+      </div>
+     </div>
     </aside><aside class="pro-chart" aria-label="Contrast graph"><div class="sim-output chartbox"><h3 style="font-size:14px;margin:0 0 8px">Contrast graph</h3><div id="chartctl"></div><canvas id="chartcv" tabindex="0" role="img" aria-describedby="chartnote" style="width:100%;display:block;background:var(--ch-bg,#fff);border:1px solid var(--rt-line);border-radius:4px"></canvas><div class="hover" id="chartnote" aria-live="polite"></div></div><div id="kfill" hidden></div><details id="psdbox" class="psdbox" open><summary>Pulse sequence diagram (schematic)</summary><canvas id="psdcv" role="img" aria-label="Pulse sequence diagram" style="width:100%;display:block"></canvas><div id="psdnote" class="psdnote"></div></details>
    </aside></div>
   </div>
@@ -4177,27 +4633,27 @@ var MS=window.MS;
 MS.PARAMS=[
  ['fov','FOV (readout)','mm',20,500,1,'geo','Field of view. A larger FOV gives larger pixels and higher SNR but lower resolution.'],
  ['pfov','Phase FOV','%',25,100,1,'geo','Phase-direction FOV (rectangular FOV). Wrap-around appears if it is smaller than the body width.'],
- ['nx','Matrix (readout)','',32,1024,16,'geo','Number of pixels in the readout direction.'],
+ ['nx','Matrix (readout)','',32,1024,16,'geo','Number of pixels in the readout direction. More pixels give smaller pixels (higher resolution) and lower SNR. Scan time barely changes, but the longer readout can lengthen the minimum TE.'],
  ['ny','Matrix (phase)','',16,1024,8,'geo','Number of phase-encoding steps. Scan time is proportional.'],
- ['thk','Slice thickness','mm',0.2,100,0.1,'geo','Slice thickness in 2D; partition thickness in 3D.'],
+ ['thk','Slice thickness','mm',0.2,100,0.1,'geo','Slice thickness in 2D, partition thickness in 3D. Thicker slices raise SNR but blur small lesions through partial-volume effects.'],
  ['gap','Slice gap','%',0,300,5,'geo','Gap between slices (% of thickness). Reduces crosstalk.'],
  ['nsl','Number of slices','slices',1,256,1,'geo','Number of 2D slices. Slices that do not fit within one TR are acquired as concatenations.'],
  ['npart','Partitions','',8,512,4,'geo','Number of encoding steps in the 3D slice direction. Scan time is proportional.'],
  ['pos','Phase oversampling','%',0,200,5,'geo','Extends the FOV in the phase direction to prevent wrap-around (increases scan time).'],
  ['sos','Slice oversampling','%',0,100,5,'geo','Prevents wrap-around at the 3D slab edges.'],
- ['nex','Averages (NEX/NSA)','×',0.5,32,0.5,'geo','SNR scales with √averages; scan time increases proportionally.'],
+ ['nex','Averages (NEX/NSA/NAQ)','×',0.5,32,0.5,'geo','SNR scales with √averages; scan time increases proportionally.'],
  ['bw','Receiver bandwidth','Hz/pixel',30,3000,10,'con','A wider bandwidth reduces chemical shift and susceptibility distortion and shortens the minimum TE/ESP, but SNR drops with the square root.'],
- ['tr','TR','ms',1,20000,1,'con','Repetition time.'],
+ ['tr','TR','ms',1,20000,1,'con','Repetition time (from one excitation to the next). Longer TR lets longitudinal magnetization recover and reduces T1 differences (for T2 or proton-density weighting); shorter TR brings out T1 differences (T1 weighting). Scan time is proportional to TR.'],
  ['trs','TR (inversion interval)','ms',500,12000,10,'con','Duration of one MPRAGE-type shot (from one inversion to the next).'],
- ['te','TE (effective TE)','ms',0.03,1500,0.1,'con','Echo time. In FSE, the time of the echo at the k-space center. In 3D FSE, the T2-equivalent TE.'],
+ ['te','TE (effective TE)','ms',0.03,1500,0.1,'con','Echo time. A longer TE brings out T2 differences (T2 weighting) and lowers overall signal; a shorter TE reduces the T2 effect. In FSE it is the time of the echo at the k-space centre; in 3D FSE, the T2-equivalent TE.'],
  ['te2','TE (2nd echo)','ms',0.5,100,0.1,'con','Second echo.'],
  ['dte','Echo spacing (multi-echo GRE)','ms',0.5,20,0.1,'con','Echo spacing for multi-echo GRE.'],
  ['ne','Echoes','',2,32,1,'con','Number of echoes.'],
  ['ti','TI','ms',10,5000,5,'con','Inversion time. Fat is nulled at about 150–170 ms at 1.5T and about 200–230 ms at 3T (depends on TR).'],
  ['ti2','TI (2nd)','ms',10,5000,5,'con','Second inversion time (DIR, MP2RAGE).'],
- ['fa','Flip angle','°',1,180,1,'con','Excitation angle.'],
+ ['fa','Flip angle','°',1,180,1,'con','Excitation flip angle. In GRE, a larger angle emphasizes T1 differences (T1 weighting) and a smaller one gives more proton-density/T2* weighting. Usually 90° in SE. Larger angles raise SAR.'],
  ['fa2','Flip angle (2nd)','°',1,90,1,'con','Second flip angle.'],
- ['etl','Echo train length (ETL/turbo factor)','',1,512,1,'con','Number of echoes acquired per excitation.'],
+ ['etl','Echo train length (ETL/turbo factor)','',1,512,1,'con','Number of echoes collected per excitation. A longer train is faster but adds T2 blurring, makes fat brighter (loss of J-coupling) and raises SAR.'],
  ['esp','Echo spacing','ms',2,40,0.1,'con','FSE echo spacing. Shorter spacing means less blurring. The minimum is set by the bandwidth.'],
  ['refoc','Refocusing angle','°',60,180,5,'con','Lowering it reduces SAR but changes signal and contrast.'],
  ['pf','Partial Fourier (phase)','',0.5,1,0.0625,'acc','Acquires only part of k-space (e.g., 6/8 = 0.75). Shortens scan time and TE, at the cost of blurring and lower SNR.'],
@@ -4227,7 +4683,7 @@ MS.PARAMS=[
  ['navg','Averages','',1,1024,1,'spc','Number of MRS averages.'],
  ['vox','Voxel edge length','mm',8,30,1,'spc','MRS voxel size.']
 ];
-MS.GROUPS=[['geo','Coverage & resolution'],['con','Contrast & timing'],['spc','Sequence-specific'],['acc','Acceleration & k-space']];
+MS.GROUPS=[['con','Contrast & timing'],['geo','Coverage & resolution'],['spc','Sequence-specific'],['acc','Acceleration & k-space']];
 MS.PDEF={}; MS.PARAMS.forEach(function(a){ MS.PDEF[a[0]]={id:a[0],n:a[1],u:a[2],min:a[3],max:a[4],step:a[5],g:a[6],tip:a[7]}; });
 
 var COMMON={pfov:100,nx:256,ny:256,thk:5,gap:20,nsl:20,pos:0,nex:1,pf:1,r:1,sms:1,cs:1};
@@ -4289,10 +4745,11 @@ MS.NAME_SRC=[
 ];
 MS.ABOUT=[
 '<h2>How to use</h2>',
-'<ol><li>At the top left, choose the <b>region</b> (head, chest, upper abdomen, female pelvis, male pelvis, knee), the <b>lesion</b> and the <b>field strength</b>.</li>',
+'<h2>Three modes</h2><ul><li><b>Learning</b>: 15 common sequences, showing only the parameters that set the contrast.</li><li><b>Tasks</b>: 28 tasks in four levels, from student to expert, graded automatically, with hints.</li><li><b>Expert</b>: 60 sequences and nearly every parameter.</li></ul><p>Switch modes at the top of the left menu (on phones, inside “Contents”).</p>',
+'<h2>How to use</h2><ol><li>Choose the <b>region</b>, <b>lesion</b> and <b>field strength</b> in the bar below the heading (on phones, the “Anatomy” tab at the bottom).</li>',
 '<li>Choose a <b>sequence</b> from the list (the search box also accepts vendor names such as HASTE, FASE, SPACE or DWI). Vendor-specific names appear in the sequence header and in the “Vendor names” table.</li>',
-'<li>Change parameters with the <b>slider or numeric field</b>. TE, TR and echo spacing shorter than the minimum are corrected automatically, with a yellow frame and the reason shown in the notes on the right.</li>',
-'<li>The right panel shows <b>scan time, SNR (relative to default), voxel size and SAR</b>, along with notes, a description of the sequence and its names for both vendors.</li>',
+'<li>Change parameters with the <b>slider or numeric field</b>. TE, TR and echo spacing shorter than the minimum are corrected automatically; the value turns yellow and the reason appears in the notes below the image.</li>',
+'<li>Estimates such as <b>scan time, SNR (relative to default), SAR and CNR</b> and notes appear just below the image (on phones, to the right of it). The graph is in the right column on a PC; on phones use the “Chart” tab or “Chart beside”.</li>',
 '<li><b>Drag</b> on the image to adjust window width (left/right) and level (up/down); <b>double-click</b> to reset to auto. "Freeze for comparison" keeps the image from before a parameter change alongside. "k-space" overlays the acquired data range, and "Tissue boundaries" overlays anatomical outlines.</li></ol>',
 '<h2>How the calculation works</h2>',
 '<p>The virtual phantom is a 1024² label map drawn with analytic shapes; each tissue is assigned T1, T2, T2*, proton density, ADC, fat fraction, susceptibility, flow velocity and other properties. The complex signal of each tissue is computed with sequence-specific signal equations (SE, FSE, IR, spoiled GRE, bSSFP steady state, FISP/PSIF, numerical simulation of MPRAGE/MP2RAGE, diffusion, inflow, phase contrast, etc.), sampled to the FOV (including wrap-around in the phase-encoding direction), transformed to k-space with a 2D FFT, and returned to image space after applying the acquisition matrix, partial Fourier, T2 decay along the echo train, and phase errors from respiratory and pulsatile motion. Shifts from chemical shift and susceptibility in the readout direction (phase-encoding direction for EPI), intravoxel dephasing in GRE, failure of frequency-selective fat suppression, B1 inhomogeneity at 3T, surface coil sensitivity variation, and parallel imaging g-factor and noise are also added.</p>',
@@ -8333,27 +8790,27 @@ var MS=window.MS;
 MS.PARAMS=[
  ['fov','FOV (readout)','mm',20,500,1,'geo','Field of view. A larger FOV gives larger pixels and higher SNR but lower resolution.'],
  ['pfov','Phase FOV','%',25,100,1,'geo','Phase-direction FOV (rectangular FOV). Wrap-around appears if it is smaller than the body width.'],
- ['nx','Matrix (readout)','',32,1024,16,'geo','Number of pixels in the readout direction.'],
+ ['nx','Matrix (readout)','',32,1024,16,'geo','Number of pixels in the readout direction. More pixels give smaller pixels (higher resolution) and lower SNR. Scan time barely changes, but the longer readout can lengthen the minimum TE.'],
  ['ny','Matrix (phase)','',16,1024,8,'geo','Number of phase-encoding steps. Scan time is proportional.'],
- ['thk','Slice thickness','mm',0.2,100,0.1,'geo','Slice thickness in 2D; partition thickness in 3D.'],
+ ['thk','Slice thickness','mm',0.2,100,0.1,'geo','Slice thickness in 2D, partition thickness in 3D. Thicker slices raise SNR but blur small lesions through partial-volume effects.'],
  ['gap','Slice gap','%',0,300,5,'geo','Gap between slices (% of thickness). Reduces crosstalk.'],
  ['nsl','Number of slices','slices',1,256,1,'geo','Number of 2D slices. Slices that do not fit within one TR are acquired as concatenations.'],
  ['npart','Partitions','',8,512,4,'geo','Number of encoding steps in the 3D slice direction. Scan time is proportional.'],
  ['pos','Phase oversampling','%',0,200,5,'geo','Extends the FOV in the phase direction to prevent wrap-around (increases scan time).'],
  ['sos','Slice oversampling','%',0,100,5,'geo','Prevents wrap-around at the 3D slab edges.'],
- ['nex','Averages (NEX/NSA)','×',0.5,32,0.5,'geo','SNR scales with √averages; scan time increases proportionally.'],
+ ['nex','Averages (NEX/NSA/NAQ)','×',0.5,32,0.5,'geo','SNR scales with √averages; scan time increases proportionally.'],
  ['bw','Receiver bandwidth','Hz/pixel',30,3000,10,'con','A wider bandwidth reduces chemical shift and susceptibility distortion and shortens the minimum TE/ESP, but SNR drops with the square root.'],
- ['tr','TR','ms',1,20000,1,'con','Repetition time.'],
+ ['tr','TR','ms',1,20000,1,'con','Repetition time (from one excitation to the next). Longer TR lets longitudinal magnetization recover and reduces T1 differences (for T2 or proton-density weighting); shorter TR brings out T1 differences (T1 weighting). Scan time is proportional to TR.'],
  ['trs','TR (inversion interval)','ms',500,12000,10,'con','Duration of one MPRAGE-type shot (from one inversion to the next).'],
- ['te','TE (effective TE)','ms',0.03,1500,0.1,'con','Echo time. In FSE, the time of the echo at the k-space center. In 3D FSE, the T2-equivalent TE.'],
+ ['te','TE (effective TE)','ms',0.03,1500,0.1,'con','Echo time. A longer TE brings out T2 differences (T2 weighting) and lowers overall signal; a shorter TE reduces the T2 effect. In FSE it is the time of the echo at the k-space centre; in 3D FSE, the T2-equivalent TE.'],
  ['te2','TE (2nd echo)','ms',0.5,100,0.1,'con','Second echo.'],
  ['dte','Echo spacing (multi-echo GRE)','ms',0.5,20,0.1,'con','Echo spacing for multi-echo GRE.'],
  ['ne','Echoes','',2,32,1,'con','Number of echoes.'],
  ['ti','TI','ms',10,5000,5,'con','Inversion time. Fat is nulled at about 150–170 ms at 1.5T and about 200–230 ms at 3T (depends on TR).'],
  ['ti2','TI (2nd)','ms',10,5000,5,'con','Second inversion time (DIR, MP2RAGE).'],
- ['fa','Flip angle','°',1,180,1,'con','Excitation angle.'],
+ ['fa','Flip angle','°',1,180,1,'con','Excitation flip angle. In GRE, a larger angle emphasizes T1 differences (T1 weighting) and a smaller one gives more proton-density/T2* weighting. Usually 90° in SE. Larger angles raise SAR.'],
  ['fa2','Flip angle (2nd)','°',1,90,1,'con','Second flip angle.'],
- ['etl','Echo train length (ETL/turbo factor)','',1,512,1,'con','Number of echoes acquired per excitation.'],
+ ['etl','Echo train length (ETL/turbo factor)','',1,512,1,'con','Number of echoes collected per excitation. A longer train is faster but adds T2 blurring, makes fat brighter (loss of J-coupling) and raises SAR.'],
  ['esp','Echo spacing','ms',2,40,0.1,'con','FSE echo spacing. Shorter spacing means less blurring. The minimum is set by the bandwidth.'],
  ['refoc','Refocusing angle','°',60,180,5,'con','Lowering it reduces SAR but changes signal and contrast.'],
  ['pf','Partial Fourier (phase)','',0.5,1,0.0625,'acc','Acquires only part of k-space (e.g., 6/8 = 0.75). Shortens scan time and TE, at the cost of blurring and lower SNR.'],
@@ -8383,7 +8840,7 @@ MS.PARAMS=[
  ['navg','Averages','',1,1024,1,'spc','Number of MRS averages.'],
  ['vox','Voxel edge length','mm',8,30,1,'spc','MRS voxel size.']
 ];
-MS.GROUPS=[['geo','Coverage & resolution'],['con','Contrast & timing'],['spc','Sequence-specific'],['acc','Acceleration & k-space']];
+MS.GROUPS=[['con','Contrast & timing'],['geo','Coverage & resolution'],['spc','Sequence-specific'],['acc','Acceleration & k-space']];
 MS.PDEF={}; MS.PARAMS.forEach(function(a){ MS.PDEF[a[0]]={id:a[0],n:a[1],u:a[2],min:a[3],max:a[4],step:a[5],g:a[6],tip:a[7]}; });
 
 var COMMON={pfov:100,nx:256,ny:256,thk:5,gap:20,nsl:20,pos:0,nex:1,pf:1,r:1,sms:1,cs:1};
@@ -8445,10 +8902,11 @@ MS.NAME_SRC=[
 ];
 MS.ABOUT=[
 '<h2>How to use</h2>',
-'<ol><li>At the top left, choose the <b>region</b> (head, chest, upper abdomen, female pelvis, male pelvis, knee), the <b>lesion</b> and the <b>field strength</b>.</li>',
+'<h2>Three modes</h2><ul><li><b>Learning</b>: 15 common sequences, showing only the parameters that set the contrast.</li><li><b>Tasks</b>: 28 tasks in four levels, from student to expert, graded automatically, with hints.</li><li><b>Expert</b>: 60 sequences and nearly every parameter.</li></ul><p>Switch modes at the top of the left menu (on phones, inside “Contents”).</p>',
+'<h2>How to use</h2><ol><li>Choose the <b>region</b>, <b>lesion</b> and <b>field strength</b> in the bar below the heading (on phones, the “Anatomy” tab at the bottom).</li>',
 '<li>Choose a <b>sequence</b> from the list (the search box also accepts vendor names such as HASTE, FASE, SPACE or DWI). Vendor-specific names appear in the sequence header and in the “Vendor names” table.</li>',
-'<li>Change parameters with the <b>slider or numeric field</b>. TE, TR and echo spacing shorter than the minimum are corrected automatically, with a yellow frame and the reason shown in the notes on the right.</li>',
-'<li>The right panel shows <b>scan time, SNR (relative to default), voxel size and SAR</b>, along with notes, a description of the sequence and its names for both vendors.</li>',
+'<li>Change parameters with the <b>slider or numeric field</b>. TE, TR and echo spacing shorter than the minimum are corrected automatically; the value turns yellow and the reason appears in the notes below the image.</li>',
+'<li>Estimates such as <b>scan time, SNR (relative to default), SAR and CNR</b> and notes appear just below the image (on phones, to the right of it). The graph is in the right column on a PC; on phones use the “Chart” tab or “Chart beside”.</li>',
 '<li><b>Drag</b> on the image to adjust window width (left/right) and level (up/down); <b>double-click</b> to reset to auto. "Freeze for comparison" keeps the image from before a parameter change alongside. "k-space" overlays the acquired data range, and "Tissue boundaries" overlays anatomical outlines.</li></ol>',
 '<h2>How the calculation works</h2>',
 '<p>The virtual phantom is a 1024² label map drawn with analytic shapes; each tissue is assigned T1, T2, T2*, proton density, ADC, fat fraction, susceptibility, flow velocity and other properties. The complex signal of each tissue is computed with sequence-specific signal equations (SE, FSE, IR, spoiled GRE, bSSFP steady state, FISP/PSIF, numerical simulation of MPRAGE/MP2RAGE, diffusion, inflow, phase contrast, etc.), sampled to the FOV (including wrap-around in the phase-encoding direction), transformed to k-space with a 2D FFT, and returned to image space after applying the acquisition matrix, partial Fourier, T2 decay along the echo train, and phase errors from respiratory and pulsatile motion. Shifts from chemical shift and susceptibility in the readout direction (phase-encoding direction for EPI), intravoxel dephasing in GRE, failure of frequency-selective fat suppression, B1 inhomogeneity at 3T, surface coil sensitivity variation, and parallel imaging g-factor and noise are also added.</p>',
@@ -9226,17 +9684,23 @@ var ROMAN={brain:'Head',chest:'Chest',abd:'Upper abdomen',pelvis:'Pelvis',msk:'M
 var worker=null, busy=false, queued=null, jobId=0, wsrc=null;
 try{ var src=$('#engine-src').textContent; wsrc='self.window=self;\n'+src+'\n;self.onmessage=function(e){ var r; if(e.data.type===\'opt\'){ try{ r=MS.optimize(e.data.st,e.data.goal,e.data.opt); }catch(err){ self.postMessage({id:e.data.id,err:String(err&&err.stack||err)}); return; } self.postMessage({id:e.data.id,r:r}); return; } if(e.data.type===\'probe\'){ try{ r=MS.probe(e.data.st,e.data.spec); }catch(err){ self.postMessage({id:e.data.id,err:String(err&&err.stack||err)}); return; } self.postMessage({id:e.data.id,r:r}); return; } try{ r=MS.run(e.data.st); }catch(err){ self.postMessage({id:e.data.id,err:String(err&&err.stack||err)}); return; } var pk=MS.pack(r); self.postMessage({id:e.data.id,r:pk},pk.tx); };';
   worker=new Worker(URL.createObjectURL(new Blob([wsrc],{type:'text/javascript'})));
-  worker.onmessage=function(e){ busy=false; if(e.data.err){ $('#busy').textContent='Error: '+e.data.err.split('\n')[0]; console.error(e.data.err); } else { prevRes=res; fresh=true; show(e.data.r); } if(queued){ var q=queued; queued=null; go(q); } else $('#busy').textContent=''; };
+  worker.onmessage=function(e){ busy=false; if(e.data.err){ setBusy('Error: '+e.data.err.split('\n')[0]); console.error(e.data.err); } else { prevRes=res; fresh=true; show(e.data.r); } if(queued){ var q=queued; queued=null; go(q); } else setBusy(false); };
   worker.onerror=function(){ worker=null; busy=false; };
 }catch(e){ worker=null; }
-function go(s){ if(busy){ queued=s; return; } busy=true; $('#busy').textContent='Calculating…'; var snap=JSON.parse(JSON.stringify(s));
-  if(worker){ worker.postMessage({id:++jobId,st:snap}); }
-  else setTimeout(function(){ try{ prevRes=res; fresh=true; show(MS.pack(MS.run(snap))); }catch(err){ $('#busy').textContent='Error: '+err; console.error(err); } busy=false; if(queued){ var q=queued; queued=null; go(q); } else $('#busy').textContent=''; },10); }
-var fresh=false;
-var tmr=null; function schedule(){ if(mode==='mission'&&mrec&&!mrec.solved) mrec.changes++; clearTimeout(tmr); tmr=setTimeout(function(){ go(st); },90); }
+function go(s){ if(busy){ queued=s; return; } if(!res) reserveBoxes(); busy=true; setBusy(true); var snap=JSON.parse(JSON.stringify(s));
+  if(worker){ worker.postMessage({id:++jobId,st:snap}); if(pworker&&!pworker._warm){ pworker._warm=1; try{ pworker.postMessage({type:'probe',id:-1,st:snap,spec:{mode:'curve',xk:'te',out:0,xs:[],xd:{},vx:0}}); }catch(e){} } /* グラフ用の計算を画像と並行して温めておく（最初のグラフを早く） */ }
+  else setTimeout(function(){ try{ prevRes=res; fresh=true; show(MS.pack(MS.run(snap))); }catch(err){ setBusy('Error: '+err); console.error(err); } busy=false; if(queued){ var q=queued; queued=null; go(q); } else setBusy(false); },10); }
+var fresh=false, lateT=null, shown1=false, sbTemp=false;
+/* 「計算中…」は 0.35 秒以上かかったときだけ、場所を取らずに出す（短い計算で点滅しないように） */
+var busyT=null; function setBusy(v){ var b=$('#busy'); if(!b) return; clearTimeout(busyT); if(v===true){ document.body.classList.add('computing'); /* 薄くするのは CSS で 0.5 秒遅らせる（短い計算では見えない） */ busyT=setTimeout(function(){ b.textContent='Calculating…'; b.classList.add('on'); },350); } else if(v){ b.textContent=v; b.classList.add('on'); } else { b.classList.remove('on'); document.body.classList.remove('computing'); } }
+var tmr=null; function schedule(){ if(mode==='mission'&&mrec&&!mrec.solved) mrec.changes++; if(tmr) return; /* 動かし続けても約 90ms ごとに計算する（止めるまで待たない） */ tmr=setTimeout(function(){ tmr=null; go(st); },90); }
 
 /* ---------- 部位・病変 ---------- */
 function buildPhantomSel(){ var box=$('#phantoms'); box.innerHTML=''; var used={};
+  /* PC：部位は1行のプルダウンでも選べる（見出しの高さを抑えるため） */
+  var ps=el('select',{id:'phsel','aria-label':'Region'}); (MS.PH_GROUPS||[]).forEach(function(g){ var og=el('optgroup',{label:g[0]}); g[1].forEach(function(k){ if(!MS.PHANTOMS[k]) return; og.appendChild(el('option',{value:k},MS.PHANTOMS[k].n)); }); if(og.children.length) ps.appendChild(og); });
+  Object.keys(MS.PHANTOMS).forEach(function(k){ if(!ps.querySelector('option[value="'+k+'"]')) ps.appendChild(el('option',{value:k},MS.PHANTOMS[k].n)); }); if(st) ps.value=st.phantom; ps.onchange=function(){ if(mode==='mission') quitMission(true); newState(ps.value, st.seq); };
+  var pl=el('label',{class:'phsel'}); pl.appendChild(el('span',{},'Region')); pl.appendChild(ps); box.appendChild(pl);
   function chip(k){ used[k]=1; var nm=MS.PHANTOMS[k].n; var b=el('button',{type:'button',class:'chipbtn','aria-pressed':String(!!st&&st.phantom===k),title:nm},nm); b.onclick=function(){ if(mode==='mission') quitMission(true); newState(k, st.seq); }; return b; }
   (MS.PH_GROUPS||[]).forEach(function(g){ var ks=g[1].filter(function(k){ return MS.PHANTOMS[k]; }); if(!ks.length) return; var row=el('div',{class:'phrow'}); row.appendChild(el('span',{class:'phlab'},g[0])); ks.forEach(function(k){ row.appendChild(chip(k)); }); box.appendChild(row); });
   var rest=Object.keys(MS.PHANTOMS).filter(function(k){ return !used[k]; }); if(rest.length){ var row=el('div',{class:'phrow'}); row.appendChild(el('span',{class:'phlab'},'Other')); rest.forEach(function(k){ row.appendChild(chip(k)); }); box.appendChild(row); } }
@@ -9253,7 +9717,7 @@ function buildLesions(){ var box=$('#les'); box.innerHTML=''; var ph=MS.PHANTOMS
 /* ---------- シーケンス一覧 ---------- */
 function vname(s){ if(vendor==='sie') return s.sie; if(vendor==='can') return s.can; if(vendor==='gen') return s.gen; return s.sie+' / '+s.can; }
 function buildSeqList(){ var box=$('#navigation'), q=($('#seqq').value||'').toLowerCase(); box.innerHTML='';
-  function nb(label,small,active,fn){ var b=el('button',{type:'button',class:'nav-btn'+(active?' active':'')}); b.appendChild(document.createTextNode(label)); if(small) b.appendChild(el('small',{},small)); b.onclick=function(){ fn(); closeMenu(); }; if(active) b.setAttribute('aria-current','page'); return b; }
+  function nb(label,small,active,fn){ var b=el('button',{type:'button',class:'nav-btn'+(active?' active':'')}); b.appendChild(document.createTextNode(label)); if(small) b.appendChild(el('small',{},small)); b.onclick=function(){ fn(); closeMenu(); if(sbTemp){ sbTemp=false; var t=$('#sbtog'); if(t&&document.body.classList.contains('sbhide')===false) t.click(); } }; if(active) b.setAttribute('aria-current','page'); return b; }
   if(!q){ var sw=el('div',{class:'modesw',role:'group','aria-label':'Switch mode'}); var cm=view==='sim'?mode:'';
     var svN=Object.keys(solvedSet()).length; [['learn','Learning'],['mission','Task'],['expert','Expert']].forEach(function(m){ var b=el('button',{type:'button',class:cm===m[0]?'on':'','aria-pressed':String(cm===m[0]),title:m[0]==='mission'?'Starts with the first task you have not solved yet':''},m[1]); if(m[0]==='mission'&&MS.MISSIONS) b.appendChild(el('small',{class:'swn'},' '+svN+'/'+MS.MISSIONS.length)); b.onclick=function(){ goMode(m[0]); closeMenu(); }; sw.appendChild(b); });
     box.appendChild(sw);
@@ -9284,14 +9748,15 @@ function firstUnsolved(){ var sv=solvedSet(), L=MS.MISSION_LEVELS||[], cl=(missi
 function setHash(h){ try{ history.replaceState(null,'','#'+h); }catch(e){} }
 function startLearn(seq){ endAttempt(); var L=MS.LEARN_MAP[seq]; mode='learn'; st=MS.defaultState(L.ph,seq,null); st.B0=B0pref; st.les={}; if(L.popt) Object.keys(L.popt).forEach(function(k){ st.popt[k]=L.popt[k]; }); (L.les||[]).forEach(function(k){ st.les[k]=true; }); if(L.agent){ st.agent=L.agent; st.cphase=L.cphase||0; }
   chart.mode='curve'; chart.xk=L.x; chart.metric=L.m; chart.A=L.A; chart.B=L.B; chart.hide={}; chart.follow=true; lastChanged=null; prevRes=null; manualW=null; cur=(seq==='dwi')?1:0; snrRef=null; refInfo();
-  buildPhantomSel(); buildSys(); buildLesions(); buildSeqList(); buildParams(); seqCard(); schedule(); setHash('learn'); }
-function learnCard(){ var box=$('#learncard'); if(mode==='mission'&&mission){ missionCard(box); return; } mstatHide(); placeMissionBar(); var L=mode==='learn'?MS.LEARN_MAP[st.seq]:null; $('#protop').classList.toggle('one',!L); if(!L){ box.hidden=true; return; } box.hidden=false; box.innerHTML='';
-  box.appendChild(el('h2',{},'Teaching points')); box.appendChild(el('p',{},L.goal)); var ul=el('ul',{style:'font-size:14px'}); L.pts.forEach(function(t){ ul.appendChild(el('li',{},t)); }); box.appendChild(ul);
-  var pr=el('div',{class:'sim-presets'}); L.pre.forEach(function(x){ var b=el('button',{type:'button'},x[0]); b.onclick=function(){ Object.keys(x[1]).forEach(function(k){ st.p[k]=x[1][k]; lastChanged=k; }); if(x[2]) Object.keys(x[2]).forEach(function(k){ st[k]=x[2][k]; }); buildParams(); schedule(); }; pr.appendChild(b); }); box.appendChild(pr);
+  buildPhantomSel(); buildSys(); buildLesions(); buildSeqList(); buildParams(); seqCard(); schedule(); setHash('learn'); toWorkspaceNow(); }
+function learnSide(){ var ls=$('#lside'); if(!ls) return; var L=mode==='learn'?MS.LEARN_MAP[st.seq]:null; var on=!!L&&document.body.classList.contains('wsfull')&&!document.body.classList.contains('mob'); if(!on){ ls.hidden=true; return; } var sig=st.seq; if(ls.dataset.sig!==sig){ ls.dataset.sig=sig; ls.innerHTML=''; ls.appendChild(el('h3',{},'Teaching points')); ls.appendChild(el('p',{},L.goal)); var ul=el('ul',{}); L.pts.forEach(function(t){ ul.appendChild(el('li',{},t)); }); ls.appendChild(ul); } ls.hidden=false; var sc=ls.closest('.sim-card'); if(sc&&sc.scrollHeight>sc.clientHeight+1) ls.hidden=true; /* 収まるときだけ（パラメータ欄をスクロールさせない） */ }
+function learnCard(){ var box=$('#learncard'); try{ learnSide(); }catch(e){} if(mode==='mission'&&mission){ missionCard(box); return; } mstatHide(); placeMissionBar(); var L=mode==='learn'?MS.LEARN_MAP[st.seq]:null; $('#protop').classList.toggle('one',!L); if(!L){ box.hidden=true; return; } box.hidden=false; box.innerHTML='';
+  box.appendChild(el('h2',{},'Teaching points')); box.appendChild(el('p',{},L.goal)); var ul=el('ul',{style:'font-size:14px'}); L.pts.forEach(function(t){ ul.appendChild(el('li',{},t)); }); var dp=el('details',{class:'lpts'}); if(!document.body.classList.contains('mob')) dp.open=true; dp.appendChild(el('summary',{},'Key points ('+L.pts.length+')')); dp.appendChild(ul); /* スマホでは閉じておき、スライダーを近くに */
+  var pr=el('div',{class:'sim-presets'}); L.pre.forEach(function(x){ var b=el('button',{type:'button'},x[0]); b.onclick=function(){ Object.keys(x[1]).forEach(function(k){ st.p[k]=x[1][k]; lastChanged=k; }); if(x[2]) Object.keys(x[2]).forEach(function(k){ st[k]=x[2][k]; }); buildParams(); schedule(); }; pr.appendChild(b); }); box.appendChild(pr); box.appendChild(dp);
   var sw=el('p',{class:'sim-note',style:'margin-top:14px'}); var a=el('button',{type:'button',class:'quiet-link',style:'border:0;background:none;color:var(--rt-link);text-decoration:underline;padding:0;font-size:12px'},'Open the same sequence in Expert mode (all parameters)'); a.onclick=function(){ mode='expert'; buildSeqList(); buildParams(); seqCard(); setHash('expert'); schedule(); }; sw.appendChild(document.createTextNode('To explore in more detail:')); sw.appendChild(a); box.appendChild(sw); }
 function vname(s){ if(vendor==='sie') return s.sie; if(vendor==='can') return s.can; if(vendor==='gen') return s.gen; return s.sie===s.can? s.sie : s.sie+'/'+s.can; }
 var view='sim';
-function setView(v){ view=v; document.querySelectorAll('.view').forEach(function(m){ m.hidden=(m.id!=='v-'+v); }); document.body.classList.toggle('simview',v==='sim'); buildSeqList(); window.scrollTo(0,0); if(v==='sim'&&res) show(res); }
+function setView(v){ view=v; document.querySelectorAll('.view').forEach(function(m){ m.hidden=(m.id!=='v-'+v); }); document.body.classList.toggle('simview',v==='sim'); buildSeqList(); if(!(v==='sim'&&document.body.classList.contains('wsfull')&&MQW&&MQW.matches)) window.scrollTo({top:0,behavior:'instant'}); if(v==='sim'&&res) show(res); if(v==='sim') toWorkspaceNow(); }
 function closeMenu(){ $('#sidebar').classList.remove('open'); $('#shade').classList.remove('visible'); $('#menu').setAttribute('aria-expanded','false'); }
 /* ---------- パラメータ ---------- */
 function visibleParams(sq){ var p=st.p, keys=['fov','pfov','nx','ny','thk']; if(sq.dim==='3D') keys.push('npart','sos'); else keys.push('gap','nsl'); keys.push('pos','nex');
@@ -9300,7 +9765,7 @@ function visibleParams(sq){ var p=st.p, keys=['fov','pfov','nx','ny','thk']; if(
   if(sq.k!=='mrs'){ keys.push('pf'); if(sq.dim==='3D') keys.push('pfz'); if(st.pimode!=='off'){ keys.push('r'); if(sq.dim==='3D') keys.push('rz'); } if(sq.dim!=='3D' && /dwi|dti|bold|dsc|fse|ir|se/.test(sq.k)) keys.push('sms'); keys.push('cs'); }
   keys.forEach(function(k){ if(p[k]===undefined){ var d=MS.PDEF[k]; p[k]=k==='sos'?0:(k==='pfz'||k==='pf'?1:(k==='rz'||k==='r'||k==='sms'||k==='cs'?1:d.min)); } });
   return keys; }
-function numRow(id,name,unit,min,max,step,get,set,tip,logm){ var lb=el('label',{class:'sim-control','data-k':id}); lb.appendChild(document.createTextNode(name)); if(tip){ lb.appendChild(el('span',{class:'q',title:tip},'?')); }
+function numRow(id,name,unit,min,max,step,get,set,tip,logm){ var lb=el('label',{class:'sim-control','data-k':id}); var nm=el('span',{class:'nm'+(name.length<=9?' nw1':'')}); if(tip&&name.length>1){ var cut_=(/[A-Za-z0-9)]$/.test(name)&&name.lastIndexOf(' ')>0)? name.lastIndexOf(' ')+1 : name.length-1; /* 英語は最後の単語ごと「?」とつなげる（単語の途中で折り返さない） */ nm.appendChild(document.createTextNode(name.slice(0,cut_))); var nw=el('span',{class:'nw'}); nw.appendChild(document.createTextNode(name.slice(cut_))); nw.appendChild(el('span',{class:'q',title:tip},'?')); nm.appendChild(nw); /* 「?」だけが次の行に落ちないように */ } else { nm.appendChild(document.createTextNode(name)); if(tip) nm.appendChild(el('span',{class:'q',title:tip},'?')); } lb.appendChild(nm);
   var right=el('span',{class:'val'}); var n=el('input',{type:'number',min:min,max:max,step:step||'any','aria-label':name}); n.value=fmtv(get()); right.appendChild(n); if(unit) right.appendChild(el('small',{},unit)); lb.appendChild(right);
   var r=el('input',{type:'range',min:0,max:1000,step:1,'aria-label':name+' (slider)'}); function toPos(v){ if(logm&&min>0) return 1000*Math.log(v/min)/Math.log(max/min); return 1000*(v-min)/(max-min); } function fromPos(x){ var v= (logm&&min>0)? min*Math.pow(max/min,x/1000) : min+(max-min)*x/1000; if(step) v=Math.round(v/step)*step; return +v.toFixed(4); }
   r.value=toPos(get()); lb.appendChild(r);
@@ -9311,7 +9776,7 @@ function fmtv(v){ return Math.abs(v)>=100? Math.round(v*10)/10 : Math.round(v*10
 function sel(name,opts,get,set,tip){ var d=el('label',{class:'sim-control'}); d.appendChild(document.createTextNode(name)); if(tip) d.appendChild(el('span',{class:'q',title:tip},'?')); var s=el('select'); opts.forEach(function(o){ var op=el('option',{value:o[0]},o[1]); if(String(get())===String(o[0])) op.selected=true; s.appendChild(op); }); s.onchange=function(){ set(s.value); schedule(); if(s.dataset.rebuild) buildParams(); }; d.appendChild(s); d.s=s; return d; }
 function tagK(k,e){ e.setAttribute('data-k',k); return e; }
 function chk(name,get,set,tip){ var lb=el('label',{class:'chk'}); if(tip) lb.title=tip; var c=el('input',{type:'checkbox'}); c.checked=!!get(); c.onchange=function(){ set(c.checked); schedule(); }; lb.appendChild(c); lb.appendChild(document.createTextNode(name)); return lb; }
-function buildParams(){ buildParams0(); grpCounts(); grpBadges(); markMissionKeys(); }
+function buildParams(){ buildParams0(); grpCounts(); grpBadges(); markMissionKeys(); try{ unitHints(); }catch(e){} try{ learnSide(); }catch(e){} }
 function buildParams0(){ var sq=MS.SEQ[st.seq], box=$('#params'); box.innerHTML=''; var keys=visibleParams(sq);
   function grp(title){ var c0=!!closedG[title]; var sec=el('div',{class:'pgrp'+(c0?' closed':''),'data-t':title}); var h=el('button',{type:'button',class:'grp','aria-expanded':String(!c0)});
     h.appendChild(el('span',{class:'chev','aria-hidden':'true'})); h.appendChild(document.createTextNode(title)); var cn=el('span',{class:'gcnt'}); h.appendChild(cn); h.appendChild(el('span',{class:'gbadge',title:'Number of parameters changed from defaults'}));
@@ -9379,15 +9844,18 @@ var B0pref=1.5;
 function refInfo(){ var sq=MS.SEQ[st.seq]; var s2=MS.defaultState(st.phantom,st.seq); s2.B0=1.5; s2.coilG=MS.PHANTOMS[st.phantom].coilG; s2.coil=MS.PHANTOMS[st.phantom].coil; s2.p.dim3=sq.dim==='3D'; try{ snrRef=MS.derive(s2,sq).snr0; }catch(e){ snrRef=1; } }
 function seqCard(){ optPanel(); document.body.setAttribute('data-mode',mode); var sq=MS.SEQ[st.seq]; $('#sqname').textContent=sq.n; $('#sqcat').textContent=mode==='learn'?'Learning':mode==='mission'?'Task':(MS.CATS.filter(function(c){return c[0]===sq.cat;})[0]||['',''])[1]; $('#v-sim .chapter-no').firstChild.nodeValue=mode==='learn'?'STUDY · ':'PARAMETER LAB PRO · '; document.title=sq.n+' — MRI Parameter Simulator Pro'; var v=$('#vend'); v.innerHTML='';
   function cf(c){ if(c==='—') return ''; return '<span class="cf '+c+'">'+({o:'Published',c:'Chart',x:'Unverified'}[c]||'')+'</span>'; }
-  var h='<b>Generic name</b><span>'+sq.gen+'</span>'; vlist().forEach(function(vd){ h+='<b>'+vd[1]+'</b><span>'+(sq[vd[0]]||'—')+cf(sq[vd[0]+'C'])+'</span>'; }); v.innerHTML=h;
-  $('#sqdesc').textContent=sq.d; }
+  var h='<span class="vp"><b>Generic name</b><span>'+sq.gen+'</span></span>'; vlist().forEach(function(vd){ h+='<span class="vp"><b>'+vd[1]+'</b><span>'+(sq[vd[0]]||'—')+cf(sq[vd[0]+'C'])+'</span></span>'; }); v.innerHTML=h;
+  $('#sqdesc').textContent=sq.d; wsBar(); }
 /* ---------- 表示 ---------- */
 var LUT=(function(){ var stops=[[0,[48,18,59]],[0.15,[70,110,230]],[0.35,[30,190,220]],[0.5,[60,230,120]],[0.65,[180,240,50]],[0.8,[250,190,40]],[0.92,[240,90,20]],[1,[150,15,5]]]; var L=[]; for(var i=0;i<256;i++){ var t=i/255,a=0; while(a<stops.length-2&&t>stops[a+1][0]) a++; var s0=stops[a],s1=stops[a+1],f=(t-s0[0])/(s1[0]-s0[0]); L.push([0,1,2].map(function(c){return Math.round(s0[1][c]+(s1[1][c]-s0[1][c])*f);})); } return L; })();
-function autoWin(o){ var d=o.data, n=d.length, a=[]; var step=Math.max(1,Math.floor(n/40000)); for(var i=0;i<n;i+=step) if(isFinite(d[i])) a.push(d[i]); a.sort(function(x,y){return x-y;});
+/* WW/WL の表示：信号強度の画像は M0＝100 の目盛り（グラフの縦軸と同じ）で出す */
+function wwwl(o,w){ var k=(o.kind==='mag'&&!o.unit)?100:1; return 'WW '+MS.fmt((w.hi-w.lo)*k)+'　WL '+MS.fmt((w.hi+w.lo)/2*k); }
+function autoWin(o){ if(o._win) return o._win; var w=autoWin0(o); try{ Object.defineProperty(o,'_win',{value:w,enumerable:false,configurable:true}); }catch(e){} return w; }
+function autoWin0(o){ var d=o.data, n=d.length, a=[]; var step=Math.max(1,Math.floor(n/40000)); for(var i=0;i<n;i+=step) if(isFinite(d[i])) a.push(d[i]); a=Float64Array.from(a).sort();
   if(o.kind==='map'&&o.range) return {lo:o.range[0],hi:o.range[1]}; if(o.kind==='phase'&&o.range) return {lo:o.range[0],hi:o.range[1]};
   if(o.kind==='signed'){ var m=Math.max(Math.abs(a[Math.floor(a.length*0.005)]),Math.abs(a[Math.floor(a.length*0.995)])); return {lo:-m,hi:m}; }
   var top=a[a.length-1]||1; var b=a.filter(function(v){return v>top*0.04;}); if(b.length<50) b=a; return {lo:0,hi:b[Math.floor(b.length*0.99)]*1.05||1}; }
-function render(o,canvas,win,opts){ var S=res.S, peV=res.geo.peV; canvas.width=S; canvas.height=S; var ctx=canvas.getContext('2d'), img=ctx.createImageData(S,S), D=img.data;
+function render(o,canvas,win,opts){ var S=res.S, peV=res.geo.peV; if(canvas.width!==S) canvas.width=S; if(canvas.height!==S) canvas.height=S; var ctx=canvas.getContext('2d'), img=ctx.createImageData(S,S), D=img.data;
   var data=opts.k? res.kmag : o.data; var lo=win.lo, hi=win.hi; if(opts.k){ var mx=-1e9,mn=1e9; for(var i=0;i<data.length;i+=3){ if(data[i]>mx) mx=data[i]; if(data[i]<mn) mn=data[i]; } lo=Math.max(mn,mx-11); hi=mx; }
   var useC=$('#color').checked && (o.kind==='map'||o.kind==='phase') && !opts.k; var lab=res.labC, edge=$('#showLab').checked&&!opts.k;
   for(var Y=0;Y<S;Y++) for(var X=0;X<S;X++){ var q=peV? Y*S+X : X*S+Y; var v=data[q]; var t=(v-lo)/(hi-lo); t=t<0?0:t>1?1:t; var p=(Y*S+X)*4; var r,g,b;
@@ -9396,26 +9864,73 @@ function render(o,canvas,win,opts){ var S=res.S, peV=res.geo.peV; canvas.width=S
     if(edge){ var q2=peV? Y*S+Math.min(S-1,X+1) : Math.min(S-1,X+1)*S+Y, q3=peV? Math.min(S-1,Y+1)*S+X : X*S+Math.min(S-1,Y+1); if(lab[q]!==lab[q2]||lab[q]!==lab[q3]){ r=255; g=210; b=60; } }
     D[p]=r; D[p+1]=g; D[p+2]=b; D[p+3]=255; }
   ctx.putImageData(img,0,0); }
-function cssSize(){ var g=res.geo; if(document.body.classList.contains('mob')){ var ar0=g.fovpe/g.fov, S=Math.min(200,Math.round(window.innerWidth*0.5)), w0,h0; if(g.peV){ w0=S; h0=S*ar0; } else { w0=S*ar0; h0=S; } var k0=S/Math.max(w0,h0); return [Math.round(w0*k0),Math.round(h0*k0)]; } var wide=Math.min(($('#stage').clientWidth||480)/(pinned&&$('#stage').clientWidth>700?2.05:1),900); var ar=g.fovpe/g.fov; var w,h; if(g.peV){ w=wide; h=wide*ar; } else { w=wide*ar; h=wide;  } var mh=document.body.classList.contains('mob')? Math.max(160,Math.round(window.innerHeight*0.29)) : Math.max(260,Math.min(900,Math.round(window.innerWidth>=1200?window.innerHeight-330:(window.innerWidth>900?window.innerHeight*0.45:window.innerHeight-200)))); if(h>mh){ var k=mh/h; h=mh; w=w*k; } return [w,h]; }
-function panel(o,title,sub,win,isPin){ var wrap=el('div',{class:'cv'}); var c=el('canvas'); render(o,c,win,{k:!isPin&&$('#showK').checked}); var sz=cssSize(); c.style.width=sz[0]+'px'; c.style.height=sz[1]+'px'; wrap.appendChild(c); c.setAttribute('role','img'); c.setAttribute('tabindex','0'); c.setAttribute('aria-label',String(title).replace(/<br>/g,'、').replace(/<[^>]+>/g,'')+'、'+String(o.name||'')+'。'+String(sub).replace(/<br>/g,'、').replace(/<[^>]+>/g,''));
+/* PC：画像以外（見出し・道具・組織の情報・判定欄・見積もり・注意・サムネイル）の高さ。操作で変わらない見込みの値で取る（画像の大きさが操作のたびに変わらないように） */
+function otherH(){ var col=document.querySelector('.pro-out'), vt=col&&col.querySelector('.vtools'), multi=res&&res.outs&&res.outs.filter(function(o){ return o.kind!=='spectrum'; }).length>1, lapW=window.innerWidth<1500;
+  return 36+30+(vt?vt.offsetHeight+8:36)+26+(mode==='mission'? 80+52+36 : 101+60)+(window.innerWidth<1320?24:0); }
+function sizeBase(){ var mob=document.body.classList.contains('mob'); if(mob) return {mob:true,S:Math.min(200,Math.round(window.innerWidth*0.5))};
+  var sw=$('#stage').clientWidth||480; var wide=Math.min(pinned&&(cmpMode==='side'||cmpMode==='diff')? (sw-10)/2-4 : sw,900); var mh=Math.max(260,Math.min(900,Math.round(window.innerWidth>=1200?window.innerHeight-330:(window.innerWidth>900?window.innerHeight*0.45:window.innerHeight-200))));
+  if(MQW&&MQW.matches){ var col=document.querySelector('.pro-out'); if(col&&col.clientHeight>300) mh=Math.max(220,Math.min(900,col.clientHeight-otherH())); }
+  return {mob:false,wide:wide,mh:mh}; }
+/* PC：作業画面（パラメータ・画像・グラフ）が、見出しの下から画面の下端までに収まるように高さを決める */
+/* 画面が低いPC（ノートPC）では、作業画面が画面いっぱいになる位置までスクロールする（見出しは上へ戻れば見える） */
+function toWorkspaceNow(){ fitGrid(); toWorkspace0(); toWorkspace(); }
+var tw2=null, twY=-1; function toWorkspace(){ fitGrid(); requestAnimationFrame(toWorkspace0); clearTimeout(tw2); tw2=setTimeout(function(){ if(window.scrollY===0||Math.abs(window.scrollY-twY)<=4){ fitGrid(); toWorkspace0(); } },400); /* レイアウトが落ち着いた後にもう一度（ユーザーが動かしていなければ） */ }
+function toWorkspace0(){ if(!(MQW&&MQW.matches)||!document.body.classList.contains('wsfull')||view!=='sim') return; var g=$('#wsbar'); if(!g||g.hidden) g=document.querySelector('.pro-grid'); if(!g) return; var sg_=$('#stage'), pg_=document.querySelector('.pro-grid'), T_=null; if(g.id==='wsbar'&&sg_&&pg_){ pg_.style.marginTop=''; var ab=sg_.getBoundingClientRect().top+window.scrollY, fr=Math.ceil(ab)-ab; if(fr>0.01&&fr<0.99){ var pv_=pg_.previousElementSibling; while(pv_&&pv_.hidden) pv_=pv_.previousElementSibling; var m0=Math.max(parseFloat(getComputedStyle(pg_).marginTop)||0, pv_?parseFloat(getComputedStyle(pv_).marginBottom)||0:0); pg_.style.marginTop=(m0+fr)+'px'; } /* 余白（margin）で吸収：列の高さ＝画像の大きさは変えない */ T_=Math.floor(sg_.getBoundingClientRect().top-g.getBoundingClientRect().top+12); } /* 画像の上端を整数 px にそろえ、毎回同じ位置へ（メニュー開閉の前後で 1px もずれないように） */ var y=g.getBoundingClientRect().top+window.scrollY-12; if(T_!=null) y=sg_.getBoundingClientRect().top+window.scrollY-T_; y=Math.round(y); twY=y; if(Math.abs(window.scrollY-y)>0.5) window.scrollTo({top:y,behavior:'instant'}); }
+function wsBar(){ var b=$('#wsbar'); if(!b) return; var on=!!(MQW&&MQW.matches)&&!document.body.classList.contains('mob')&&document.body.classList.contains('wsfull')&&view==='sim'&&!!st; b.hidden=!on; var gb=$('#wsgoal'); if(!on){ b.innerHTML=''; if(gb){ gb.hidden=true; gb.innerHTML=''; } return; } b.innerHTML='';
+  if(gb){ gb.hidden=true; gb.innerHTML=''; } b.classList.toggle('wsmis',mode==='mission'&&!!mission); /* 課題中は帯そのものを課題のバナー（太字・囲み・2行）に */
+  var mb=el('button',{type:'button',class:'wsmenu',title:'Show the left menu (sequence list, mode switch)','aria-label':'Show the left menu (sequence list, mode switch)'},'☰'); mb.onclick=function(){ var t=$('#sbtog'); if(t){ var hid=document.body.classList.contains('sbhide'); t.click(); sbTemp=hid; } }; b.appendChild(mb);
+  var sq=el('select',{'aria-label':'Sequence',class:'wsseq'});
+  if(mode==='learn'){ MS.LEARN.forEach(function(L){ var op=el('option',{value:L.seq},MS.SEQ[L.seq].n); if(L.seq===st.seq) op.selected=true; sq.appendChild(op); }); sq.onchange=function(){ startLearn(sq.value); };
+    var li=MS.LEARN.map(function(L){ return L.seq; }).indexOf(st.seq); var pv=el('button',{type:'button',title:'Previous sequence','aria-label':'Previous sequence'},'←'), nx=el('button',{type:'button',title:'Next sequence','aria-label':'Next sequence'},'→'); pv.disabled=li<=0; nx.disabled=li<0||li>=MS.LEARN.length-1; pv.onclick=function(){ if(li>0) startLearn(MS.LEARN[li-1].seq); }; nx.onclick=function(){ if(li<MS.LEARN.length-1) startLearn(MS.LEARN[li+1].seq); }; b.appendChild(pv); b.appendChild(sq); b.appendChild(nx); }
+  else if(mode==='expert'){ (MS.CATS||[]).forEach(function(c){ var og=el('optgroup',{label:c[1]}); Object.keys(MS.SEQ).forEach(function(k){ if(MS.SEQ[k].cat===c[0]){ var op=el('option',{value:k},MS.SEQ[k].n); if(k===st.seq) op.selected=true; og.appendChild(op); } }); if(og.children.length) sq.appendChild(og); }); sq.onchange=function(){ newState(st.phantom,sq.value,true); setHash('expert'); toWorkspaceNow(); }; b.appendChild(sq); }
+  var ps=$('#phsel'); if(ps){ var c=ps.cloneNode(true); c.removeAttribute('id'); c.value=st.phantom; c.onchange=function(){ if(mode==='mission') quitMission(true); newState(c.value, st.seq); }; b.appendChild(c); }
+  var bs=el('select',{'aria-label':'Field strength'}); [['0.55','0.55 T'],['1.5','1.5 T'],['3','3.0 T']].forEach(function(o){ var op=el('option',{value:o[0]},o[1]); if(String(st.B0)===o[0]) op.selected=true; bs.appendChild(op); }); bs.onchange=function(){ st.B0=+bs.value; B0pref=+bs.value; buildSys(); buildParams(); schedule(); }; if(mode!=='mission') b.appendChild(bs);
+  var t=el('span',{class:'wst'}); setTimeout(function(){ t.title=t.textContent; },0); if(mode==='mission'&&mission){ t.className='wst wsgoal'; t.setAttribute('role','note'); t.appendChild(el('span',{class:'lab'},'Task')); t.appendChild(el('b',{class:'tt'},mission.title)); t.appendChild(el('span',{class:'gg'},mission.goal)); } else if(mode==='learn'&&MS.LEARN_MAP[st.seq]){ var L=MS.LEARN_MAP[st.seq]; (L.pre||[]).forEach(function(x){ var pb=el('button',{type:'button'},x[0]); pb.onclick=function(){ Object.keys(x[1]).forEach(function(k){ st.p[k]=x[1][k]; lastChanged=k; }); if(x[2]) Object.keys(x[2]).forEach(function(k){ st[k]=x[2][k]; }); buildParams(); schedule(); }; b.appendChild(pb); }); t.appendChild(el('b',{},'Learning: ')); t.appendChild(document.createTextNode(L.goal)); } b.appendChild(t);
+  var up=el('button',{type:'button'},'↑ Details'); up.onclick=function(){ window.scrollTo({top:0,behavior:'smooth'}); }; b.appendChild(up); }
+/* PC：高さに余裕があるときは中央の列（画像）を広げ、列の下が空かないように */
+function fitCols(){ var g=document.querySelector('.pro-grid'), col=document.querySelector('.pro-out'); if(!g||!col) return; if(!(MQW&&MQW.matches)||document.body.classList.contains('mob')){ g.style.removeProperty('grid-template-columns'); return; }
+  g.style.removeProperty('grid-template-columns'); /* 毎回、素の配置から決め直す（メニューの開閉の後も同じ配置に戻る） */ var lap=window.innerWidth<1500, gap=lap?10:14, W=g.clientWidth, pMin=lap?250:(W>1500?380:420), cMin=lap?290:(W>1500?Math.max(480,Math.round(W*0.3)):400), want=Math.round(col.clientHeight-otherH()+30), cur=col.clientWidth, maxMid=W-pMin-cMin-2*gap;
+  if(want<=cur+8||maxMid<=cur+8) return;
+  var mid=Math.min(want,maxMid); g.style.setProperty('grid-template-columns','minmax('+pMin+'px,0.85fr) '+mid+'px minmax('+cMin+'px,1fr)','important'); }
+function paramCols(){ var pp=document.querySelector('.pro-params'); if(pp) pp.classList.toggle('onecol',!document.body.classList.contains('mob')&&pp.clientWidth<430); }
+function fitGrid(){ fitGrid0(); var oc=document.querySelector('.pro-out'), w0=oc?oc.clientWidth:0; fitCols(); paramCols(); if(oc&&oc.clientWidth!==w0&&res&&view==='sim') show(res); try{ learnSide(); }catch(e){} }
+function fitGrid0(){ var g=document.querySelector('.pro-grid'); if(!g) return; var rt=document.documentElement; if(!(MQW&&MQW.matches)||document.body.classList.contains('mob')){ rt.style.removeProperty('--gridH'); return; }
+  var top=g.getBoundingClientRect().top+window.scrollY, avail=Math.floor(window.innerHeight-top-12); var col=document.querySelector('.pro-out'), cw=col?col.clientWidth-30:500, imgFit=avail-24-otherH(); var wsf=imgFit<Math.min(cw,520); /* 画像が小さくなりすぎるなら、作業画面を画面いっぱいに */ document.body.classList.toggle('wsfull',wsf); wsBar(); var wb_=$('#wsbar'), gh_=(wsf&&wb_&&!wb_.hidden&&wb_.classList.contains('wsmis'))? Math.max(0,wb_.offsetHeight-36) : 0; var v=wsf? 'calc(100vh - '+(68+gh_)+'px)' : avail+'px';  if(rt.style.getPropertyValue('--gridH')!==v){ rt.style.setProperty('--gridH',v); if(res&&view==='sim') show(res); } }
+function cssSize(){ var g=res.geo, b=sizeBase(); if(b.mob){ var ar0=g.fovpe/g.fov, S=b.S, w0,h0; if(g.peV){ w0=S; h0=S*ar0; } else { w0=S*ar0; h0=S; } var k0=S/Math.max(w0,h0); return [Math.round(w0*k0),Math.round(h0*k0)]; }
+  var wide=b.wide, mh=b.mh, ar=g.fovpe/g.fov; var w,h; if(g.peV){ w=wide; h=wide*ar; } else { w=wide*ar; h=wide; } if(h>mh){ var k=mh/h; h=mh; w=w*k; } return [Math.round(w),Math.round(h)]; }
+/* 画像の枠の高さを、位相方向FOVなどで縦横比が変わっても一定に保つ（周りが動かないように） */
+function stageReserve(){ var b=sizeBase(); if(b.mob) return b.S+2; var sw=$('#stage').clientWidth||480; return Math.round(Math.min(sw,900,b.mh))+2; /* +2 は画像の枠線 */ /* 比較の見せ方を変えても枠の高さは同じ */ }
+function panel(o,title,sub,win,isPin){ var wrap=el('div',{class:'cv','data-main':'1'}); var c=el('canvas'); render(o,c,win,{k:!isPin&&$('#showK').checked}); var sz=cssSize(); c.style.width=sz[0]+'px'; c.style.height=sz[1]+'px'; wrap.classList.toggle('small',sz[0]<450); wrap.appendChild(c); c.setAttribute('role','img'); c.setAttribute('tabindex','0'); c.setAttribute('aria-label',String(title).replace(/<br>/g,'、').replace(/<[^>]+>/g,'')+'、'+String(o.name||'')+'。'+String(sub).replace(/<br>/g,'、').replace(/<[^>]+>/g,''));
   wrap.appendChild(el('div',{class:'lab',html:title})); wrap.appendChild(el('div',{class:'lab2',html:sub}));
   var pl=MS.PHANTOMS[st.phantom].plane; var L=pl==='sag'?['S','I','A','P']:(pl==='cor'?['S','I','R','L']:['A','P','R','L']); [['top:4px;left:50%',L[0]],['bottom:4px;left:50%',L[1]],['left:4px;top:50%',L[2]],['right:4px;top:50%',L[3]]].forEach(function(a){ var d=el('div',{class:'ori',style:a[0]},a[1]); wrap.appendChild(d); });
   return {wrap:wrap,c:c}; }
-function show(r){ res=r; var o=res.outs[cur]||res.outs[0]; if(!res.outs[cur]) cur=0; var stg=$('#stage'); stg.innerHTML='';
+function updPanel(wrap,o,title,sub,win){ var c=wrap.querySelector('canvas'); render(o,c,win,{k:$('#showK').checked}); var sz=cssSize(); var w=sz[0]+'px', h=sz[1]+'px'; if(c.style.width!==w) c.style.width=w; if(c.style.height!==h) c.style.height=h; wrap.classList.toggle('small',sz[0]<450); /* 小さい画像では注記を減らす（解剖に重ねない） */
+  c.setAttribute('aria-label',String(title).replace(/<br>/g,'、').replace(/<[^>]+>/g,'')+'、'+String(o.name||'')+'。'+String(sub).replace(/<br>/g,'、').replace(/<[^>]+>/g,''));
+  var l1=wrap.querySelector('.lab'), l2=wrap.querySelector('.lab2'); if(l1.innerHTML!==title) l1.innerHTML=title; if(l2.innerHTML!==sub) l2.innerHTML=sub;
+  var pl=MS.PHANTOMS[st.phantom].plane; var L=pl==='sag'?['S','I','A','P']:(pl==='cor'?['S','I','R','L']:['A','P','R','L']); wrap.querySelectorAll('.ori').forEach(function(d,i){ if(d.textContent!==L[i]) d.textContent=L[i]; }); return {wrap:wrap,c:c}; }
+function show(r){ res=r; var o=res.outs[cur]||res.outs[0]; if(!res.outs[cur]) cur=0; var stg=$('#stage');
   $('#imgttl').textContent=o.name;
-  if(o.kind==='spectrum'){ var cv=el('canvas',{width:720,height:380}); cv.style.width='100%'; cv.style.maxWidth='720px'; cv.style.background='#0b1214'; cv.style.borderRadius='8px'; stg.appendChild(cv); drawSpec(cv,o.spec); }
-  else { var win=manualW||autoWin(o); var sub=MS.fmt(res.info.dx)+'×'+MS.fmt(res.info.dy)+'×'+MS.fmt(res.info.dz)+' mm'+(o.unit?'　'+o.unit:'')+'<br>WW '+MS.fmt(win.hi-win.lo)+'　WL '+MS.fmt((win.hi+win.lo)/2);
-    var P=panel(o,MS.SEQ[st.seq].n+'<br>'+(MS.PHANTOMS[st.phantom].n)+'　'+st.B0+' T',sub,win); stg.appendChild(P.wrap); attachMouse(P.c,o,win);
-    if(pinned) cmpView(stg,P); }
+  if(o.kind==='spectrum'){ stg.innerHTML=''; stg.style.minHeight=stageReserve()+'px'; /* スペクトルでも枠の高さは同じ */ var cv=el('canvas',{width:720,height:380}); cv.style.width='100%'; cv.style.maxWidth='720px'; cv.style.background='#0b1214'; cv.style.borderRadius='8px'; stg.appendChild(cv); drawSpec(cv,o.spec); }
+  else { var win=manualW||autoWin(o); var sub='<span class="vx">'+MS.fmt(res.info.dx)+'×'+MS.fmt(res.info.dy)+'×'+MS.fmt(res.info.dz)+' mm'+(o.unit?'　'+o.unit:'')+'<br></span>'+wwwl(o,win);
+    var ttl=MS.SEQ[st.seq].n+'<br>'+(MS.PHANTOMS[st.phantom].n)+'　'+st.B0+' T', ex=stg.querySelector('.cv[data-main]'), P;
+    var fm=document.activeElement&&stg.contains(document.activeElement)? (document.activeElement.getAttribute('data-m')||document.activeElement.tagName) : null;
+    if(!pinned&&ex&&stg.children.length===1) P=updPanel(ex,o,ttl,sub,win); else { stg.style.minHeight=stg.offsetHeight+'px'; /* 作り直す間も高さを保ち、スクロール位置が先頭に戻らないように */ stg.innerHTML=''; P=panel(o,ttl,sub,win); stg.appendChild(P.wrap); }
+    attachMouse(P.c,o,win);
+    if(pinned) cmpView(stg,P);
+    stg.style.minHeight=stageReserve()+'px';
+    if(fm){ var fe=stg.querySelector(fm==='CANVAS'?'.cv[data-main] canvas':'[data-m="'+fm+'"]'); if(fe) fe.focus({preventScroll:true}); } }
   cmpTable();
   /* サムネイル */
-  var th=$('#thumbs'); th.innerHTML=''; if(res.outs.length>1) res.outs.forEach(function(oo,i){ if(oo.kind==='spectrum') return; var b=el('button',{'aria-pressed':String(i===cur),title:oo.name}); var c=el('canvas'); render(oo,c,autoWin(oo),{}); c.style.width='96px'; c.style.height=Math.round(96*(res.geo.peV?res.geo.fovpe/res.geo.fov:res.geo.fov/res.geo.fovpe))+'px'; b.appendChild(c); b.appendChild(el('span',{},oo.name)); b.onclick=function(){ cur=i; manualW=null; show(res); }; th.appendChild(b); });
-  buildChartUI(); metrics(); kfill(); psdDraw(); bars(o); markAdjusted(); missionEval(); if(mode!=='mission') mstatHide(); syncHash();
+  var th=$('#thumbs'), tl=res.outs.length>1? res.outs.map(function(oo,i){ return oo.kind==='spectrum'?null:[i,oo]; }).filter(Boolean) : [], tsig=tl.map(function(x){ return x[1].name; }).join('|')+'|'+res.S+'|'+res.geo.fov+'|'+res.geo.fovpe+'|'+res.geo.peV;
+  var thH=Math.round(96*(res.geo.peV?res.geo.fovpe/res.geo.fov:res.geo.fov/res.geo.fovpe))+'px';
+  if(th.dataset.sig===tsig&&th.children.length===tl.length){ tl.forEach(function(x,j){ var b=th.children[j]; b.setAttribute('aria-pressed',String(x[0]===cur)); render(x[1],b.querySelector('canvas'),autoWin(x[1]),{}); }); }
+  else { th.innerHTML=''; th.dataset.sig=tsig; tl.forEach(function(x){ var i=x[0], oo=x[1]; var b=el('button',{'aria-pressed':String(i===cur),title:oo.name}); var c=el('canvas'); render(oo,c,autoWin(oo),{}); c.style.width='96px'; c.style.height=thH; b.appendChild(c); b.appendChild(el('span',{},oo.name)); b.onclick=function(){ cur=i; manualW=null; show(res); }; th.appendChild(b); }); }
+  buildChartUI(); metrics(); clearTimeout(lateT); lateT=setTimeout(function(){ if(res){ kfillSafe(); psdDraw(); } },120); /* 画面の下の図は少し遅らせて（スライダー操作を軽く） */ bars(o); markAdjusted(); unitHints(); missionEval(); if(mode!=='mission') mstatHide(); syncHash();
   if(fresh&&chart.follow&&lastChanged&&chartKeys().indexOf(lastChanged)>=0&&chart.mode==='curve'&&chart.xk!==lastChanged){ chart.xk=lastChanged; } fresh=false;
   buildChartUI(); reqChart(); }
 function attachMouse(c,o,win){ var drag=null; c.onpointerdown=function(e){ drag={x:e.clientX,y:e.clientY,w:Object.assign({},win)}; c.setPointerCapture(e.pointerId); };
   c.onpointermove=function(e){ var rc=c.getBoundingClientRect(); var X=Math.floor((e.clientX-rc.left)/rc.width*res.S), Y=Math.floor((e.clientY-rc.top)/rc.height*res.S); hover(X,Y,o);
-    if(drag){ var ww=drag.w.hi-drag.w.lo, wl=(drag.w.hi+drag.w.lo)/2; var k=(drag.w.hi-drag.w.lo||1)/200; ww=Math.max(1e-6,ww+(e.clientX-drag.x)*k); wl=wl-(e.clientY-drag.y)*k; manualW={lo:wl-ww/2,hi:wl+ww/2}; render(o,c,manualW,{k:$('#showK').checked}); } };
+    if(drag){ var ww=drag.w.hi-drag.w.lo, wl=(drag.w.hi+drag.w.lo)/2; var k=(drag.w.hi-drag.w.lo||1)/200; ww=Math.max(1e-6,ww+(e.clientX-drag.x)*k); wl=wl-(e.clientY-drag.y)*k; manualW={lo:wl-ww/2,hi:wl+ww/2}; render(o,c,manualW,{k:$('#showK').checked}); var l2=c.parentNode&&c.parentNode.querySelector('.lab2'); if(l2) l2.innerHTML=l2.innerHTML.replace(/WW [^<]*$/,wwwl(o,manualW)); } };
   c.onpointerup=function(){ if(drag&&manualW) show(res); drag=null; }; c.ondblclick=function(){ manualW=null; show(res); }; }
 function hover(X,Y,o){ if(X<0||Y<0||X>=res.S||Y>=res.S) return; var q=res.geo.peV? Y*res.S+X : X*res.S+Y; var li=res.labC[q]; var t=li>=0?res.tps[li]:null; var v=o.data[q];
   var s=(t?'<b>'+t.n+'</b>　':'')+'Value '+MS.fmt(v)+(o.unit?' '+o.unit:'');
@@ -9423,22 +9938,26 @@ function hover(X,Y,o){ if(X<0||Y<0||X>=res.S||Y>=res.S) return; var q=res.geo.pe
   $('#hover').innerHTML=s; }
 function mmss(s){ if(s<60) return s.toFixed(1)+' s'; var m=Math.floor(s/60), r=Math.round(s-m*60); if(r===60){ m++; r=0; } return m+' min '+(r<10?'0':'')+r+' s'; }
 function metrics(){ var i=res.info, m=$('#metrics'); m.innerHTML=''; var sq=MS.SEQ[st.seq];
-  function add(v,l,cls){ var d=el('div',{class:'metric'+(cls?' '+cls:'')}); d.appendChild(el('b',{},v)); d.appendChild(el('span',{},l)); m.appendChild(d); }
-  add(mmss(i.T),'Scan time',st.resp==='bh'&&i.T>22?'bad':'');
-  add(sq.k==='mrs'?'—':Math.round(i.snr0/(snrRef||i.snr0)*100)+' %','SNR (relative to this sequence\'s defaults)',i.snr0/(snrRef||1)<0.5?'mid':'');
-  add(MS.fmt(i.dx)+'×'+MS.fmt(i.dy)+'×'+MS.fmt(i.dz),'Acquired voxel (mm)');
-  add(Math.round(i.sar)+' %','SAR (fraction of limit, relative)',i.sar>100?'bad':(i.sar>70?'mid':''));
+  function add(v,l,cls,full){ var d=el('div',{class:'metric'+(cls?' '+cls:''),title:full||l}); /* カードは短い名前、マウスを乗せると正式な名前 */ d.appendChild(el('b',{},v)); d.appendChild(el('span',{},l)); m.appendChild(d); }
+  add(mmss(i.T),'Scan time',(st.resp==='bh'&&i.T>22?'bad ':'')+'k-t');
+  add(sq.k==='mrs'?'—':Math.round(i.snr0/(snrRef||i.snr0)*100)+' %','SNR (vs. default)',(i.snr0/(snrRef||1)<0.5?'mid ':'')+'k-snr');
+  add(MS.fmt(i.dx)+'×'+MS.fmt(i.dy)+'×'+MS.fmt(i.dz),'Voxel (mm)','','Acquired voxel (mm)');
+  add(Math.round(i.sar)+' %','SAR (% of limit)',(i.sar>100?'bad ':(i.sar>70?'mid ':''))+'k-sar','SAR (fraction of limit, relative)');
   if(i.tres) add(MS.fmt(i.tres)+' ms','Temporal resolution');
-  if(i.conc>1) add(i.conc+' concatenations','Concatenations (slices do not fit in one TR)');
+  if(i.conc>1) add(i.conc+' concatenations','Concatenations','','Concatenations (slices do not fit in one TR)');
   if(i.etlEPI) add(i.etlEPI+' × '+MS.fmt(i.p.esp_epi)+' ms','EPI echoes × spacing');
-  if(i.R>1||i.CS>1||(st.p.sms||1)>1) add('×'+MS.fmt(i.R*(i.Rz||1)*(i.CS||1)*(st.p.sms||1)),'Total acceleration (PI×CS×SMS)');
-  add(MS.fmt(i.tro)+' ms','Readout time (1/BW)');
-  if(st.B0) add(MS.fmt(Math.abs(MS.FAT_PPM*42.577*st.B0/st.p.bw*1))+' px','Chemical shift (readout)');
+  if(i.R>1||i.CS>1||(st.p.sms||1)>1) add('×'+MS.fmt(i.R*(i.Rz||1)*(i.CS||1)*(st.p.sms||1)),'Total accel.','','Total acceleration (PI×CS×SMS)');
+  add(MS.fmt(i.tro)+' ms','Readout time','','Readout time (1/BW)');
+  if(st.B0) add(MS.fmt(Math.abs(MS.FAT_PPM*42.577*st.B0/st.p.bw*1))+' px','Chemical shift','','Chemical shift (readout)');
   var h3m=document.querySelector('.pro-out .sim-image h3'); if(h3m) h3m.setAttribute('data-mini',mmss(i.T)+' · SNR '+(sq.k==='mrs'?'—':Math.round(i.snr0/(snrRef||i.snr0)*100)+'%')+(i.W.length?' · warnings '+i.W.length:''));
-  var w=$('#warns'); w.innerHTML=''; var seenW={}; i.W.forEach(function(x){ if(seenW[x.t]) return; seenW[x.t]=1; w.appendChild(el('li',{class:x.lv},x.t)); }); }
+  var w=$('#warns'); var wOld=w.textContent; w.innerHTML=''; var seenW={}; i.W.forEach(function(x){ if(seenW[x.t]) return; seenW[x.t]=1; w.appendChild(el('li',{class:x.lv,title:x.t},x.t)); }); if(!w.children.length) w.appendChild(el('li',{class:'none'},'No warnings')); if(warnsA11y) try{ warnsA11y(); }catch(e){} if(w.classList.contains('open')&&w.textContent!==wOld){ w.classList.remove('open'); if(w.hasAttribute('aria-expanded')) w.setAttribute('aria-expanded','false'); } /* 注意の内容が変わったら閉じる */ w.title=i.W.map(function(x){ return x.t; }).join('\n'); }
+/* 単位の補足：スライス間隔は mm、受信バンド幅は全体の kHz も出す（装置によって入力の単位が違うため） */
+function unitHints(){ function put(k,t){ var nm=document.querySelector('#params label[data-k="'+k+'"] .nm'); if(!nm) return; var u=nm.querySelector('.uh'); if(!u){ u=el('span',{class:'uh'}); nm.appendChild(u); } if(u.textContent!==t) u.textContent=t; }
+  var p=st.p; if(p.gap!=null&&p.thk) put('gap','= '+MS.fmt(p.thk*p.gap/100)+' mm'); if(p.bw&&p.nx) put('bw','±'+MS.fmt(p.bw*p.nx/2000)+' kHz'); }
 function markAdjusted(){ grpBadges(); markAdjusted0(); }
 function markAdjusted0(){ var p=res.info.p; document.querySelectorAll('#params label.sim-control[data-k]').forEach(function(lb){ var k=lb.dataset.k; if(!k) return; lb.classList.toggle('adj', p[k]!==undefined && Math.abs(p[k]-st.p[k])>1e-6); }); }
-function medians(r,o){ var S=r.S, lab=r.labC, acc={}; for(var q=0;q<S*S;q++){ var li=lab[q]; if(li<=0) continue; (acc[li]=acc[li]||[]).push(o.data[q]); } var m={}; Object.keys(acc).forEach(function(li){ var a=acc[li].sort(function(x,y){return x-y;}); m[r.tps[li].key]={v:a[a.length>>1],n:a.length,li:+li}; }); return m; }
+function medians(r,o){ if(o._med) return o._med; var m=medians0(r,o); try{ Object.defineProperty(o,'_med',{value:m,enumerable:false,configurable:true}); }catch(e){} return m; }
+function medians0(r,o){ var S=r.S, lab=r.labC, acc={}; for(var q=0;q<S*S;q++){ var li=lab[q]; if(li<=0) continue; (acc[li]=acc[li]||[]).push(o.data[q]); } var m={}; Object.keys(acc).forEach(function(li){ var a=Float64Array.from(acc[li]).sort(); m[r.tps[li].key]={v:a[a.length>>1],n:a.length,li:+li}; }); return m; }
 function prevOut(o){ if(!prevRes||prevRes.seq!==st.seq) return null; for(var i=0;i<prevRes.outs.length;i++) if(prevRes.outs[i].name===o.name&&prevRes.outs[i].data) return prevRes.outs[i]; return null; }
 function bars(o){ var box=$('#bars'); box.innerHTML=''; res.seq=st.seq; if(o.kind==='spectrum'){ box.innerHTML='<tr><td colspan="5">Per-tissue signal is not shown in spectral display.</td></tr>'; return; }
   var cm=medians(res,o), po=prevOut(o), pm=po?medians(prevRes,po):null;
@@ -9451,7 +9970,7 @@ function bars(o){ var box=$('#bars'); box.innerHTML=''; res.seq=st.seq; if(o.kin
     box.appendChild(tr); });
   /* CNR（A 対 B） */
   var mA=cm[chart.A], mB=cm[chart.B]; if(mA&&mB&&o.kind==='mag'){ var cnr=Math.abs(mA.v-mB.v)/sig, lbl='CNR ('+res.tps[mA.li].n+' vs. '+res.tps[mB.li].n+')'; var extra=''; if(pm&&pm[chart.A]&&pm[chart.B]){ var pc=Math.abs(pm[chart.A].v-pm[chart.B].v)*prevRes.info.snr0; var ch2=(cnr-pc)/Math.max(pc,1e-9)*100; extra=' vs. previous '+(ch2>0?'+':'')+ch2.toFixed(0)+'%'; }
-    var mm=$('#metrics'); var dv=el('div',{class:'metric',style:'grid-column:1 / -1'}); dv.appendChild(el('b',{},fmtN(cnr)+(extra?'　':'' ))); if(extra){ var sp=el('small',{style:'font-size:12px;font-weight:700;color:'+(parseFloat(extra.replace(/[^-0-9.]/g,''))>=0?'var(--rt-ok)':'var(--rt-danger)')},extra); dv.firstChild.appendChild(sp); } dv.appendChild(el('span',{},lbl+' (change tissues A/B in the graph)')); mm.insertBefore(dv,mm.firstChild); } }
+    var mm=$('#metrics'); var dv=el('div',{class:'metric k-cnr',style:'grid-column:1 / -1'}); dv.appendChild(el('b',{},fmtN(cnr)+(extra?'　':'' ))); if(extra){ var sp=el('small',{style:'font-size:12px;font-weight:700;color:'+(parseFloat(extra.replace(/[^-0-9.]/g,''))>=0?'var(--rt-ok)':'var(--rt-danger)')},extra); dv.firstChild.appendChild(sp); } dv.title=lbl; var sp2=el('span',{},'CNR'); sp2.appendChild(el('span',{class:'cnrs'},' '+String(res.tps[mA.li].n).replace(/（.*?）/g,'').slice(0,3)+'/'+String(res.tps[mB.li].n).replace(/（.*?）/g,'').slice(0,3))); sp2.appendChild(el('span',{class:'cnrp'},lbl.replace(/^CNR/,''))); sp2.appendChild(el('small',{class:'cnrh'},' (change tissues A/B in the graph)')); dv.appendChild(sp2); mm.insertBefore(dv,mm.firstChild); } }
 /* MRS */
 function drawSpec(cv,sp){ var g=cv.getContext('2d'), W=cv.width, H=cv.height; g.fillStyle='#0b1214'; g.fillRect(0,0,W,H);
   var x0=40,x1=W-20,y0=20,y1=H-40; function X(ppm){ return x0+(4.2-ppm)/(4.2-0.4)*(x1-x0); }
@@ -9470,7 +9989,7 @@ var chart={mode:'curve',xk:null,yk:null,metric:'sig',A:null,B:null,follow:true,f
 var LOGAX={tr:1,trs:1,bw:1};
 var lastChanged=null, prevRes=null, mode='expert';
 var MET={sig:'Signal (M0=100)',snr:'SNR (per tissue)',diff:'Contrast A−B (M0=100)',ratio:'Signal ratio A/B',cnr:'CNR (|A−B|/noise)',cnrt:'CNR efficiency (CNR/√scan time)',time:'Scan time (s)',sar:'SAR (relative %)'};
-function chartColors(){ var cs=getComputedStyle(document.documentElement); function v(n,d){ var x=cs.getPropertyValue(n).trim(); return x||d; } var pal=v('--ch-pal',''); if(pal) PAL=pal.split(',').map(function(x){return x.trim();}); else PAL=PAL0; return {text:v('--ch-text','#52667d'),text2:v('--ch-text2','#34495f'),grid:v('--ch-grid','#e6edf3'),zero:v('--ch-zero','#9fb0c0'),frame:v('--ch-frame','#b9c8d8'),frame2:v('--ch-frame2','#d7e1eb'),cursor:v('--ch-cursor','#12283e'),dot:v('--ch-dot','#fff')}; }
+function chartColors(){ var cs=getComputedStyle(document.documentElement); function v(n,d){ var x=cs.getPropertyValue(n).trim(); return x||d; } var pal=v('--ch-pal',''); if(pal) PAL=pal.split(',').map(function(x){return x.trim();}); else PAL=PAL0; return {text:v('--ch-text','#52667d'),text2:v('--ch-text2','#34495f'),grid:v('--ch-grid','#e6edf3'),zero:v('--ch-zero','#9fb0c0'),frame:v('--ch-frame','#b9c8d8'),frame2:v('--ch-frame2','#d7e1eb'),cursor:v('--ch-cursor','#12283e'),dot:v('--ch-dot','#fff'),bg:v('--ch-bg','#fff')}; }
 var PAL0=['#007d82','#c2410c','#2c55a5','#9f2f3b','#6d28d9','#15803d','#b45309','#0e7490','#be185d','#4d7c0f','#475569','#a16207','#1d4ed8','#7c2d12']; var PAL=PAL0.slice();
 var pworker=null; try{ pworker=new Worker(URL.createObjectURL(new Blob([wsrc],{type:'text/javascript'}))); pworker.onmessage=function(e){ chart.busy=false; if(!e.data.err && e.data.id===chart.id){ chart.data=e.data.r; drawChart(); } else if(e.data.err) console.error(e.data.err); if(chart.queued){ chart.queued=false; reqChart(); } }; }catch(e){ pworker=null; }
 function uniq(a){ var o=[]; a.forEach(function(x){ if(o.indexOf(x)<0) o.push(x); }); return o; }
@@ -9496,10 +10015,16 @@ function defaultAB(){ var L=mode==='learn'?MS.LEARN_MAP[st.seq]:null; if(L){ cha
   var pref=MS.PHANTOMS[st.phantom].ab||{brain:['wm','gm'],chest:['blood_c','myo'],abd:['liver','spleen'],pelvis:['myometrium','jz'],msk:['cartilage','fluid'],spine:['disc_n','marrow_v'],breast:['fgt','fat']}[MS.PHANTOMS[st.phantom].region]||['muscle','fat'];
   if(st.phantom==='pelvisM') pref=['pz','tz']; var les=res?res.tps.filter(function(t){ return MS.TISSUES[t.key]&&MS.TISSUES[t.key].lesion&&t.PD; }):[];
   chart.A=les.length?les[0].key:pref[0]; chart.B=les.length?pref[0]:pref[1]; if(chart.A===chart.B) chart.B=pref[1]; }
-function present(){ var cnt={}; if(!res) return []; var lab=res.labC; for(var q=0;q<lab.length;q++){ var li=lab[q]; if(li>0) cnt[li]=(cnt[li]||0)+1; }
+function present(){ if(!res) return []; if(res._pr) return res._pr; var p=present0(); try{ Object.defineProperty(res,'_pr',{value:p,enumerable:false,configurable:true}); }catch(e){} return p; }
+function present0(){ var cnt={}; if(!res) return []; var lab=res.labC; for(var q=0;q<lab.length;q++){ var li=lab[q]; if(li>0) cnt[li]=(cnt[li]||0)+1; }
   return Object.keys(cnt).map(function(li){ return {li:+li,key:res.tps[li].key,n:res.tps[li].n,c:cnt[li]}; }).filter(function(x){ return res.tps[x.li].PD>0.05; }).sort(function(a,b){ return b.c-a.c; }); }
-function buildChartUI(){ var box=$('#chartctl'); if(!box||!res) return; box.innerHTML=''; var ks=chartKeys(); if(!chart.xk||ks.indexOf(chart.xk)<0) chart.xk=ks[0]; if(!chart.yk||ks.indexOf(chart.yk)<0||chart.yk===chart.xk) chart.yk=ks.filter(function(k){return k!==chart.xk;})[0]||ks[0];
+function buildChartUI(){ var box=$('#chartctl'); if(!box) return; var ae=document.activeElement, idx=-1; if(ae&&box.contains(ae)) idx=[].indexOf.call(box.querySelectorAll('select,button,input'),ae); buildChartUI0(); chartOpt(box); if(idx>=0&&!box.contains(document.activeElement)){ var f=box.querySelectorAll('select,button,input')[idx]; if(f) f.focus({preventScroll:true}); } /* 作り直してもキーボードの位置を保つ */ }
+var chOptOpen=false; function chartCompact(){ var pc=document.querySelector('.pro-chart'); return !document.body.classList.contains('mob')&&!!pc&&pc.clientWidth<470; }
+function chartOpt(box){ if(!chartCompact()||!box.firstChild) return; var vs=[].filter.call(box.children,function(n){ return n.classList.contains('vtools'); }); if(!vs.length||box.querySelector('.chopt')) return;
+  var d=el('details',{class:'chopt'}); if(chOptOpen) d.open=true; d.ontoggle=function(){ chOptOpen=d.open; }; d.appendChild(el('summary',{},'Chart settings and tissues')); vs.forEach(function(n){ d.appendChild(n); }); box.appendChild(d); /* ノートPC：グラフの描画部分を広く */ }
+function buildChartUI0(){ var box=$('#chartctl'); if(!box||!res) return; var ks=chartKeys(); if(!chart.xk||ks.indexOf(chart.xk)<0) chart.xk=ks[0]; if(!chart.yk||ks.indexOf(chart.yk)<0||chart.yk===chart.xk) chart.yk=ks.filter(function(k){return k!==chart.xk;})[0]||ks[0];
   var pr=present(); var keys=pr.map(function(x){return x.key;}); if(!chart.A||keys.indexOf(chart.A)<0||!chart.B||keys.indexOf(chart.B)<0) defaultAB(); if(keys.indexOf(chart.A)<0) chart.A=keys[0]; if(keys.indexOf(chart.B)<0) chart.B=keys[1]||keys[0];
+  var csig=JSON.stringify([chart.mode,chart.xk,chart.yk,chart.A,chart.B,chart.metric,chart.follow,chart.full,chart.logk,chart.hide,legendAll,keys,ks,st.seq,cur,document.documentElement.getAttribute('data-theme'),mode]); if(box.dataset.sig===csig&&box.firstChild) return; box.dataset.sig=csig; box.innerHTML='';
   var md=el('div',{class:'sim-presets',style:'margin-bottom:6px'}); [['curve','Curve (x-axis = parameter)'],['map','2D map (axes = parameters)']].forEach(function(m){ var b=el('button',{type:'button','aria-pressed':String(chart.mode===m[0])},m[1]); if(chart.mode===m[0]){ b.style.background='var(--rt-accent)'; b.style.color='#fff'; b.style.borderColor='var(--rt-accent)'; } b.onclick=function(){ chart.mode=m[0]; if(m[0]==='map'&&(chart.metric==='sig'||chart.metric==='snr')) chart.metric='cnr'; buildChartUI(); reqChart(); }; md.appendChild(b); }); box.appendChild(md);
   var g=el('div',{class:'sim-controls',style:'grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0'});
   var xo=ks.map(function(k){ var d=pdefX(k); return [k,d.n+(d.u?' ('+d.u+')':'')]; });
@@ -9525,42 +10050,48 @@ var colIdx={}; function colorOf(k){ if(colIdx[k]===undefined) colIdx[k]=Object.k
 function csel(name,opts,get,set){ var d=el('label',{class:'sim-control'}); d.appendChild(document.createTextNode(name)); var s=el('select'); opts.forEach(function(o){ var op=el('option',{value:o[0]},o[1]); if(String(get())===String(o[0])) op.selected=true; s.appendChild(op); }); s.onchange=function(){ set(s.value); }; d.appendChild(s); return d; }
 function chartSig(){ var c=JSON.parse(JSON.stringify(st)); [chart.xk,chart.mode==='map'?chart.yk:null].forEach(function(k){ if(!k) return; if(k==='b') c.p.bvals=''; else if(k==='dose') c.dose=0; else if(k==='B0') c.B0=0; else if(k==='hr') c.hr=0; else c.p[k]=0; }); return JSON.stringify(c)+'|'+cur+'|'+chart.mode+'|'+chart.full+'|'+JSON.stringify(chart.logk); }
 function cursorOnly(){ if(!chart.spec) return; chart.spec.vx=curX(chart.xk); if(chart.mode==='map') chart.spec.vy=curX(chart.yk); drawChart(); }
-function reqChart(){ if(!res||!st) return; var o=res.outs[cur]; if(o&&o.kind==='spectrum'){ chart.data=null; drawChart(); return; }
+function reqChart(){ if(!res||!st) return; chartPH($('#chartcv')); var o=res.outs[cur]; if(o&&o.kind==='spectrum'){ chart.data=null; drawChart(); return; }
   var dx=pdefX(chart.xk); dx.log=isLog(dx); var vx=curX(chart.xk), rx=xRange(dx,vx); var spec={mode:chart.mode,xk:chart.xk,out:cur,xs:samp(dx,rx[0],rx[1],chart.mode==='map'?28:81),xd:dx,vx:vx};
   if(chart.mode==='map'){ var dy=pdefX(chart.yk); dy.log=isLog(dy); var vy=curX(chart.yk), ry=xRange(dy,vy); spec.yk=chart.yk; spec.ys=samp(dy,ry[0],ry[1],22); spec.yd=dy; spec.vy=vy; }
   var sg=chartSig()+'|'+spec.xs[0]+'|'+spec.xs[spec.xs.length-1]+(spec.ys?'|'+spec.ys[0]+'|'+spec.ys[spec.ys.length-1]:'')+'|'+spec.xk+'|'+(spec.yk||'');
   if(chart.data&&chart.sig===sg){ cursorOnly(); return; }
   if(chart.busy){ chart.queued=true; return; }
   chart.sig=sg; chart.spec=spec; chart.id++; var snap=JSON.parse(JSON.stringify(st));
+  var ccv=$('#chartcv'); if(ccv&&chart.data) ccv.classList.add('stale'); /* 計算中は前の曲線を薄く */
   if(pworker){ chart.busy=true; pworker.postMessage({type:'probe',id:chart.id,st:snap,spec:spec}); }
   else { try{ chart.data=MS.probe(snap,spec); }catch(e){ console.error(e); } drawChart(); } }
 function interp(xs,vs,x,lg){ var n=xs.length; if(!(n>1)) return NaN; var f=function(v){ return lg?Math.log(v):v; }; var t=f(x); for(var i=0;i<n-1;i++){ var a=f(xs[i]), b=f(xs[i+1]); if((t>=a&&t<=b)||(t<=a&&t>=b)){ var w=(t-a)/((b-a)||1); return vs[i]+(vs[i+1]-vs[i])*w; } } return NaN; }
 function metricVal(pt,keys,m,ti){ var iA=keys.indexOf(chart.A), iB=keys.indexOf(chart.B); var a=pt.v[iA], b=pt.v[iB]; var sc=(pt.kind==='mag'||pt.kind==='signed')?100:1;
   switch(m){ case 'sig': return pt.v[ti]*sc; case 'snr': return pt.v[ti]*pt.snr; case 'sigA': return a*sc; case 'diff': return (a-b)*sc; case 'ratio': return b?a/b:NaN; case 'cnr': return Math.abs(a-b)*pt.snr; case 'cnrt': return Math.abs(a-b)*pt.snr/Math.sqrt(Math.max(pt.T,1e-3)); case 'time': return pt.T; case 'sar': return pt.sar; } return NaN; }
-function fmtN(v){ if(!isFinite(v)) return '—'; var a=Math.abs(v); return a>=1000?Math.round(v).toLocaleString():a>=100?v.toFixed(0):a>=10?v.toFixed(1):a>=1?v.toFixed(2):v.toFixed(3); }
+function fmtT(v){ return (Math.abs(v)>=1&&Math.abs(v-Math.round(v))<1e-9)? Math.round(v).toLocaleString() : fmtN(v); }
+function fmtN(v){ if(!isFinite(v)) return '—'; var a=Math.abs(v); if(a<1e-12) return '0'; return a>=1000?Math.round(v).toLocaleString():a>=100?v.toFixed(0):a>=10?v.toFixed(1):a>=1?v.toFixed(2):v.toFixed(3); }
 function fmtK(v){ var a=Math.abs(v); return a>=1000? (+(v/1000).toFixed(a>=10000?0:1))+'k' : fmtN(v); }
-function drawChart(){ var cv=$('#chartcv'); if(!cv) return; var note=$('#chartnote'); var mini=!!cv.closest('#minichart'); var W=cv.clientWidth||460, big=window.innerWidth>=1200, H=chart.mode==='map'?(big?Math.max(360,Math.min(520,W*0.8)):330):(big?Math.max(300,Math.min(460,W*0.68)):290); if(mini){ var ic=document.querySelector('#stage .cv'); H=Math.max(150,Math.round(ic?ic.getBoundingClientRect().height:190)); } var dpr=window.devicePixelRatio||1; cv.width=W*dpr; cv.height=H*dpr; cv.style.height=H+'px'; var CC=chartColors(); var g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
-  var D=chart.data, sp=chart.spec, FS=mini?9.5:11; g.font=FS+'px '+getComputedStyle(document.body).fontFamily;
+function chartH(cv){ var mini=!!cv.closest('#minichart'); var W=cv.clientWidth||460, big=window.innerWidth>=1200, H=big?Math.max(320,Math.min(480,W*0.74)):310; if(mini){ var ic=document.querySelector('#stage .cv'); H=Math.max(150,Math.round(ic?ic.getBoundingClientRect().height:190)); } else if(MQW&&MQW.matches&&!document.body.classList.contains('mob')){ var pc=cv.closest('.pro-chart'); if(pc&&pc.clientHeight>300){ var top=cv.getBoundingClientRect().top-pc.getBoundingClientRect().top+pc.scrollTop; H=Math.max(200,Math.min(H,Math.floor((pc.clientHeight-top-74)/6)*6)); /* 6px 単位にそろえ、端数で 1px 揺れないように */ } } /* PC：列の残りの高さに合わせる（横軸まで見える） */ return Math.round(H); }
+/* 最初の計算が終わる前に、画像とグラフの場所を取っておく（表示されたときに下の内容が押し下げられないように） */
+function reserveBoxes(){ var s=$('#stage'); if(s&&(!s.firstChild||s.firstChild.className==='cvph')){ var r=stageReserve(); s.style.minHeight=r+'px'; var ph=s.firstChild||s.appendChild(el('div',{class:'cvph'},'Calculating…')); ph.style.width=r+'px'; ph.style.height=r+'px'; } var cc_=$('#chartctl'), pcw=(document.querySelector('.pro-chart')||{}).clientWidth||0; if(cc_&&!cc_.firstChild&&!document.body.classList.contains('mob')&&pcw) cc_.style.setProperty('--chctl',(chartCompact()?274:(pcw>=520?295:325))+'px'); /* グラフの設定欄の高さを先に確保（読み込み中のずれをなくす） */ var cv=$('#chartcv'); if(cv&&!chart.data){ cv.style.height=chartH(cv)+'px'; chartPH(cv); } var kf=$('#kfill'); if(kf&&kf.hidden&&mode!=='learn'){ kf.hidden=false; kf.style.minHeight=(kfOpen!==false?231:46)+'px'; } var pc_=$('#psdcv'); if(pc_){ var W_=pc_.clientWidth||440; pc_.style.height=Math.round(Math.max(230,Math.min(320,W_*0.62)))+'px'; } }
+function chartPH(cv){ if(!cv||cv._drawn) return; var W=cv.clientWidth||460, H=chartH(cv), dpr=window.devicePixelRatio||1; cv.width=W*dpr; cv.height=H*dpr; cv.style.height=H+'px'; var g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H); g.font='13px '+getComputedStyle(document.body).fontFamily; g.fillStyle=chartColors().text2; g.textAlign='center'; g.fillText('Computing graph…',W/2,H/2); } /* グラフが届くまで空白にしない */
+function drawChart(){ var cv=$('#chartcv'); if(!cv) return; cv._drawn=true; if(!chart.busy) cv.classList.remove('stale'); var note=$('#chartnote'); var mini=!!cv.closest('#minichart'); var W=cv.clientWidth||460, H=chartH(cv); var dpr=window.devicePixelRatio||1; cv.width=W*dpr; cv.height=H*dpr; cv.style.height=H+'px'; var CC=chartColors(); var g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+  var D=chart.data, sp=chart.spec, FS=mini?9.5:(W>=430?13:12); g.font=FS+'px '+getComputedStyle(document.body).fontFamily;
   if(!D||!sp||!res){ g.fillStyle=CC.text; g.fillText(res&&res.outs[cur]&&res.outs[cur].kind==='spectrum'?'No graph is shown for spectra.':'Calculating…',12,24); return; }
   var keys=D.keys, m=chart.metric, L=mini?30:50, R=chart.mode==='map'?(mini?34:58):(mini?6:24), T=mini?6:14, B=mini?24:36; var pw=W-L-R, ph=H-T-B;
   var dx=sp.xd, lx=dx.log&&sp.xs[0]>0; var x0=sp.xs[0], x1=sp.xs[sp.xs.length-1]; function X(v){ return L+(lx? Math.log(v/x0)/Math.log(x1/x0) : (v-x0)/(x1-x0))*pw; }
   function ticks(a,b,log){ var t=[]; if(log){ var e0=Math.floor(Math.log10(a)), e1=Math.ceil(Math.log10(b)); for(var e=e0;e<=e1;e++) (mini?(e1-e0>2?[1]:[1,3]):[1,2,5]).forEach(function(k){ var v=k*Math.pow(10,e); if(v>=a*0.999&&v<=b*1.001) t.push(v); }); return t; } var st_=Math.pow(10,Math.floor(Math.log10((b-a)/4||1))); var n=(b-a)/st_; if(n>8) st_*=2; if(n>16) st_*=2.5; if(mini&&(b-a)/st_>4) st_*=2; for(var v=Math.ceil(a/st_)*st_;v<=b+1e-9;v+=st_) t.push(+v.toFixed(10)); return t; }
   g.strokeStyle=CC.frame2; g.fillStyle=CC.text; g.lineWidth=1;
-  ticks(x0,x1,lx).forEach(function(v){ var x=X(v); g.beginPath(); g.moveTo(x,T); g.lineTo(x,T+ph); g.stroke(); g.textAlign='center'; g.fillText(mini?fmtK(v):fmtN(v),x,T+ph+(mini?10:14)); });
+  var lastR=-1e9; ticks(x0,x1,lx).forEach(function(v){ var x=X(v); g.beginPath(); g.moveTo(x,T); g.lineTo(x,T+ph); g.stroke(); g.textAlign='center'; var tx=mini?fmtK(v):fmtT(v), tw=g.measureText(tx).width; if(x-tw/2<lastR+6) return; /* 重なる目盛りの数字は間引く */ lastR=x+tw/2; g.fillText(tx,x,T+ph+(mini?10:14)); });
   g.textAlign='center'; g.fillStyle=CC.text2; g.fillText(dx.n+(dx.u?' ('+dx.u+')':''),L+pw/2,H-4);
   if(chart.mode==='curve'){
     var series=[]; if(m==='sig'||m==='snr'){ keys.forEach(function(k,i){ if(chart.hide[k]||chart.hide[k]===undefined&&k!==chart.A&&k!==chart.B) return; if(!present().some(function(p){return p.key===k;})) return; series.push({k:k,n:D.names[i],c:colorOf(k),d:dashOf(k),v:D.pts.map(function(pt){ return metricVal(pt,keys,m,i); }),cur:metricVal(D.cur,keys,m,i)}); }); }
     else series.push({k:'m',n:MET[m],c:PAL[0],v:D.pts.map(function(pt){ return metricVal(pt,keys,m); }),cur:metricVal(D.cur,keys,m)});
     var ymin=0,ymax=0; series.forEach(function(s){ s.v.forEach(function(v){ if(isFinite(v)){ if(v<ymin) ymin=v; if(v>ymax) ymax=v; } }); }); if(m==='ratio'){ ymin=Math.min(ymin,0); } if(ymax===ymin) ymax=ymin+1; ymax*=1.06; if(ymin<0) ymin*=1.06;
     function Y(v){ return T+ph-(v-ymin)/(ymax-ymin)*ph; }
-    ticks(ymin,ymax,false).forEach(function(v){ var y=Y(v); g.strokeStyle=CC.grid; g.beginPath(); g.moveTo(L,y); g.lineTo(L+pw,y); g.stroke(); g.fillStyle=CC.text; g.textAlign='right'; g.fillText(fmtN(v),L-(mini?3:5),y+(mini?3:4)); });
+    ticks(ymin,ymax,false).forEach(function(v){ var y=Y(v); g.strokeStyle=CC.grid; g.beginPath(); g.moveTo(L,y); g.lineTo(L+pw,y); g.stroke(); g.fillStyle=CC.text; g.textAlign='right'; g.fillText(fmtT(v),L-(mini?3:5),y+(mini?3:4)); });
     if(ymin<0){ g.strokeStyle=CC.zero; g.beginPath(); g.moveTo(L,Y(0)); g.lineTo(L+pw,Y(0)); g.stroke(); }
     g.strokeStyle=CC.frame; g.strokeRect(L,T,pw,ph);
     series.forEach(function(s){ g.strokeStyle=s.c; g.lineWidth=2; g.setLineDash(s.d||[]); g.beginPath(); var st0=false; s.v.forEach(function(v,i){ if(!isFinite(v)){ st0=false; return; } var x=X(sp.xs[i]), y=Y(v); if(!st0){ g.moveTo(x,y); st0=true; } else g.lineTo(x,y); }); g.stroke(); }); g.setLineDash([]);
     /* 現在値の縦線 */
-    if(sp.vx>=Math.min(x0,x1)&&sp.vx<=Math.max(x0,x1)){ var xc=X(sp.vx); g.save(); g.setLineDash([5,4]); g.strokeStyle=CC.cursor; g.lineWidth=1.4; g.beginPath(); g.moveTo(xc,T); g.lineTo(xc,T+ph); g.stroke(); g.restore(); g.fillStyle=CC.cursor; g.textAlign=xc>L+pw-80?'right':'left'; g.font='bold '+FS+'px '+getComputedStyle(document.body).fontFamily; g.fillText(mini?' '+fmtN(sp.vx)+' ':' current '+fmtN(sp.vx)+(dx.u?' '+dx.u:'')+' ',xc,T+(mini?9:11));
+    if(sp.vx>=Math.min(x0,x1)&&sp.vx<=Math.max(x0,x1)){ var xc=X(sp.vx); g.save(); g.setLineDash([5,4]); g.strokeStyle=CC.cursor; g.lineWidth=1.4; g.beginPath(); g.moveTo(xc,T); g.lineTo(xc,T+ph); g.stroke(); g.restore(); g.fillStyle=CC.cursor; g.textAlign=xc>L+pw-80?'right':'left'; g.font='bold '+FS+'px '+getComputedStyle(document.body).fontFamily; var ctx_=mini?' '+fmtN(sp.vx)+' ':' current '+fmtN(sp.vx)+(dx.u?' '+dx.u:'')+' ', endL=series.length>1, cy_=endL? T+ph-6 : T+(mini?9:11); /* 線の右端の名前とぶつからないよう、名前を出すときは下に */ var tw_=g.measureText(ctx_).width, tx_=g.textAlign==='right'?xc-tw_:xc; g.save(); g.fillStyle=CC.bg||'rgba(255,255,255,.85)'; g.globalAlpha=.85; g.fillRect(tx_,cy_-FS,tw_,FS+3); g.restore(); g.fillText(ctx_,xc,cy_);
       series.forEach(function(s){ var cv_=interp(sp.xs,s.v,sp.vx,lx); s.cur=cv_; if(!isFinite(cv_)) return; g.fillStyle=CC.dot; g.beginPath(); g.arc(xc,Y(cv_),mini?3.6:5,0,7); g.fill(); g.fillStyle=s.c; g.beginPath(); g.arc(xc,Y(cv_),mini?2.6:3.6,0,7); g.fill(); }); }
-    if(mini&&series.length>1){ /* 小さいグラフでは凡例の代わりに線の右端へ名前 */ var lb_=series.map(function(s){ var j=s.v.length-1; while(j>0&&!isFinite(s.v[j])) j--; return {n:s.n,c:s.c,y:Y(s.v[j])}; }).sort(function(a,b){ return a.y-b.y; }); for(var q=1;q<lb_.length;q++) if(lb_[q].y-lb_[q-1].y<10) lb_[q].y=lb_[q-1].y+10; g.font='bold 9px '+getComputedStyle(document.body).fontFamily; g.textAlign='right'; lb_.forEach(function(o){ var t=o.n.replace(/（.*?）/g,''); if(t.length>6) t=t.slice(0,6); g.lineWidth=3; g.strokeStyle=CC.dot; g.strokeText(t,L+pw-2,Math.min(T+ph-2,Math.max(T+8,o.y-3))); g.fillStyle=o.c; g.fillText(t,L+pw-2,Math.min(T+ph-2,Math.max(T+8,o.y-3))); }); g.lineWidth=1; }
+    if(series.length>1){ /* 線の右端に組織名（凡例と色・線種だけで見分けなくてよいように。広い画面でも） */ var lb_=series.map(function(s){ var j=s.v.length-1; while(j>0&&!isFinite(s.v[j])) j--; return {n:s.n,c:s.c,y:Y(s.v[j]),y0:Y(s.v[j]),x0:X(sp.xs[j])}; }).sort(function(a,b){ return a.y-b.y; }); var gap_=mini?10:(W>=430?15:13); for(var q=1;q<lb_.length;q++) if(lb_[q].y-lb_[q-1].y<gap_) lb_[q].y=lb_[q-1].y+gap_; var yMax=T+ph-2; for(var q2=lb_.length-1;q2>=0;q2--){ var lim=q2===lb_.length-1? yMax : lb_[q2+1].y-gap_; if(lb_[q2].y>lim) lb_[q2].y=lim; } /* 下端からはみ出す名前は上へ詰める（重ならない） */ g.font='bold '+(mini?9:(W>=430?12.5:11))+'px '+getComputedStyle(document.body).fontFamily; g.textAlign='right'; lb_.forEach(function(o){ var t=o.n.replace(/（.*?）/g,'').replace(/\s*\(.*?\)/g,''); if(/^[\x00-\x7F]+$/.test(t)){ if(t.length>14){ var ws_=t.split(/[ \/]/), r_=ws_[0]; for(var wi=1;wi<ws_.length;wi++){ if((r_+' '+ws_[wi]).length>14) break; r_+=' '+ws_[wi]; } t=r_; } } else if(t.length>6) t=t.slice(0,6); /* 英語は単語の切れ目で短く */ var ty=Math.min(T+ph-2,Math.max(T+8,o.y-3)), tw=g.measureText(t).width, fs_=mini?9:(W>=430?12.5:11), xr_=L+pw-(mini?6:12); if(Math.abs((ty-fs_*0.35)-o.y0)>4){ /* 名前をずらしたときは線の端から名前の右端へ引き出し線 */ var lx_=xr_+2, ly_=ty-fs_*0.35; g.save(); g.strokeStyle=o.c; g.lineWidth=1; g.setLineDash([]); g.beginPath(); g.moveTo(Math.min(o.x0,L+pw)-1,o.y0); g.lineTo(lx_,ly_); g.stroke(); g.fillStyle=o.c; g.restore(); } g.lineJoin='round'; g.lineWidth=mini?3:5; g.strokeStyle=CC.dot; g.strokeText(t,xr_,ty); g.fillStyle=o.c; g.fillText(t,xr_,ty); }); g.lineWidth=1; }
     function showAt(best){ var s='<b>'+dx.n+' '+fmtN(sp.xs[best])+(dx.u?' '+dx.u:'')+'</b>: '+series.map(function(q){ return '<span style="color:'+q.c+'">■</span>'+q.n+' '+fmtN(q.v[best]); }).join('　'); note.innerHTML=s; }
     cv.onmousemove=function(e){ var rc=cv.getBoundingClientRect(), mx=e.clientX-rc.left; var best=0,bd=1e9; sp.xs.forEach(function(v,i){ var d=Math.abs(X(v)-mx); if(d<bd){bd=d;best=i;} }); chart.kbi=best; showAt(best); };
     cv.onkeydown=function(e){ var n=sp.xs.length, i=chart.kbi==null?Math.round(n/2):chart.kbi, st_=e.shiftKey?10:1; if(e.key==='ArrowRight') i=Math.min(n-1,i+st_); else if(e.key==='ArrowLeft') i=Math.max(0,i-st_); else if(e.key==='Home') i=0; else if(e.key==='End') i=n-1; else return; e.preventDefault(); chart.kbi=i; showAt(i); };
@@ -9571,7 +10102,7 @@ function drawChart(){ var cv=$('#chartcv'); if(!cv) return; var note=$('#chartno
     var nx=sp.xs.length, ny=sp.ys.length, vals=D.pts.map(function(pt){ return metricVal(pt,keys,m); }); var vmin=Infinity,vmax=-Infinity; vals.forEach(function(v){ if(isFinite(v)){ vmin=Math.min(vmin,v); vmax=Math.max(vmax,v); } }); if(m!=='diff') vmin=Math.min(vmin,0); if(vmax===vmin) vmax=vmin+1;
     var cw=pw/nx, chh=ph/ny;
     for(var j=0;j<ny;j++) for(var i=0;i<nx;i++){ var v=vals[j*nx+i]; var t=isFinite(v)?(v-vmin)/(vmax-vmin):0; var c=LUT[Math.max(0,Math.min(255,Math.round(t*255)))]; g.fillStyle='rgb('+c[0]+','+c[1]+','+c[2]+')'; g.fillRect(L+i*cw,T+ph-(j+1)*chh,cw+0.6,chh+0.6); }
-    ticks(y0,y1,ly).forEach(function(v){ var y=Y2(v); g.fillStyle=CC.text; g.textAlign='right'; g.fillText(fmtN(v),L-5,y+4); });
+    ticks(y0,y1,ly).forEach(function(v){ var y=Y2(v); g.fillStyle=CC.text; g.textAlign='right'; g.fillText(fmtT(v),L-5,y+4); });
     g.save(); g.translate(11,T+ph/2); g.rotate(-Math.PI/2); g.textAlign='center'; g.fillStyle=CC.text2; g.fillText(dy.n+(dy.u?' ('+dy.u+')':''),0,0); g.restore();
     g.strokeStyle=CC.frame; g.strokeRect(L,T,pw,ph);
     /* 現在値の十字 */
@@ -9582,7 +10113,7 @@ function drawChart(){ var cv=$('#chartcv'); if(!cv) return; var note=$('#chartno
     note.innerHTML=chartNote(null,vals,vmin,vmax);
   } }
 function chartNote(series){ var D=chart.data, m=chart.metric, keys=D.keys; var nA=D.names[keys.indexOf(chart.A)], nB=D.names[keys.indexOf(chart.B)];
-  var mm2=m==='sig'||m==='snr'?'cnr':m; var cur=metricVal(D.cur,keys,mm2); if(chart.mode==='curve'&&chart.spec){ var arr=D.pts.map(function(pt){ return metricVal(pt,keys,mm2); }); var iv=interp(chart.spec.xs,arr,chart.spec.vx,chart.spec.xd.log); if(isFinite(iv)) cur=iv; } else if(chart.mode==='map'&&chart.spec){ /* 最も近い格子点 */ var sp2=chart.spec, bi2=0,bd2=1e18; D.pts.forEach(function(pt,k){ var i=k%sp2.xs.length, j=Math.floor(k/sp2.xs.length); var d=Math.pow((sp2.xs[i]-sp2.vx)/(sp2.xs[sp2.xs.length-1]-sp2.xs[0]||1),2)+Math.pow((sp2.ys[j]-sp2.vy)/(sp2.ys[sp2.ys.length-1]-sp2.ys[0]||1),2); if(d<bd2){bd2=d;bi2=k;} }); cur=metricVal(D.pts[bi2],keys,mm2); } var s='Current settings: '+(m==='sig'||m==='snr'?'CNR ('+nA+' vs. '+nB+')':(m==='sigA'?'Tissue A signal':MET[m]))+' = <b>'+fmtN(cur)+'</b>';
+  var mm2=m==='sig'||m==='snr'?'cnr':m; var cur=metricVal(D.cur,keys,mm2); if(chart.mode==='curve'&&chart.spec){ var arr=D.pts.map(function(pt){ return metricVal(pt,keys,mm2); }); var iv=interp(chart.spec.xs,arr,chart.spec.vx,chart.spec.xd.log); if(isFinite(iv)) cur=iv; } else if(chart.mode==='map'&&chart.spec){ /* 最も近い格子点 */ var sp2=chart.spec, bi2=0,bd2=1e18; D.pts.forEach(function(pt,k){ var i=k%sp2.xs.length, j=Math.floor(k/sp2.xs.length); var d=Math.pow((sp2.xs[i]-sp2.vx)/(sp2.xs[sp2.xs.length-1]-sp2.xs[0]||1),2)+Math.pow((sp2.ys[j]-sp2.vy)/(sp2.ys[sp2.ys.length-1]-sp2.ys[0]||1),2); if(d<bd2){bd2=d;bi2=k;} }); cur=metricVal(D.pts[bi2],keys,mm2); } var s='Current settings: '+(m==='sig'||m==='snr'?'CNR ('+nA+' vs. '+nB+')':(m==='sigA'?'Tissue A signal':MET[m]))+' = <b>'+fmtN(cur)+'</b>'+' (computed from tissue values; the estimates and task checks use image values)';
   if(chart.mode==='curve'&&m!=='time'&&m!=='sar'){ var pts=D.pts.map(function(pt){ return metricVal(pt,keys,m==='sig'||m==='snr'?'cnr':m); }); var bi=-1,bv=-Infinity; pts.forEach(function(v,i){ var a=(m==='diff'||m==='ratio')?Math.abs(m==='ratio'?Math.log(v||1e-9):v):v; if(isFinite(a)&&a>bv){ bv=a; bi=i; } }); if(bi>=0) s+='  | Maximum within the plotted range at '+pdefX(chart.xk).n+' ≈ '+fmtN(chart.spec.xs[bi]); }
   return s+'<br><span style="color:var(--rt-muted)">Hover over the graph to show values. Signal is the tissue\'s own value, excluding field offsets, k-space effects and noise (it differs slightly from image pixel values).</span>'; }
 
@@ -9599,7 +10130,10 @@ function tables(){ function cf(c){ if(c==='—'||!c) return ''; return '<span cl
   $('#refs').innerHTML=MS.REFS.map(function(r){ return '<li>['+r.k+'] '+r.t+' PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/'+r.pmid+'/" target="_blank" rel="noopener">'+r.pmid+'</a></li>'; }).join('');
   $('#about').innerHTML=MS.ABOUT; }
 /* ---------- 初期化 ---------- */
-function init(){ setTimeout(function(){ booted=true; },1500); tables(); try{ if(window.top!==window) $('#save').hidden=true; }catch(e){ $('#save').hidden=true; }
+function init(){ setTimeout(function(){ booted=true; },1500);
+  if(window.ResizeObserver){ var po=document.querySelector('.pro-out'); if(po){ new ResizeObserver(function(){ document.documentElement.style.setProperty('--mobTop',(document.body.classList.contains('mob')?po.getBoundingClientRect().height:0)+'px'); }).observe(po); } }
+  setTimeout(function(){ requestAnimationFrame(function(){ fitGrid(); if(!res) reserveBoxes(); toWorkspace0(); document.body.classList.remove('boot'); toWorkspace(); }); },0); /* 組み立てが終わるまで本文を見せない（読み込み時のずれを見せないため） */
+  if(window.ResizeObserver){ var fro=new ResizeObserver(function(){ fitGrid(); }); ['#v-sim>.chapter-header','#protop','#mbar','.topbar'].forEach(function(q){ var n=document.querySelector(q); if(n) fro.observe(n); }); } tables(); try{ if(window.top!==window) $('#save').hidden=true; }catch(e){ $('#save').hidden=true; }
   $('#seqq').oninput=buildSeqList;
   $('#reset').onclick=function(){ newState(st.phantom,st.seq,true); }; initGroupTools(); mobSetup();
   (function(){ var ts=$('#themesel'); if(!ts) return; ts.value=document.documentElement.getAttribute('data-theme')||'standard'; ts.onchange=function(){ var v=ts.value; if(v==='standard') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme',v); try{ localStorage.setItem('mrisimTheme',v); }catch(e){} if(res&&view==='sim') show(res); }; })();
@@ -9608,17 +10142,41 @@ function init(){ setTimeout(function(){ booted=true; },1500); tables(); try{ if(
   $('#pin').onclick=function(){ if(!res) return; if(pinned){ pinned=null; $('#pin').textContent='Pin for comparison'; show(res); return; } var c=$('#stage canvas'); var cc=el('canvas'); cc.width=c.width; cc.height=c.height; cc.getContext('2d').drawImage(c,0,0); pinned={c:cc,t:MS.SEQ[st.seq].n+' ('+res.outs[cur].name+')',seq:st.seq,B0:st.B0,fs:st.fs,p:JSON.parse(JSON.stringify(st.p)),i:{T:res.info.T,snr:res.info.snr0,sar:res.info.sar,dx:res.info.dx,dy:res.info.dy,dz:res.info.dz}}; $('#pin').textContent='Unpin'; show(res); };
   (function(){ var d=$('#psdbox'); if(d) d.addEventListener('toggle',function(){ if(d.open) psdDraw(); }); })();
   (function(){ var vt=document.querySelector('.pro-out .vtools'); if(!vt) return; var bc=el('button',{type:'button',id:'vchart','aria-pressed':'false'},'Chart beside'); bc.onclick=toggleMini; vt.insertBefore(bc,vt.querySelector('#pin')); placeChart(); var b=el('button',{type:'button',id:'vmore','aria-expanded':'false'},'View…'); b.onclick=function(){ var on=vt.classList.toggle('more'); b.setAttribute('aria-expanded',String(on)); }; vt.appendChild(b); })();
-  (function(){ var w=$('#warns'); if(w) w.addEventListener('click',function(){ if(document.body.classList.contains('mob')) w.classList.toggle('open'); }); })();
+  (function(){ var w=$('#warns'); if(!w) return; function tg(){ if(!document.body.classList.contains('mob')) return; var o=w.classList.toggle('open'); w.setAttribute('aria-expanded',String(o)); } function cl(){ if(w.classList.contains('open')){ w.classList.remove('open'); w.setAttribute('aria-expanded','false'); } } document.addEventListener('pointerdown',function(e){ if(!w.contains(e.target)) cl(); },true); document.addEventListener('keydown',function(e){ if(e.key==='Escape') cl(); }); window.addEventListener('scroll',cl,{passive:true}); try{ new MutationObserver(cl).observe(document.body,{attributes:true,attributeFilter:['data-mtab','data-mode']}); }catch(e){} /* 欄の外を押す・Esc・スクロール・タブ切替で閉じる */ function a11y(){ if(document.body.classList.contains('mob')&&w.querySelector('li:not(.none)')){ /* 注意があるときだけボタンとして扱う */ w.setAttribute('tabindex','0'); w.setAttribute('role','button'); w.setAttribute('aria-expanded',String(w.classList.contains('open'))); w.setAttribute('aria-label',[].map.call(w.querySelectorAll('li:not(.none)'),function(li){ return li.textContent; }).join('。')); /* 名前は注意の本文すべて（2件目以降も読み上げる） */ } else { if(document.activeElement===w){ var nx=[].filter.call(document.querySelectorAll('button,input,select,a[href],[tabindex="0"]'),function(x){ return x!==w&&(w.compareDocumentPosition(x)&4)&&x.offsetParent!==null&&!x.disabled; })[0]; if(nx) nx.focus({preventScroll:true}); } /* フォーカス中に消えるときは次の部品へ */ w.removeAttribute('tabindex'); w.removeAttribute('role'); w.removeAttribute('aria-expanded'); w.removeAttribute('aria-label'); } } a11y(); warnsA11y=a11y; window.addEventListener('resize',a11y); w.addEventListener('click',tg); w.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tg(); } }); })(); /* スマホ：注意の欄はキーボード・読み上げでも開ける */
   (function(){ var n=document.querySelector('#v-sim>.notice'), h=document.querySelector('#v-sim>.chapter-header'); if(n&&h){ n.classList.add('inhero'); h.appendChild(n); } })();
-  $('#share').onclick=function(){ syncHash(); var u=location.href; function done(){ toast('Link with current settings copied'); } try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done,function(){ window.prompt('Copy this link',u); }); else window.prompt('Copy this link',u); }catch(e){ window.prompt('Copy this link',u); } };
+  $('#share').onclick=function(){ syncHash0(); var u=location.href; function done(){ toast('Link with current settings copied'); } try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done,function(){ window.prompt('Copy this link',u); }); else window.prompt('Copy this link',u); }catch(e){ window.prompt('Copy this link',u); } };
   $('#save').onclick=function(){ var c=$('#stage canvas'); if(!c) return; var a=el('a',{href:c.toDataURL('image/png'),download:'mrisim_'+st.seq+'.png'}); document.body.appendChild(a); a.click(); a.remove(); };
   $('#menu').onclick=function(){ var v=$('#sidebar').classList.toggle('open'); $('#shade').classList.toggle('visible',v); $('#menu').setAttribute('aria-expanded',String(v)); };
   $('#shade').onclick=closeMenu;
-  var rz=null; window.addEventListener('resize',function(){ clearTimeout(rz); rz=setTimeout(function(){ if(res&&view==='sim') show(res); },150); });
+  (function(){ var b=$('#sbtog'); if(!b) return; function set(v,save){ document.body.classList.toggle('sbhide',v); b.setAttribute('aria-pressed',String(v)); b.textContent=v?'Show menu':'Hide menu'; if(save){ try{ localStorage.setItem('mrisimSbHide',v?'1':''); }catch(e){} fitGrid(); if(res&&view==='sim') show(res); toWorkspaceNow(); } }
+    var v0=window.innerWidth<2000&&window.innerWidth>760; /* PC では最初はメニューを隠して作業画面を広く（☰ や「メニューを出す」でいつでも出せる） */ try{ var sv=localStorage.getItem('mrisimSbHide'); if(sv!==null) v0=!!sv; }catch(e){} /* ノートPCでは最初からメニューを隠して画像を大きく */ set(v0,false); b.onclick=function(){ set(!document.body.classList.contains('sbhide'),true); }; })();
+  var rz=null, rzW=window.innerWidth, rzH=window.innerHeight; window.addEventListener('resize',function(){ clearTimeout(rz); rz=setTimeout(function(){ var w=window.innerWidth, h=window.innerHeight, mob=document.body.classList.contains('mob'); if(w===rzW&&(mob||Math.abs(h-rzH)<2)) return; /* スマホのアドレスバーの出入り（高さだけの変化）では描き直さない */ rzW=w; rzH=h; fitGrid(); if(res&&view==='sim') show(res); },150); });
   var h=(location.hash||'').replace('#',''); var hp=h.split('&'), cpar=null; hp.slice(1).forEach(function(x){ if(x.indexOf('c=')===0) cpar=x.slice(2); }); h=hp[0];
   if(cpar){ var ok=false; try{ ok=applyShared(JSON.parse(b64d(cpar))); }catch(e){ ok=false; } if(ok) return; }
+  if(!h&&!cpar) setTimeout(welcome,400);
   if(h==='mission'&&MS.MISSIONS) startMission((firstUnsolved()||MS.MISSIONS[0]).id); else if(h==='learn') startLearn(MS.LEARN[0].seq); else if(h==='names'||h==='tissue'||h==='about'){ newState('head','fse_t2'); setView(h); } else newState('head','fse_t2'); }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+/* はじめて開いた人へ：どこから始めるかを選ぶ（1回だけ） */
+function welcome(){ try{ if(localStorage.getItem('mrisimWelcomed')) return; }catch(e){ return; } if(document.querySelector('.wlc')) return;
+  var bg=el('div',{class:'wlc',role:'dialog','aria-modal':'true','aria-labelledby':'wlch'}), bx=el('div',{class:'wlcbox'}); bg.appendChild(bx);
+  bx.appendChild(el('h2',{id:'wlch'},'Where would you like to start?'));
+  function done(m){ try{ localStorage.setItem('mrisimWelcomed','1'); }catch(e){} bg.remove(); if(m) goMode(m); var f1=document.querySelector('#v-sim button:not([hidden]), #v-sim select'); if(f1) f1.focus({preventScroll:true}); }
+  [['learn','Learn the basics','15 common sequences, showing only the parameters that set the contrast'],['mission','Try the tasks','28 tasks in four levels, from student to expert, graded automatically'],['expert','Explore freely (Expert)','60 sequences and nearly every parameter']].forEach(function(x,i){
+    var b=el('button',{type:'button',class:'wlcopt'+(i===0?' first':'')}); b.appendChild(el('b',{},x[1])); b.appendChild(el('span',{},x[2])); b.onclick=function(){ done(x[0]==='expert'?null:x[0]); }; bx.appendChild(b); });
+  bx.appendChild(el('p',{class:'wlcnote'},'You can switch at any time from the left menu (on phones, “Contents”).'));
+  bg.addEventListener('click',function(e){ if(e.target===bg) done(null); }); document.addEventListener('keydown',function k(e){ if(e.key==='Escape'&&bg.parentNode){ done(null); document.removeEventListener('keydown',k); } });
+  var bgEls=[].filter.call(document.body.children,function(n){ return n!==bg&&n.tagName!=='SCRIPT'; }); bgEls.forEach(function(n){ n.inert=true; }); var _rm=bg.remove.bind(bg); bg.remove=function(){ bgEls.forEach(function(n){ n.inert=false; }); _rm(); }; /* 案内の外へ Tab で抜けないように */
+  document.body.appendChild(bg); var f0=bx.querySelector('button'); if(f0) f0.focus({preventScroll:true}); }
+/* 「?」：押すと説明の吹き出し（スマホでは title が出ず、label の中なので数値欄に入ってしまうため） */
+document.addEventListener('click',function(e){ var d=e.target.closest&&e.target.closest('#sqdesc,.notice.inhero'); if(d&&window.innerWidth>=1200) d.classList.toggle('open'); });
+(function(){ function up(){ document.body.classList.remove('dragging'); } document.addEventListener('pointerdown',function(e){ if(e.target.closest&&e.target.closest('.pro-params,#stage')) document.body.classList.add('dragging'); },true); window.addEventListener('pointerup',up,true); window.addEventListener('pointercancel',up,true); })(); /* スライダーを動かしている間は薄くしない */
+(function(){ var tip=null; function hide(){ if(tip){ tip.remove(); tip=null; } }
+  document.addEventListener('click',function(e){ var q=e.target.closest&&e.target.closest('.q'); if(!q){ if(tip&&!e.target.closest('.qtip')) hide(); return; }
+    e.preventDefault(); e.stopPropagation(); var t=q.getAttribute('title')||q.dataset.tip||''; if(!t) return; if(q.getAttribute('title')){ q.dataset.tip=t; q.removeAttribute('title'); }
+    var same=tip&&tip._q===q; hide(); if(same) return;
+    tip=el('div',{class:'qtip',role:'tooltip'},t); tip._q=q; document.body.appendChild(tip); var r=q.getBoundingClientRect(), w=Math.min(320,window.innerWidth-16); tip.style.maxWidth=w+'px';
+    var tw=tip.offsetWidth, th=tip.offsetHeight, x=Math.max(8,Math.min(window.innerWidth-tw-8,r.left+r.width/2-tw/2)), y=r.top-th-6; if(y<8) y=r.bottom+6; /* 上に出して、下のスライダーを隠さない */ tip.style.left=x+'px'; tip.style.top=y+'px'; },true);
+  window.addEventListener('scroll',hide,true); document.addEventListener('keydown',function(e){ if(e.key==='Escape') hide(); }); })();
 
 /* ---------- スマートフォン用の画面（幅 760px 以下） ----------
    画像と見積もりを上に固定し、下のタブで「部位／パラメータ／グラフ／詳細」を切り替える */
@@ -9634,7 +10192,7 @@ function buildMtabs(){ var nav=el('nav',{id:'mtabs','aria-label':'Switch view'})
   [['setup','Anatomy'],['params','Parameters'],['chart','Chart'],['info','Details']].forEach(function(t){ var b=el('button',{type:'button','data-t':t[0]},t[1]); b.onclick=function(){ setMtab(t[0]); }; nav.appendChild(b); });
   document.body.appendChild(nav); }
 function setMtab(t,quiet){ mtab=t; document.body.setAttribute('data-mtab',t); document.querySelectorAll('#mtabs button').forEach(function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-t')===t)); });
-  if(!quiet) window.scrollTo(0,0);
+  if(!quiet) window.scrollTo({top:0,behavior:'instant'});
   if(t==='chart' && res){ try{ drawChart(); }catch(e){} } }
 if(MQW){ var pmb=function(){ placeMissionBar(); }; if(MQW.addEventListener) MQW.addEventListener('change',pmb); else if(MQW.addListener) MQW.addListener(pmb); }
 if(MQ){ if(MQ.addEventListener) MQ.addEventListener('change',mobSetup); else if(MQ.addListener) MQ.addListener(mobSetup); }
@@ -9664,7 +10222,7 @@ function cmpView(stg,P){ if(cmpMode==='side'&&document.body.classList.contains('
   var a=P.c.getContext('2d').getImageData(0,0,P.c.width,P.c.height), b=c2.getContext('2d').getImageData(0,0,c2.width,c2.height), d=new ImageData(a.width,a.height), sum=0;
   for(var i=0;i<a.data.length;i+=4){ var x=(a.data[i]+a.data[i+1]+a.data[i+2])/3-(b.data[i]+b.data[i+1]+b.data[i+2])/3; sum+=Math.abs(x); var v=Math.min(255,Math.abs(x)*4); if(x>=0){ d.data[i]=v; d.data[i+1]=v*0.55; d.data[i+2]=0; } else { d.data[i]=0; d.data[i+1]=v*0.6; d.data[i+2]=v; } d.data[i+3]=255; }
   var c3=el('canvas'); c3.width=a.width; c3.height=a.height; c3.getContext('2d').putImageData(d,0,0); var s3=cssSize(); c3.style.width=s3[0]+'px'; c3.style.height=s3[1]+'px'; c3.setAttribute('role','img'); c3.setAttribute('aria-label','Difference image: orange where the current image is brighter, blue where it is darker');
-  var w3=el('div',{class:'cv'}); w3.appendChild(c3); w3.appendChild(el('div',{class:'lab',html:'Difference (current − pinned) ×4<br>Orange: brighter now  Blue: darker now'})); w3.appendChild(el('div',{class:'lab2',html:'Mean difference '+(sum/(a.data.length/4)/2.55).toFixed(1)+' %'})); stg.appendChild(w3); }
+  var mobD=document.body.classList.contains('mob'); if(mobD){ c3.style.width=sz[0]+'px'; c3.style.height=sz[1]+'px'; P.wrap.style.display='none'; /* スマホは画像の場所に差分を出す（上の固定欄を伸ばさない） */ } var w3=el('div',{class:'cv'}); w3.appendChild(c3); w3.appendChild(el('div',{class:'lab',html:'Difference (current − pinned) ×4<br>Orange: brighter now  Blue: darker now'})); w3.appendChild(el('div',{class:'lab2',html:'Mean difference '+(sum/(a.data.length/4)/2.55).toFixed(1)+' %'})); stg.appendChild(w3); }
 function cmpTable(){ var box=$('#cmptab'); if(!box) return; if(!pinned||!res||!res.info){ box.hidden=true; box.innerHTML=''; return; } box.hidden=false; box.innerHTML='';
   var t=el('table',{class:'opttab cmpt'}); var cap=el('caption',{},'Pinned settings vs current'); t.appendChild(cap); var hd=el('tr'); ['','Pinned','Now'].forEach(function(x){ hd.appendChild(el('th',{scope:'col'},x)); }); t.appendChild(hd);
   function row(n,x,y){ var tr=el('tr'); tr.appendChild(el('th',{scope:'row'},n)); tr.appendChild(el('td',{},x)); tr.appendChild(el('td',{class:x!==y?'chg':''},y)); t.appendChild(tr); }
@@ -9687,6 +10245,7 @@ function toggleMini(){ miniOn=!miniOn; try{ localStorage.setItem('mrisimMini',mi
 var oworker=null, optJob=0, optUndo=null, optBusy=false;
 function optWorker(){ if(oworker||!wsrc) return oworker; try{ oworker=new Worker(URL.createObjectURL(new Blob([wsrc],{type:'text/javascript'}))); oworker.onmessage=function(e){ if(e.data.id!==optJob) return; optBusy=false; optButtons(); if(e.data.err){ console.error(e.data.err); optShow({ok:false,msg:'An error occurred during calculation'}); return; } optShow(e.data.r); }; }catch(e){ oworker=null; } return oworker; }
 function optPanel(){ var box=$('#optbox'); if(!box) return; box.hidden=!(mode==='expert'&&MS.OPT_GOALS&&st&&MS.SEQ[st.seq].k!=='mrs'); if(box.hidden) return;
+  if(!box.dataset.init){ box.dataset.init='1'; var c0=true; try{ c0=localStorage.getItem('mrisimOptOpen')!=='1'; }catch(e){} box.classList.toggle('closed',c0); var oh=box.querySelector('.opth'); if(oh){ oh.setAttribute('role','button'); oh.setAttribute('tabindex','0'); oh.setAttribute('aria-expanded',String(!c0)); var tg=function(){ var c=box.classList.toggle('closed'); oh.setAttribute('aria-expanded',String(!c)); try{ localStorage.setItem('mrisimOptOpen',c?'':'1'); }catch(e){} }; oh.onclick=tg; oh.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tg(); } }; } }
   var row=$('#optbtns'); if(row.childNodes.length) return; MS.OPT_GOALS.forEach(function(g){ var b=el('button',{type:'button','data-goal':g.id,title:g.d},g.n); b.onclick=function(){ runOpt(g.id); }; row.appendChild(b); }); }
 function optButtons(){ document.querySelectorAll('#optbtns button').forEach(function(b){ b.disabled=optBusy; }); }
 function runOpt(gid){ if(optBusy) return; var g=MS.OPT_MAP[gid], sq=MS.SEQ[st.seq]; var snap=JSON.parse(JSON.stringify(st));
@@ -9720,7 +10279,8 @@ function encodeState(){ if(!st) return ''; var d=MS.defaultState(st.phantom,st.s
   Object.keys(st).forEach(function(k){ if(k==='phantom'||k==='seq'||k==='p'||typeof st[k]==='function') return; if(JSON.stringify(st[k])!==JSON.stringify(d[k])) o[k]=st[k]; });
   var obj={v:1,m:mode,ph:st.phantom,sq:st.seq}; if(Object.keys(pd).length) obj.p=pd; if(Object.keys(o).length) obj.o=o; if(mode==='mission'&&mission) obj.mi=mission.id;
   if(chart&&chart.xk) obj.c={x:chart.xk,m:chart.metric,a:chart.A,b:chart.B,md:chart.mode}; if(cur) obj.i=cur; return b64e(JSON.stringify(obj)); }
-function syncHash(){ if(view!=='sim'||!st) return; setHash((mode==='learn'?'learn':mode==='mission'?'mission':'expert')+'&c='+encodeState()); }
+var shT=null; function syncHash(){ clearTimeout(shT); shT=setTimeout(syncHash0,400); }
+function syncHash0(){ if(view!=='sim'||!st) return; setHash((mode==='learn'?'learn':mode==='mission'?'mission':'expert')+'&c='+encodeState()); }
 function applyShared(obj){ if(!obj||!MS.SEQ[obj.sq]||!MS.PHANTOMS[obj.ph]) return false;
   if(obj.m==='mission'&&obj.mi&&MS.MISSION_MAP&&MS.MISSION_MAP[obj.mi]) startMission(obj.mi);
   else if(obj.m==='learn'&&MS.LEARN_MAP[obj.sq]) startLearn(obj.sq);
@@ -9730,7 +10290,7 @@ function applyShared(obj){ if(!obj||!MS.SEQ[obj.sq]||!MS.PHANTOMS[obj.ph]) retur
   if(obj.c){ chart.xk=obj.c.x; chart.metric=obj.c.m; chart.A=obj.c.a; chart.B=obj.c.b; if(obj.c.md) chart.mode=obj.c.md; }
   if(typeof obj.i==='number') cur=obj.i; refInfo();
   buildPhantomSel(); buildSys(); buildLesions(); buildSeqList(); buildParams(); seqCard(); learnCard(); schedule(); if(mrec) mrec.changes=-1; return true; }
-var toastT=null; function toast(t){ var d=$('#toast'); if(!d){ d=el('div',{id:'toast',role:'status','aria-live':'polite'}); document.body.appendChild(d); } d.textContent=t; d.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){ d.classList.remove('on'); },2200); }
+var warnsA11y=null; var toastT=null; function toast(t){ var d=$('#toast'); if(!d){ d=el('div',{id:'toast',role:'status','aria-live':'polite'}); document.body.appendChild(d); } d.textContent=t; d.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){ d.classList.remove('on'); },2200); }
 
 /* ---------- 課題モード（自動判定・ヒント・記録） ---------- */
 var mission=null, mrec=null, mhint=0, openLv={}, booted=false;
@@ -9743,10 +10303,10 @@ function endAttempt(){ if(mrec&&!mrec.saved){ mrec.saved=true; var a=loadRecs();
 function startMission(id){ var M=MS.MISSION_MAP[id]; if(!M) return; endAttempt(); mission=M; mode='mission';
   st=MS.defaultState(M.ph,M.seq,null); st.B0=M.B0||B0pref; st.les={}; if(M.les) Object.keys(M.les).forEach(function(k){ st.les[k]=M.les[k]; }); if(M.popt) Object.keys(M.popt).forEach(function(k){ st.popt[k]=M.popt[k]; });
   if(M.init){ if(M.init.p) Object.keys(M.init.p).forEach(function(k){ st.p[k]=M.init.p[k]; }); if(M.init.st) Object.keys(M.init.st).forEach(function(k){ st[k]=M.init.st[k]; }); }
-  if(booted&&!document.body.classList.contains('mob')) setTimeout(function(){ var b=$('#mbar'); if(b&&!b.hidden){ var r=b.getBoundingClientRect(); if(r.top<0||r.top>window.innerHeight*0.6) b.scrollIntoView({behavior:'smooth',block:'start'}); } },80);
+  if(booted&&!document.body.classList.contains('mob')&&!document.body.classList.contains('wsfull')) setTimeout(function(){ var b=$('#mbar'); if(b&&!b.hidden){ var r=b.getBoundingClientRect(); if(r.top<0||r.top>window.innerHeight*0.6) b.scrollIntoView({behavior:'smooth',block:'start'}); } },80);
   mrec={id:M.id,start:Date.now(),hints:0,changes:-1,solved:false,quiz:0}; mhint=0; quizOK=false; quizTry=0; if(document.body.classList.contains('mob')&&typeof setMtab==='function') setMtab('params',true);
   chart.follow=true; chart.hide={}; lastChanged=null; prevRes=null; manualW=null; cur=0; refInfo(); defaultAB();
-  buildPhantomSel(); buildSys(); buildLesions(); buildSeqList(); buildParams(); seqCard(); learnCard(); schedule(); }
+  buildPhantomSel(); buildSys(); buildLesions(); buildSeqList(); buildParams(); seqCard(); learnCard(); schedule(); focusMissionGroups(); (function(){ var u=document.createElement('ul'); critsOf(mission).forEach(function(c){ var li=document.createElement('li'); li.className='ng'; li.textContent='✗'+c.label; u.appendChild(li); }); mstat(0,critsOf(mission).length,false,u); })(); /* 判定欄の場所を先に取る */ toWorkspaceNow(); }
 function missionCard(box){ var M=mission; $('#protop').classList.remove('one'); box.hidden=false; box.innerHTML=''; var c1=el('div',{class:'mcol1'}), c2=el('div',{class:'mcol2'}), c3=el('div',{class:'mcol3'}); box.appendChild(c1); box.appendChild(c2); box.appendChild(c3); var root=box; box=c1;
   var lvb=el('div',{class:'mlvsel',role:'group','aria-label':'Task level'}); (MS.MISSION_LEVELS||[]).forEach(function(lv){ var pr=lvProgress(lv); if(!pr.n) return; var b=el('button',{type:'button',class:lv===M.lv?'on':'','aria-pressed':String(lv===M.lv)}); b.appendChild(document.createTextNode(LVN[lv]||lv)); b.appendChild(el('small',{},pr.done+'/'+pr.n)); b.onclick=function(){ if(lv!==M.lv) startMission(lvProgress(lv).next.id); }; lvb.appendChild(b); }); box.appendChild(lvb);
   var ms_=MS.MISSIONS.filter(function(x){ return x.lv===M.lv; }), qi=ms_.indexOf(M)+1;
@@ -9779,12 +10339,12 @@ function missionEval(){ if(mode!=='mission'||!mission||!res||!res.outs||!res.out
   lastE=E;
   var all=true, ul=$('#mcrit'); if(!ul) return; ul.innerHTML='';
   critsOf(M).forEach(function(c){ var r; try{ r=c.f(E)||{}; }catch(e){ r={ok:false,v:'—'}; } if(!r.ok) all=false; var li=el('li',{class:r.ok?'ok':'ng'}); li.appendChild(el('span',{class:'mk','aria-hidden':'true'},r.ok?'✓':'✗')); li.appendChild(document.createTextNode(c.label+(r.v!==''&&r.v!=null?' (now '+r.v+')':''))); li.setAttribute('aria-label',(r.ok?'Met: ':'Not met: ')+c.label); ul.appendChild(li); });
-  mstat(critsOf(M).length-ul.querySelectorAll('li.ng').length,critsOf(M).length,all);
+  mstat(critsOf(M).length-ul.querySelectorAll('li.ng').length,critsOf(M).length,all,ul);
   var rb=$('#mresult'); if(!rb) return;
   if(all){ var first=!!(mrec&&!mrec.solved); if(mrec&&!mrec.solved){ mrec.solved=true; mrec.tSolve=Date.now(); endAttempt(); buildSeqList(); toast('Task solved!'); }
     var t=mrec?Math.round((mrec.tSolve-mrec.start)/1000):0; rb.innerHTML=''; var d=el('div',{class:'mdone'}); d.appendChild(el('b',{},'Solved!')); d.appendChild(el('span',{},'  Time '+Math.floor(t/60)+':'+('0'+t%60).slice(-2)+' · hints '+(mrec?mrec.hints:0)+' · changes '+(mrec?Math.max(0,mrec.changes):0)+''));
     d.appendChild(el('p',{},M.expl)); var sv2=solvedSet(), same=MS.MISSIONS.filter(function(x){ return x.lv===M.lv; }), nx=same.slice(same.indexOf(M)+1).concat(same.slice(0,same.indexOf(M))).filter(function(x){ return !sv2[x.id]; })[0];
-    if(nx){ var bn=el('button',{type:'button'},'Next task: '+nx.title); bn.onclick=function(){ startMission(nx.id); }; d.appendChild(bn); }
+    if(nx){ var bn=el('button',{type:'button'},'Next task: '+nx.title); bn.onclick=function(){ startMission(nx.id); }; d.appendChild(bn); } var ms=$('#mstat .msact'); if(ms&&nx){ var bx=el('button',{type:'button',class:'msnext'},document.body.classList.contains('mob')?'Next →':'Next task →'); bx.onclick=function(){ startMission(nx.id); }; ms.appendChild(bx); }
     else { var L=MS.MISSION_LEVELS, nl=L[L.indexOf(M.lv)+1]; d.appendChild(el('p',{class:'mlvdone'},(LVN[M.lv]||M.lv)+': all tasks solved!')); if(nl){ var bl=el('button',{type:'button'},(LVN[nl]||nl)+': go on'); bl.onclick=function(){ startMission(lvProgress(nl).next.id); }; d.appendChild(bl); } } rb.appendChild(d); if(first) setTimeout(function(){ barReveal(d); },30); }
   else rb.innerHTML=''; }
 /* 課題を終えて、いまの条件のままエキスパート用へ */
@@ -9792,8 +10352,16 @@ function quitMission(silent){ if(mode!=='mission') return; endAttempt(); mode='e
   var c=$('#learncard'); if(c){ c.hidden=true; c.innerHTML=''; } placeMissionBar(); $('#protop').classList.add('one');
   if(!silent){ seqCard(); learnCard(); buildSeqList(); buildParams(); schedule(); toast('Task ended'); } setHash('expert'); }
 
-function mstat(ok,n,all){ var b=$('#mstat'); if(!b){ var host=$('#metrics'); if(!host) return; b=el('button',{type:'button',id:'mstat',class:'mstat'}); b.onclick=function(){ if(document.body.classList.contains('mob')) setMtab('params'); var c=$('#learncard'); if(c) c.scrollIntoView({behavior:'smooth',block:'start'}); }; host.parentNode.insertBefore(b,host); }
-  b.hidden=false; b.className='mstat'+(all?' done':''); b.textContent=(all?'✓ Task solved: ':'Task ')+ok+'/'+n+' met'; b.title='See the task criteria'; }
+function mstat(ok,n,all,ul){ var b=$('#mstat'); if(!b){ var host=$('#metrics'); if(!host) return; b=el('div',{id:'mstat',class:'mstat'}); host.parentNode.insertBefore(b,host); }
+  var open=b.classList.contains('open'); b.hidden=false; b.className='mstat'+(all?' done':'')+(open?' open':''); b.innerHTML='';
+  /* 1行目：達成状況（押すと一覧を開く／閉じる）と、次の課題へ。2行目以降：条件（1件1行）・ヒント・解説。高さは固定（PC）／開いたときは重ねて表示（スマホ） */
+  var head=el('div',{class:'mshead'}); var hd=el('button',{type:'button',class:'mshd','aria-expanded':String(open),title:'Show or hide the conditions'},(all?'✓ '+ok+'/'+n+' cleared':'Task '+ok+'/'+n+' met')); hd.appendChild(el('span',{class:'mscaret','aria-hidden':'true'},open?' ▴':' ▾')); hd.onclick=function(){ var o=b.classList.toggle('open'); hd.setAttribute('aria-expanded',String(o)); var c=hd.querySelector('.mscaret'); if(c) c.textContent=o?' ▴':' ▾'; }; head.appendChild(hd); head.appendChild(el('span',{class:'msact'})); b.appendChild(head);
+  var dp=el('div',{class:'msdrop'}); b.appendChild(dp);
+  if(ul){ var l=el('ul',{class:'msl'}); [].forEach.call(ul.children,function(li){ l.appendChild(el('li',{class:li.className,title:li.textContent},li.textContent)); }); dp.appendChild(l); }
+  var M=mission; if(M&&!all&&$('#mhintbtn')){ var H=mHints(M); if(mhint>0){ for(var hi=0;hi<mhint;hi++) dp.appendChild(el('p',{class:'mslast'+(hi<mhint-1?' msold':''),title:H[hi]},'Hint '+(hi+1)+': '+H[hi])); } /* 閉じているときは最新のヒント1行、開くと全部の全文 */ if(mhint<H.length){ var hb=el('button',{type:'button',class:'mshint'},'Hint ('+mhint+'/'+H.length+')'); hb.onclick=function(){ var x=$('#mhintbtn'); if(x) x.click(); b.classList.add('open'); missionEval(); }; /* ヒントを出したら全文を開いて見せる */ (document.body.classList.contains('mob')?dp:head.querySelector('.msact')).appendChild(hb); } }
+  if(M&&all&&M.expl){ dp.appendChild(el('p',{class:'mslast msshort',title:M.expl},String(M.expl).split('。')[0]+'。')); dp.appendChild(el('p',{class:'mslast msfull'},String(M.expl))); }
+  requestAnimationFrame(function(){ if(b.classList.contains('open')||document.body.classList.contains('mob')) return; var lim=dp.getBoundingClientRect().bottom+1, n=0; [].forEach.call(dp.querySelectorAll('.msl li, p.mslast'),function(x){ if(x.offsetParent!==null&&x.getBoundingClientRect().bottom>lim) n++; }); if(n){ var mo=el('button',{type:'button',class:'msmore',title:'Show all'},'＋'+n+' ▾'); mo.onclick=function(){ hd.click(); }; var ac=head.querySelector('.msact'); ac.insertBefore(mo,ac.firstChild); } }); /* 欄に入りきらない条件・ヒントの数を見出しに（押すと全部を重ねて表示） */ }
+(function(){ function cl(){ var b=$('#mstat'); if(b&&b.classList.contains('open')){ b.classList.remove('open'); var h=b.querySelector('.mshd'); if(h){ h.setAttribute('aria-expanded','false'); var c=h.querySelector('.mscaret'); if(c) c.textContent=' ▾'; } } } document.addEventListener('pointerdown',function(e){ var b=$('#mstat'); if(b&&!b.contains(e.target)) cl(); },true); document.addEventListener('keydown',function(e){ if(e.key==='Escape') cl(); }); })(); /* 課題の欄：外を押す・Esc で閉じる */
 function mstatHide(){ var b=$('#mstat'); if(b) b.hidden=true; }
 
 /* 体の外（空気）の平均信号：ゴーストや雑音が多いほど上がる */
@@ -9813,6 +10381,10 @@ window.addEventListener('pagehide',function(){ endAttempt(); });
 
 /* ---------- パラメータ群の開閉 ---------- */
 function saveClosed(){ try{ localStorage.setItem('mrisimClosedGroups',JSON.stringify(closedG)); }catch(e){} }
+/* 課題：動かすパラメータを含まない見出しは閉じておく（初心者が迷わないように。開けばすべて使える） */
+function focusMissionGroups(){ if(mode!=='mission'||!mission||!mission.keys||!(mission.lv==='Student'||mission.lv==='Basic')) return; var secs=[].slice.call(document.querySelectorAll('#params .pgrp')); if(!secs.length) return;
+  var ks=mission.keys, found=ks.filter(function(k){ return document.querySelector('#params [data-k="'+k+'"]'); }); if(found.length!==ks.length) return;
+  secs.forEach(function(sec){ var has=ks.some(function(k){ return sec.querySelector('[data-k="'+k+'"]'); }); sec.classList.toggle('closed',!has); var h=sec.querySelector('button.grp'); if(h) h.setAttribute('aria-expanded',String(has)); }); }
 function setClosed(sec,c){ var t=sec.getAttribute('data-t'); sec.classList.toggle('closed',c); var h=sec.querySelector('button.grp'); if(h) h.setAttribute('aria-expanded',String(!c)); if(c) closedG[t]=1; else delete closedG[t]; }
 function grpCounts(){ document.querySelectorAll('#params .pgrp').forEach(function(sec){ var n=sec.querySelector('.sim-controls').children.length; var c=sec.querySelector('.gcnt'); if(c) c.textContent=n?' ('+n+')':''; }); }
 function grpBadges(){ if(!st) return; var key=st.phantom+'|'+st.seq; if(defPcache.key!==key){ try{ defPcache={key:key,p:MS.defaultState(st.phantom,st.seq,null).p}; }catch(e){ defPcache={key:key,p:{}}; } }
@@ -9821,9 +10393,10 @@ function initGroupTools(){ var a=$('#gopen'), b=$('#gclose'); if(a) a.onclick=fu
 
 /* ---------- k空間の充填（模式図・エキスパート用） ---------- */
 var kfOpen=true;
+function kfillSafe(){ var b=$('#kfill'), f=b&&b.contains(document.activeElement); kfill(); if(b){ b.style.minHeight=''; if(f){ var sm=b.querySelector('summary'); if(sm) sm.focus({preventScroll:true}); } } }
 function kfill(){ var box=$('#kfill'); if(!box) return; var sq=MS.SEQ[st.seq];
   if(mode==='learn'||!res||!res.info||sq.k==='mrs'){ box.hidden=true; return; }
-  box.hidden=false; box.innerHTML='';
+  box.hidden=false; box.style.minHeight=box.offsetHeight+'px'; box.innerHTML='';
   var i=res.info, p=i.p||st.p, k=sq.timeAs||sq.k, d3=sq.dim==='3D';
   var R=i.R||1, Rz=i.Rz||1, CS=i.CS||1, pf=p.pf||1, pfz=p.pfz||1, ny=Math.max(8,Math.round(p.ny||128)), nz=Math.max(1,Math.round(p.npart||1));
   var epi=/^(dwi|dti|bold|dsc)$/.test(k)||!!sq.epi, fse=/^(fse|ir|dixon_tse|map_t2)$/.test(k), ss=/^(ssfse|mrcp2d)$/.test(k);
@@ -9905,7 +10478,7 @@ window.__mrisimTest=function(f){ return f({newState:newState,buildParams:buildPa
 
 (function sbResize(){ var MIN=200,MAX=560,DEF=300,root=document.documentElement,g=document.getElementById('sbgrip'); if(!g) return;
   function setW(w,save){ w=Math.max(MIN,Math.min(MAX,Math.min(w,window.innerWidth-420)||MIN)); root.style.setProperty('--sbw',Math.round(w)+'px'); g.setAttribute('aria-valuenow',String(Math.round(w))); if(save){ try{ localStorage.setItem('mrisimSbw',String(Math.round(w))); }catch(e){} } }
-  var w0=DEF; try{ var v=parseInt(localStorage.getItem('mrisimSbw'),10); if(v) w0=v; }catch(e){} setW(w0,false);
+  var w0=window.innerWidth<1500?236:DEF; try{ var v=parseInt(localStorage.getItem('mrisimSbw'),10); if(v) w0=v; }catch(e){} setW(w0,false);
   g.setAttribute('aria-valuemin',String(MIN)); g.setAttribute('aria-valuemax',String(MAX));
   var drag=false;
   g.addEventListener('pointerdown',function(e){ drag=true; g.setPointerCapture(e.pointerId); document.body.classList.add('sbdrag'); e.preventDefault(); });

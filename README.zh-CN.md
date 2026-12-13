@@ -18,6 +18,8 @@
   　｜　
   <a href="README.md">日本語</a> · <a href="README.en.md">English</a>
 </p>
+<p align="center"><a href="https://doi.org/10.5281/zenodo.25141695"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25141695.svg" alt="DOI 10.5281/zenodo.25141695"></a></p>
+
 
 <p align="center">
   <img src="docs/images/zh/screen-expert.png" width="900" alt="专家模式界面：左侧为扫描参数与“按目标优化”按钮，中间为虚拟体模图像与估算值，右侧为对比度曲线">
@@ -158,7 +160,7 @@ node tests/all.js                              # 全部体模 × 全部序列 ×
 
 在论文或报告中使用时，请按以下方式引用：
 
-> Ito, R. (2026). *MRI Parameter Simulator Pro (whole-body edition)* (Version 1.2.1) [Computer software]. https://github.com/ringnir/MRI-SIMULATOR-html
+> Ito, R. (2026). *MRI Parameter Simulator Pro (whole-body edition)* (Version 1.2.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25141695
 
 ```bibtex
 @software{Ito_MRI_Parameter_Simulator_Pro_2026,
@@ -166,12 +168,14 @@ node tests/all.js                              # 全部体模 × 全部序列 ×
   title   = {{MRI Parameter Simulator Pro (whole-body edition)}},
   year    = {2026},
   version = {1.2.1},
-  url     = {https://github.com/ringnir/MRI-SIMULATOR-html},
+  publisher = {Zenodo},
+  doi     = {10.5281/zenodo.25141695},
+  url     = {https://doi.org/10.5281/zenodo.25141695},
   license = {MIT}
 }
 ```
 
-相同信息也见 [CITATION.cff](https://github.com/ringnir/MRI-SIMULATOR-html/blob/main/CITATION.cff)，在 GitHub 仓库页面右侧点击“Cite this repository”也可获取 APA 与 BibTeX 格式。首次在 Zenodo 发布后将补充 DOI。
+相同信息也见 [CITATION.cff](https://github.com/ringnir/MRI-SIMULATOR-html/blob/main/CITATION.cff)，在 GitHub 仓库页面右侧点击“Cite this repository”也可获取 APA 与 BibTeX 格式。该 DOI（10.5281/zenodo.25141695）适用于所有版本，始终指向最新版；如需引用特定版本，请在 [Zenodo 页面](https://doi.org/10.5281/zenodo.25141695)右侧的“Versions”中使用该版本的 DOI。
 
 ## 许可
 

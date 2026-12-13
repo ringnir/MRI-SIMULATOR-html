@@ -18,6 +18,8 @@
   　｜　
   <a href="README.en.md">English</a> · <a href="README.zh-CN.md">中文</a>
 </p>
+<p align="center"><a href="https://doi.org/10.5281/zenodo.25141695"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25141695.svg" alt="DOI 10.5281/zenodo.25141695"></a></p>
+
 
 <p align="center">
   <img src="docs/images/screen-expert.png" width="900" alt="エキスパート用の画面：左に撮像パラメータと「目的を優先して最適化」のボタン、中央に仮想ファントムの画像と見積もり、右にコントラストのグラフ">
@@ -196,7 +198,7 @@ GitHub Actions（[`.github/workflows/ci.yml`](.github/workflows/ci.yml)）で、
 
 論文・発表で使ったときは、次のように引用してください。
 
-> Ito, R. (2026). *MRI Parameter Simulator Pro (whole-body edition)* (Version 1.2.1) [Computer software]. https://github.com/ringnir/MRI-SIMULATOR-html
+> Ito, R. (2026). *MRI Parameter Simulator Pro (whole-body edition)* (Version 1.2.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25141695
 
 ```bibtex
 @software{Ito_MRI_Parameter_Simulator_Pro_2026,
@@ -204,12 +206,14 @@ GitHub Actions（[`.github/workflows/ci.yml`](.github/workflows/ci.yml)）で、
   title   = {{MRI Parameter Simulator Pro (whole-body edition)}},
   year    = {2026},
   version = {1.2.1},
-  url     = {https://github.com/ringnir/MRI-SIMULATOR-html},
+  publisher = {Zenodo},
+  doi     = {10.5281/zenodo.25141695},
+  url     = {https://doi.org/10.5281/zenodo.25141695},
   license = {MIT}
 }
 ```
 
-同じ情報は [CITATION.cff](https://github.com/ringnir/MRI-SIMULATOR-html/blob/main/CITATION.cff) にもあり、GitHub の画面右側の「Cite this repository」からも APA・BibTeX 形式で取り出せます。DOI は最初の Zenodo のリリース後に追記します。
+同じ情報は [CITATION.cff](https://github.com/ringnir/MRI-SIMULATOR-html/blob/main/CITATION.cff) にもあり、GitHub の画面右側の「Cite this repository」からも APA・BibTeX 形式で取り出せます。DOI（10.5281/zenodo.25141695）は全版共通で、いつも最新版を指します。特定の版を示したいときは、[Zenodo のページ](https://doi.org/10.5281/zenodo.25141695)の右側の「Versions」から、その版の DOI を使ってください。
 
 ## ライセンス
 

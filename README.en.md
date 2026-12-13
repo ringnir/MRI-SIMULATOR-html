@@ -18,6 +18,8 @@
   　|　
   <a href="README.md">日本語</a> · <a href="README.zh-CN.md">中文</a>
 </p>
+<p align="center"><a href="https://doi.org/10.5281/zenodo.25141695"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25141695.svg" alt="DOI 10.5281/zenodo.25141695"></a></p>
+
 
 <p align="center">
   <img src="docs/images/en/screen-expert.png" width="900" alt="Expert mode: parameters and the Optimize-for-a-goal buttons on the left, virtual-phantom image and estimates in the middle, contrast chart on the right">
@@ -195,7 +197,7 @@ For bug reports, vendor-name corrections and proposals, see [CONTRIBUTING.md](CO
 
 If you use it in a paper or presentation, please cite it as:
 
-> Ito, R. (2026). *MRI Parameter Simulator Pro (whole-body edition)* (Version 1.2.1) [Computer software]. https://github.com/ringnir/MRI-SIMULATOR-html
+> Ito, R. (2026). *MRI Parameter Simulator Pro (whole-body edition)* (Version 1.2.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25141695
 
 ```bibtex
 @software{Ito_MRI_Parameter_Simulator_Pro_2026,
@@ -203,12 +205,14 @@ If you use it in a paper or presentation, please cite it as:
   title   = {{MRI Parameter Simulator Pro (whole-body edition)}},
   year    = {2026},
   version = {1.2.1},
-  url     = {https://github.com/ringnir/MRI-SIMULATOR-html},
+  publisher = {Zenodo},
+  doi     = {10.5281/zenodo.25141695},
+  url     = {https://doi.org/10.5281/zenodo.25141695},
   license = {MIT}
 }
 ```
 
-The same metadata are in [CITATION.cff](https://github.com/ringnir/MRI-SIMULATOR-html/blob/main/CITATION.cff); GitHub's "Cite this repository" button (right-hand side of the repository page) also gives APA and BibTeX. A DOI will be added after the first Zenodo release.
+The same metadata are in [CITATION.cff](https://github.com/ringnir/MRI-SIMULATOR-html/blob/main/CITATION.cff); GitHub's "Cite this repository" button (right-hand side of the repository page) also gives APA and BibTeX. The DOI (10.5281/zenodo.25141695) covers all versions and always resolves to the latest one; to cite a specific version, use that version's DOI from “Versions” on the [Zenodo page](https://doi.org/10.5281/zenodo.25141695).
 
 ## License
 

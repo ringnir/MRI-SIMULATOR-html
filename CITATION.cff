@@ -1,4 +1,4 @@
-# Add the author ORCID (authors[0].orcid) and the Zenodo concept DOI (identifiers) when available.
+# Add the Zenodo concept DOI (doi) when available.
 cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata in this file."
 type: software
@@ -6,6 +6,7 @@ title: "MRI Parameter Simulator Pro (whole-body edition)"
 authors:
   - family-names: Ito
     given-names: Rintaro
+    orcid: "https://orcid.org/0000-0002-7971-043X"
     affiliation: "Department of Innovative Biomedical Visualization, Nagoya University Graduate School of Medicine"
 version: "1.2.1"
 date-released: "2026-12-13"

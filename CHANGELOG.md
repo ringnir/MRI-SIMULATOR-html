@@ -8,7 +8,7 @@
 
 ### v1.2.1（2026-12-13）
 
-- Zenodo と連携し、このリリースから GitHub のリリースごとに Zenodo に保存して DOI を付与するように（引用用の DOI は README と CITATION.cff に追記予定）。シミュレータの画面・計算・教材の内容は v1.2.0 と同じです。
+- Zenodo と連携し、このリリースから GitHub のリリースごとに Zenodo に保存して DOI を付与するように（引用用の DOI は README と CITATION.cff に追記予定）。引用情報に著者の ORCID を追加。シミュレータの画面・計算・教材の内容は v1.2.0 と同じです。
 
 ### v1.2.0（2026-12-08）
 
@@ -88,7 +88,7 @@
 
 ### v1.2.1 (2026-12-13)
 
-- Connected to Zenodo: from this release on, each GitHub release is archived on Zenodo with a DOI (the citation DOI will be added to the README and CITATION.cff). The simulator's interface, calculations and teaching content are the same as in v1.2.0.
+- Connected to Zenodo: from this release on, each GitHub release is archived on Zenodo with a DOI (the citation DOI will be added to the README and CITATION.cff). Added the author's ORCID to the citation metadata. The simulator's interface, calculations and teaching content are the same as in v1.2.0.
 
 ### v1.2.0 (2026-12-08)
 

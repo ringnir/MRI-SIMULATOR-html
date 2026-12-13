@@ -9,8 +9,7 @@ tags:
   - extended phase graphs
 authors:
   - name: Rintaro Ito
-    # TODO: add the author's ORCID iD
-    # orcid: 0000-0000-0000-0000
+    orcid: 0000-0002-7971-043X
     affiliation: 1
 affiliations:
   - name: Department of Innovative Biomedical Visualization, Nagoya University Graduate School of Medicine, Nagoya, Japan

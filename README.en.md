@@ -195,14 +195,14 @@ For bug reports, vendor-name corrections and proposals, see [CONTRIBUTING.md](CO
 
 If you use it in a paper or presentation, please cite it as:
 
-> Ito, R. (2026). *MRI Parameter Simulator Pro (whole-body edition)* (Version 1.2.0) [Computer software]. https://github.com/ringnir/MRI-SIMULATOR-html
+> Ito, R. (2026). *MRI Parameter Simulator Pro (whole-body edition)* (Version 1.2.1) [Computer software]. https://github.com/ringnir/MRI-SIMULATOR-html
 
 ```bibtex
 @software{Ito_MRI_Parameter_Simulator_Pro_2026,
   author  = {Ito, Rintaro},
   title   = {{MRI Parameter Simulator Pro (whole-body edition)}},
   year    = {2026},
-  version = {1.2.0},
+  version = {1.2.1},
   url     = {https://github.com/ringnir/MRI-SIMULATOR-html},
   license = {MIT}
 }

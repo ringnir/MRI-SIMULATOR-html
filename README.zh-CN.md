@@ -158,14 +158,14 @@ node tests/all.js                              # 全部体模 × 全部序列 ×
 
 在论文或报告中使用时，请按以下方式引用：
 
-> Ito, R. (2026). *MRI Parameter Simulator Pro (whole-body edition)* (Version 1.2.0) [Computer software]. https://github.com/ringnir/MRI-SIMULATOR-html
+> Ito, R. (2026). *MRI Parameter Simulator Pro (whole-body edition)* (Version 1.2.1) [Computer software]. https://github.com/ringnir/MRI-SIMULATOR-html
 
 ```bibtex
 @software{Ito_MRI_Parameter_Simulator_Pro_2026,
   author  = {Ito, Rintaro},
   title   = {{MRI Parameter Simulator Pro (whole-body edition)}},
   year    = {2026},
-  version = {1.2.0},
+  version = {1.2.1},
   url     = {https://github.com/ringnir/MRI-SIMULATOR-html},
   license = {MIT}
 }
